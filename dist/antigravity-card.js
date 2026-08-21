@@ -1,15 +1,15 @@
-const xe = globalThis, Ie = xe.ShadowRoot && (xe.ShadyCSS === void 0 || xe.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Ue = Symbol(), ct = /* @__PURE__ */ new WeakMap();
-let Et = class {
+const Je = globalThis, vt = Je.ShadowRoot && (Je.ShadyCSS === void 0 || Je.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, yt = Symbol(), At = /* @__PURE__ */ new WeakMap();
+let Yt = class {
   constructor(e, t, i) {
-    if (this._$cssResult$ = !0, i !== Ue) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, i !== yt) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = e, this.t = t;
   }
   get styleSheet() {
     let e = this.o;
     const t = this.t;
-    if (Ie && e === void 0) {
+    if (vt && e === void 0) {
       const i = t !== void 0 && t.length === 1;
-      i && (e = ct.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), i && ct.set(t, e));
+      i && (e = At.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), i && At.set(t, e));
     }
     return e;
   }
@@ -17,90 +17,90 @@ let Et = class {
     return this.cssText;
   }
 };
-const jt = (n) => new Et(typeof n == "string" ? n : n + "", void 0, Ue), Lt = (n, ...e) => {
-  const t = n.length === 1 ? n[0] : e.reduce((i, r, o) => i + ((a) => {
-    if (a._$cssResult$ === !0) return a.cssText;
-    if (typeof a == "number") return a;
-    throw Error("Value passed to 'css' function must be a 'css' function result: " + a + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-  })(r) + n[o + 1], n[0]);
-  return new Et(t, n, Ue);
-}, ei = (n, e) => {
-  if (Ie) n.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
+const ri = (a) => new Yt(typeof a == "string" ? a : a + "", void 0, yt), qt = (a, ...e) => {
+  const t = a.length === 1 ? a[0] : e.reduce((i, r, o) => i + ((n) => {
+    if (n._$cssResult$ === !0) return n.cssText;
+    if (typeof n == "number") return n;
+    throw Error("Value passed to 'css' function must be a 'css' function result: " + n + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
+  })(r) + a[o + 1], a[0]);
+  return new Yt(t, a, yt);
+}, oi = (a, e) => {
+  if (vt) a.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
   else for (const t of e) {
-    const i = document.createElement("style"), r = xe.litNonce;
-    r !== void 0 && i.setAttribute("nonce", r), i.textContent = t.cssText, n.appendChild(i);
+    const i = document.createElement("style"), r = Je.litNonce;
+    r !== void 0 && i.setAttribute("nonce", r), i.textContent = t.cssText, a.appendChild(i);
   }
-}, dt = Ie ? (n) => n : (n) => n instanceof CSSStyleSheet ? ((e) => {
+}, Mt = vt ? (a) => a : (a) => a instanceof CSSStyleSheet ? ((e) => {
   let t = "";
   for (const i of e.cssRules) t += i.cssText;
-  return jt(t);
-})(n) : n;
-const { is: ti, defineProperty: ii, getOwnPropertyDescriptor: ri, getOwnPropertyNames: oi, getOwnPropertySymbols: ai, getPrototypeOf: ni } = Object, Se = globalThis, ut = Se.trustedTypes, si = ut ? ut.emptyScript : "", li = Se.reactiveElementPolyfillSupport, le = (n, e) => n, $e = { toAttribute(n, e) {
+  return ri(t);
+})(a) : a;
+const { is: ni, defineProperty: ai, getOwnPropertyDescriptor: si, getOwnPropertyNames: li, getOwnPropertySymbols: ci, getPrototypeOf: di } = Object, tt = globalThis, Et = tt.trustedTypes, ui = Et ? Et.emptyScript : "", _i = tt.reactiveElementPolyfillSupport, Se = (a, e) => a, je = { toAttribute(a, e) {
   switch (e) {
     case Boolean:
-      n = n ? si : null;
+      a = a ? ui : null;
       break;
     case Object:
     case Array:
-      n = n == null ? n : JSON.stringify(n);
+      a = a == null ? a : JSON.stringify(a);
   }
-  return n;
-}, fromAttribute(n, e) {
-  let t = n;
+  return a;
+}, fromAttribute(a, e) {
+  let t = a;
   switch (e) {
     case Boolean:
-      t = n !== null;
+      t = a !== null;
       break;
     case Number:
-      t = n === null ? null : Number(n);
+      t = a === null ? null : Number(a);
       break;
     case Object:
     case Array:
       try {
-        t = JSON.parse(n);
+        t = JSON.parse(a);
       } catch {
         t = null;
       }
   }
   return t;
-} }, Fe = (n, e) => !ti(n, e), ht = { attribute: !0, type: String, converter: $e, reflect: !1, useDefault: !1, hasChanged: Fe };
-Symbol.metadata ??= Symbol("metadata"), Se.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-let X = class extends HTMLElement {
+} }, xt = (a, e) => !ni(a, e), Pt = { attribute: !0, type: String, converter: je, reflect: !1, useDefault: !1, hasChanged: xt };
+Symbol.metadata ??= Symbol("metadata"), tt.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+let ae = class extends HTMLElement {
   static addInitializer(e) {
     this._$Ei(), (this.l ??= []).push(e);
   }
   static get observedAttributes() {
     return this.finalize(), this._$Eh && [...this._$Eh.keys()];
   }
-  static createProperty(e, t = ht) {
+  static createProperty(e, t = Pt) {
     if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
       const i = Symbol(), r = this.getPropertyDescriptor(e, i, t);
-      r !== void 0 && ii(this.prototype, e, r);
+      r !== void 0 && ai(this.prototype, e, r);
     }
   }
   static getPropertyDescriptor(e, t, i) {
-    const { get: r, set: o } = ri(this.prototype, e) ?? { get() {
+    const { get: r, set: o } = si(this.prototype, e) ?? { get() {
       return this[t];
-    }, set(a) {
-      this[t] = a;
+    }, set(n) {
+      this[t] = n;
     } };
-    return { get: r, set(a) {
+    return { get: r, set(n) {
       const s = r?.call(this);
-      o?.call(this, a), this.requestUpdate(e, s, i);
+      o?.call(this, n), this.requestUpdate(e, s, i);
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(e) {
-    return this.elementProperties.get(e) ?? ht;
+    return this.elementProperties.get(e) ?? Pt;
   }
   static _$Ei() {
-    if (this.hasOwnProperty(le("elementProperties"))) return;
-    const e = ni(this);
+    if (this.hasOwnProperty(Se("elementProperties"))) return;
+    const e = di(this);
     e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
   }
   static finalize() {
-    if (this.hasOwnProperty(le("finalized"))) return;
-    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(le("properties"))) {
-      const t = this.properties, i = [...oi(t), ...ai(t)];
+    if (this.hasOwnProperty(Se("finalized"))) return;
+    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(Se("properties"))) {
+      const t = this.properties, i = [...li(t), ...ci(t)];
       for (const r of i) this.createProperty(r, t[r]);
     }
     const e = this[Symbol.metadata];
@@ -119,8 +119,8 @@ let X = class extends HTMLElement {
     const t = [];
     if (Array.isArray(e)) {
       const i = new Set(e.flat(1 / 0).reverse());
-      for (const r of i) t.unshift(dt(r));
-    } else e !== void 0 && t.push(dt(e));
+      for (const r of i) t.unshift(Mt(r));
+    } else e !== void 0 && t.push(Mt(e));
     return t;
   }
   static _$Eu(e, t) {
@@ -146,7 +146,7 @@ let X = class extends HTMLElement {
   }
   createRenderRoot() {
     const e = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return ei(e, this.constructor.elementStyles), e;
+    return oi(e, this.constructor.elementStyles), e;
   }
   connectedCallback() {
     this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((e) => e.hostConnected?.());
@@ -162,29 +162,29 @@ let X = class extends HTMLElement {
   _$ET(e, t) {
     const i = this.constructor.elementProperties.get(e), r = this.constructor._$Eu(e, i);
     if (r !== void 0 && i.reflect === !0) {
-      const o = (i.converter?.toAttribute !== void 0 ? i.converter : $e).toAttribute(t, i.type);
+      const o = (i.converter?.toAttribute !== void 0 ? i.converter : je).toAttribute(t, i.type);
       this._$Em = e, o == null ? this.removeAttribute(r) : this.setAttribute(r, o), this._$Em = null;
     }
   }
   _$AK(e, t) {
     const i = this.constructor, r = i._$Eh.get(e);
     if (r !== void 0 && this._$Em !== r) {
-      const o = i.getPropertyOptions(r), a = typeof o.converter == "function" ? { fromAttribute: o.converter } : o.converter?.fromAttribute !== void 0 ? o.converter : $e;
+      const o = i.getPropertyOptions(r), n = typeof o.converter == "function" ? { fromAttribute: o.converter } : o.converter?.fromAttribute !== void 0 ? o.converter : je;
       this._$Em = r;
-      const s = a.fromAttribute(t, o.type);
+      const s = n.fromAttribute(t, o.type);
       this[r] = s ?? this._$Ej?.get(r) ?? s, this._$Em = null;
     }
   }
   requestUpdate(e, t, i, r = !1, o) {
     if (e !== void 0) {
-      const a = this.constructor;
-      if (r === !1 && (o = this[e]), i ??= a.getPropertyOptions(e), !((i.hasChanged ?? Fe)(o, t) || i.useDefault && i.reflect && o === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, i)))) return;
+      const n = this.constructor;
+      if (r === !1 && (o = this[e]), i ??= n.getPropertyOptions(e), !((i.hasChanged ?? xt)(o, t) || i.useDefault && i.reflect && o === this._$Ej?.get(e) && !this.hasAttribute(n._$Eu(e, i)))) return;
       this.C(e, t, i);
     }
     this.isUpdatePending === !1 && (this._$ES = this._$EP());
   }
-  C(e, t, { useDefault: i, reflect: r, wrapped: o }, a) {
-    i && !(this._$Ej ??= /* @__PURE__ */ new Map()).has(e) && (this._$Ej.set(e, a ?? t ?? this[e]), o !== !0 || a !== void 0) || (this._$AL.has(e) || (this.hasUpdated || i || (t = void 0), this._$AL.set(e, t)), r === !0 && this._$Em !== e && (this._$Eq ??= /* @__PURE__ */ new Set()).add(e));
+  C(e, t, { useDefault: i, reflect: r, wrapped: o }, n) {
+    i && !(this._$Ej ??= /* @__PURE__ */ new Map()).has(e) && (this._$Ej.set(e, n ?? t ?? this[e]), o !== !0 || n !== void 0) || (this._$AL.has(e) || (this.hasUpdated || i || (t = void 0), this._$AL.set(e, t)), r === !0 && this._$Em !== e && (this._$Eq ??= /* @__PURE__ */ new Set()).add(e));
   }
   async _$EP() {
     this.isUpdatePending = !0;
@@ -208,8 +208,8 @@ let X = class extends HTMLElement {
       }
       const i = this.constructor.elementProperties;
       if (i.size > 0) for (const [r, o] of i) {
-        const { wrapped: a } = o, s = this[r];
-        a !== !0 || this._$AL.has(r) || s === void 0 || this.C(r, void 0, o, s);
+        const { wrapped: n } = o, s = this[r];
+        n !== !0 || this._$AL.has(r) || s === void 0 || this.C(r, void 0, o, s);
       }
     }
     let e = !1;
@@ -246,70 +246,70 @@ let X = class extends HTMLElement {
   firstUpdated(e) {
   }
 };
-X.elementStyles = [], X.shadowRootOptions = { mode: "open" }, X[le("elementProperties")] = /* @__PURE__ */ new Map(), X[le("finalized")] = /* @__PURE__ */ new Map(), li?.({ ReactiveElement: X }), (Se.reactiveElementVersions ??= []).push("2.1.2");
-const Ge = globalThis, _t = (n) => n, we = Ge.trustedTypes, pt = we ? we.createPolicy("lit-html", { createHTML: (n) => n }) : void 0, Ht = "$lit$", z = `lit$${Math.random().toFixed(9).slice(2)}$`, Nt = "?" + z, ci = `<${Nt}>`, W = document, ce = () => W.createComment(""), de = (n) => n === null || typeof n != "object" && typeof n != "function", Ve = Array.isArray, di = (n) => Ve(n) || typeof n?.[Symbol.iterator] == "function", Re = `[ 	
-\f\r]`, oe = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, gt = /-->/g, ft = />/g, F = RegExp(`>|${Re}(?:([^\\s"'>=/]+)(${Re}*=${Re}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), bt = /'/g, mt = /"/g, Rt = /^(?:script|style|textarea|title)$/i, ui = (n) => (e, ...t) => ({ _$litType$: n, strings: e, values: t }), w = ui(1), Y = Symbol.for("lit-noChange"), m = Symbol.for("lit-nothing"), vt = /* @__PURE__ */ new WeakMap(), V = W.createTreeWalker(W, 129);
-function Bt(n, e) {
-  if (!Ve(n) || !n.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return pt !== void 0 ? pt.createHTML(e) : e;
+ae.elementStyles = [], ae.shadowRootOptions = { mode: "open" }, ae[Se("elementProperties")] = /* @__PURE__ */ new Map(), ae[Se("finalized")] = /* @__PURE__ */ new Map(), _i?.({ ReactiveElement: ae }), (tt.reactiveElementVersions ??= []).push("2.1.2");
+const wt = globalThis, Lt = (a) => a, et = wt.trustedTypes, Dt = et ? et.createPolicy("lit-html", { createHTML: (a) => a }) : void 0, Kt = "$lit$", V = `lit$${Math.random().toFixed(9).slice(2)}$`, Xt = "?" + V, hi = `<${Xt}>`, Q = document, Ce = () => Q.createComment(""), ke = (a) => a === null || typeof a != "object" && typeof a != "function", $t = Array.isArray, pi = (a) => $t(a) || typeof a?.[Symbol.iterator] == "function", _t = `[ 	
+\f\r]`, ye = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Rt = /-->/g, Ht = />/g, K = RegExp(`>|${_t}(?:([^\\s"'>=/]+)(${_t}*=${_t}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), Nt = /'/g, Ot = /"/g, Zt = /^(?:script|style|textarea|title)$/i, fi = (a) => (e, ...t) => ({ _$litType$: a, strings: e, values: t }), w = fi(1), J = Symbol.for("lit-noChange"), b = Symbol.for("lit-nothing"), Bt = /* @__PURE__ */ new WeakMap(), Z = Q.createTreeWalker(Q, 129);
+function Qt(a, e) {
+  if (!$t(a) || !a.hasOwnProperty("raw")) throw Error("invalid template strings array");
+  return Dt !== void 0 ? Dt.createHTML(e) : e;
 }
-const hi = (n, e) => {
-  const t = n.length - 1, i = [];
-  let r, o = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", a = oe;
+const gi = (a, e) => {
+  const t = a.length - 1, i = [];
+  let r, o = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", n = ye;
   for (let s = 0; s < t; s++) {
-    const l = n[s];
-    let d, h, c = -1, _ = 0;
-    for (; _ < l.length && (a.lastIndex = _, h = a.exec(l), h !== null); ) _ = a.lastIndex, a === oe ? h[1] === "!--" ? a = gt : h[1] !== void 0 ? a = ft : h[2] !== void 0 ? (Rt.test(h[2]) && (r = RegExp("</" + h[2], "g")), a = F) : h[3] !== void 0 && (a = F) : a === F ? h[0] === ">" ? (a = r ?? oe, c = -1) : h[1] === void 0 ? c = -2 : (c = a.lastIndex - h[2].length, d = h[1], a = h[3] === void 0 ? F : h[3] === '"' ? mt : bt) : a === mt || a === bt ? a = F : a === gt || a === ft ? a = oe : (a = F, r = void 0);
-    const p = a === F && n[s + 1].startsWith("/>") ? " " : "";
-    o += a === oe ? l + ci : c >= 0 ? (i.push(d), l.slice(0, c) + Ht + l.slice(c) + z + p) : l + z + (c === -2 ? s : p);
+    const l = a[s];
+    let d, _, c = -1, f = 0;
+    for (; f < l.length && (n.lastIndex = f, _ = n.exec(l), _ !== null); ) f = n.lastIndex, n === ye ? _[1] === "!--" ? n = Rt : _[1] !== void 0 ? n = Ht : _[2] !== void 0 ? (Zt.test(_[2]) && (r = RegExp("</" + _[2], "g")), n = K) : _[3] !== void 0 && (n = K) : n === K ? _[0] === ">" ? (n = r ?? ye, c = -1) : _[1] === void 0 ? c = -2 : (c = n.lastIndex - _[2].length, d = _[1], n = _[3] === void 0 ? K : _[3] === '"' ? Ot : Nt) : n === Ot || n === Nt ? n = K : n === Rt || n === Ht ? n = ye : (n = K, r = void 0);
+    const h = n === K && a[s + 1].startsWith("/>") ? " " : "";
+    o += n === ye ? l + hi : c >= 0 ? (i.push(d), l.slice(0, c) + Kt + l.slice(c) + V + h) : l + V + (c === -2 ? s : h);
   }
-  return [Bt(n, o + (n[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), i];
+  return [Qt(a, o + (a[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), i];
 };
-class ue {
+class Te {
   constructor({ strings: e, _$litType$: t }, i) {
     let r;
     this.parts = [];
-    let o = 0, a = 0;
-    const s = e.length - 1, l = this.parts, [d, h] = hi(e, t);
-    if (this.el = ue.createElement(d, i), V.currentNode = this.el.content, t === 2 || t === 3) {
+    let o = 0, n = 0;
+    const s = e.length - 1, l = this.parts, [d, _] = gi(e, t);
+    if (this.el = Te.createElement(d, i), Z.currentNode = this.el.content, t === 2 || t === 3) {
       const c = this.el.content.firstChild;
       c.replaceWith(...c.childNodes);
     }
-    for (; (r = V.nextNode()) !== null && l.length < s; ) {
+    for (; (r = Z.nextNode()) !== null && l.length < s; ) {
       if (r.nodeType === 1) {
-        if (r.hasAttributes()) for (const c of r.getAttributeNames()) if (c.endsWith(Ht)) {
-          const _ = h[a++], p = r.getAttribute(c).split(z), b = /([.?@])?(.*)/.exec(_);
-          l.push({ type: 1, index: o, name: b[2], strings: p, ctor: b[1] === "." ? pi : b[1] === "?" ? gi : b[1] === "@" ? fi : ke }), r.removeAttribute(c);
-        } else c.startsWith(z) && (l.push({ type: 6, index: o }), r.removeAttribute(c));
-        if (Rt.test(r.tagName)) {
-          const c = r.textContent.split(z), _ = c.length - 1;
-          if (_ > 0) {
-            r.textContent = we ? we.emptyScript : "";
-            for (let p = 0; p < _; p++) r.append(c[p], ce()), V.nextNode(), l.push({ type: 2, index: ++o });
-            r.append(c[_], ce());
+        if (r.hasAttributes()) for (const c of r.getAttributeNames()) if (c.endsWith(Kt)) {
+          const f = _[n++], h = r.getAttribute(c).split(V), m = /([.?@])?(.*)/.exec(f);
+          l.push({ type: 1, index: o, name: m[2], strings: h, ctor: m[1] === "." ? bi : m[1] === "?" ? vi : m[1] === "@" ? yi : it }), r.removeAttribute(c);
+        } else c.startsWith(V) && (l.push({ type: 6, index: o }), r.removeAttribute(c));
+        if (Zt.test(r.tagName)) {
+          const c = r.textContent.split(V), f = c.length - 1;
+          if (f > 0) {
+            r.textContent = et ? et.emptyScript : "";
+            for (let h = 0; h < f; h++) r.append(c[h], Ce()), Z.nextNode(), l.push({ type: 2, index: ++o });
+            r.append(c[f], Ce());
           }
         }
-      } else if (r.nodeType === 8) if (r.data === Nt) l.push({ type: 2, index: o });
+      } else if (r.nodeType === 8) if (r.data === Xt) l.push({ type: 2, index: o });
       else {
         let c = -1;
-        for (; (c = r.data.indexOf(z, c + 1)) !== -1; ) l.push({ type: 7, index: o }), c += z.length - 1;
+        for (; (c = r.data.indexOf(V, c + 1)) !== -1; ) l.push({ type: 7, index: o }), c += V.length - 1;
       }
       o++;
     }
   }
   static createElement(e, t) {
-    const i = W.createElement("template");
+    const i = Q.createElement("template");
     return i.innerHTML = e, i;
   }
 }
-function Q(n, e, t = n, i) {
-  if (e === Y) return e;
+function ce(a, e, t = a, i) {
+  if (e === J) return e;
   let r = i !== void 0 ? t._$Co?.[i] : t._$Cl;
-  const o = de(e) ? void 0 : e._$litDirective$;
-  return r?.constructor !== o && (r?._$AO?.(!1), o === void 0 ? r = void 0 : (r = new o(n), r._$AT(n, t, i)), i !== void 0 ? (t._$Co ??= [])[i] = r : t._$Cl = r), r !== void 0 && (e = Q(n, r._$AS(n, e.values), r, i)), e;
+  const o = ke(e) ? void 0 : e._$litDirective$;
+  return r?.constructor !== o && (r?._$AO?.(!1), o === void 0 ? r = void 0 : (r = new o(a), r._$AT(a, t, i)), i !== void 0 ? (t._$Co ??= [])[i] = r : t._$Cl = r), r !== void 0 && (e = ce(a, r._$AS(a, e.values), r, i)), e;
 }
-class _i {
+class mi {
   constructor(e, t) {
     this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
   }
@@ -320,29 +320,29 @@ class _i {
     return this._$AM._$AU;
   }
   u(e) {
-    const { el: { content: t }, parts: i } = this._$AD, r = (e?.creationScope ?? W).importNode(t, !0);
-    V.currentNode = r;
-    let o = V.nextNode(), a = 0, s = 0, l = i[0];
+    const { el: { content: t }, parts: i } = this._$AD, r = (e?.creationScope ?? Q).importNode(t, !0);
+    Z.currentNode = r;
+    let o = Z.nextNode(), n = 0, s = 0, l = i[0];
     for (; l !== void 0; ) {
-      if (a === l.index) {
+      if (n === l.index) {
         let d;
-        l.type === 2 ? d = new J(o, o.nextSibling, this, e) : l.type === 1 ? d = new l.ctor(o, l.name, l.strings, this, e) : l.type === 6 && (d = new bi(o, this, e)), this._$AV.push(d), l = i[++s];
+        l.type === 2 ? d = new de(o, o.nextSibling, this, e) : l.type === 1 ? d = new l.ctor(o, l.name, l.strings, this, e) : l.type === 6 && (d = new xi(o, this, e)), this._$AV.push(d), l = i[++s];
       }
-      a !== l?.index && (o = V.nextNode(), a++);
+      n !== l?.index && (o = Z.nextNode(), n++);
     }
-    return V.currentNode = W, r;
+    return Z.currentNode = Q, r;
   }
   p(e) {
     let t = 0;
     for (const i of this._$AV) i !== void 0 && (i.strings !== void 0 ? (i._$AI(e, i, t), t += i.strings.length - 2) : i._$AI(e[t])), t++;
   }
 }
-class J {
+class de {
   get _$AU() {
     return this._$AM?._$AU ?? this._$Cv;
   }
   constructor(e, t, i, r) {
-    this.type = 2, this._$AH = m, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = i, this.options = r, this._$Cv = r?.isConnected ?? !0;
+    this.type = 2, this._$AH = b, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = i, this.options = r, this._$Cv = r?.isConnected ?? !0;
   }
   get parentNode() {
     let e = this._$AA.parentNode;
@@ -356,7 +356,7 @@ class J {
     return this._$AB;
   }
   _$AI(e, t = this) {
-    e = Q(this, e, t), de(e) ? e === m || e == null || e === "" ? (this._$AH !== m && this._$AR(), this._$AH = m) : e !== this._$AH && e !== Y && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : di(e) ? this.k(e) : this._(e);
+    e = ce(this, e, t), ke(e) ? e === b || e == null || e === "" ? (this._$AH !== b && this._$AR(), this._$AH = b) : e !== this._$AH && e !== J && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : pi(e) ? this.k(e) : this._(e);
   }
   O(e) {
     return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -365,38 +365,38 @@ class J {
     this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
   }
   _(e) {
-    this._$AH !== m && de(this._$AH) ? this._$AA.nextSibling.data = e : this.T(W.createTextNode(e)), this._$AH = e;
+    this._$AH !== b && ke(this._$AH) ? this._$AA.nextSibling.data = e : this.T(Q.createTextNode(e)), this._$AH = e;
   }
   $(e) {
-    const { values: t, _$litType$: i } = e, r = typeof i == "number" ? this._$AC(e) : (i.el === void 0 && (i.el = ue.createElement(Bt(i.h, i.h[0]), this.options)), i);
+    const { values: t, _$litType$: i } = e, r = typeof i == "number" ? this._$AC(e) : (i.el === void 0 && (i.el = Te.createElement(Qt(i.h, i.h[0]), this.options)), i);
     if (this._$AH?._$AD === r) this._$AH.p(t);
     else {
-      const o = new _i(r, this), a = o.u(this.options);
-      o.p(t), this.T(a), this._$AH = o;
+      const o = new mi(r, this), n = o.u(this.options);
+      o.p(t), this.T(n), this._$AH = o;
     }
   }
   _$AC(e) {
-    let t = vt.get(e.strings);
-    return t === void 0 && vt.set(e.strings, t = new ue(e)), t;
+    let t = Bt.get(e.strings);
+    return t === void 0 && Bt.set(e.strings, t = new Te(e)), t;
   }
   k(e) {
-    Ve(this._$AH) || (this._$AH = [], this._$AR());
+    $t(this._$AH) || (this._$AH = [], this._$AR());
     const t = this._$AH;
     let i, r = 0;
-    for (const o of e) r === t.length ? t.push(i = new J(this.O(ce()), this.O(ce()), this, this.options)) : i = t[r], i._$AI(o), r++;
+    for (const o of e) r === t.length ? t.push(i = new de(this.O(Ce()), this.O(Ce()), this, this.options)) : i = t[r], i._$AI(o), r++;
     r < t.length && (this._$AR(i && i._$AB.nextSibling, r), t.length = r);
   }
   _$AR(e = this._$AA.nextSibling, t) {
     for (this._$AP?.(!1, !0, t); e !== this._$AB; ) {
-      const i = _t(e).nextSibling;
-      _t(e).remove(), e = i;
+      const i = Lt(e).nextSibling;
+      Lt(e).remove(), e = i;
     }
   }
   setConnected(e) {
     this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
   }
 }
-class ke {
+class it {
   get tagName() {
     return this.element.tagName;
   }
@@ -404,53 +404,53 @@ class ke {
     return this._$AM._$AU;
   }
   constructor(e, t, i, r, o) {
-    this.type = 1, this._$AH = m, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = o, i.length > 2 || i[0] !== "" || i[1] !== "" ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = m;
+    this.type = 1, this._$AH = b, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = o, i.length > 2 || i[0] !== "" || i[1] !== "" ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = b;
   }
   _$AI(e, t = this, i, r) {
     const o = this.strings;
-    let a = !1;
-    if (o === void 0) e = Q(this, e, t, 0), a = !de(e) || e !== this._$AH && e !== Y, a && (this._$AH = e);
+    let n = !1;
+    if (o === void 0) e = ce(this, e, t, 0), n = !ke(e) || e !== this._$AH && e !== J, n && (this._$AH = e);
     else {
       const s = e;
       let l, d;
-      for (e = o[0], l = 0; l < o.length - 1; l++) d = Q(this, s[i + l], t, l), d === Y && (d = this._$AH[l]), a ||= !de(d) || d !== this._$AH[l], d === m ? e = m : e !== m && (e += (d ?? "") + o[l + 1]), this._$AH[l] = d;
+      for (e = o[0], l = 0; l < o.length - 1; l++) d = ce(this, s[i + l], t, l), d === J && (d = this._$AH[l]), n ||= !ke(d) || d !== this._$AH[l], d === b ? e = b : e !== b && (e += (d ?? "") + o[l + 1]), this._$AH[l] = d;
     }
-    a && !r && this.j(e);
+    n && !r && this.j(e);
   }
   j(e) {
-    e === m ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+    e === b ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
   }
 }
-class pi extends ke {
+class bi extends it {
   constructor() {
     super(...arguments), this.type = 3;
   }
   j(e) {
-    this.element[this.name] = e === m ? void 0 : e;
+    this.element[this.name] = e === b ? void 0 : e;
   }
 }
-class gi extends ke {
+class vi extends it {
   constructor() {
     super(...arguments), this.type = 4;
   }
   j(e) {
-    this.element.toggleAttribute(this.name, !!e && e !== m);
+    this.element.toggleAttribute(this.name, !!e && e !== b);
   }
 }
-class fi extends ke {
+class yi extends it {
   constructor(e, t, i, r, o) {
     super(e, t, i, r, o), this.type = 5;
   }
   _$AI(e, t = this) {
-    if ((e = Q(this, e, t, 0) ?? m) === Y) return;
-    const i = this._$AH, r = e === m && i !== m || e.capture !== i.capture || e.once !== i.once || e.passive !== i.passive, o = e !== m && (i === m || r);
+    if ((e = ce(this, e, t, 0) ?? b) === J) return;
+    const i = this._$AH, r = e === b && i !== b || e.capture !== i.capture || e.once !== i.once || e.passive !== i.passive, o = e !== b && (i === b || r);
     r && this.element.removeEventListener(this.name, this, i), o && this.element.addEventListener(this.name, this, e), this._$AH = e;
   }
   handleEvent(e) {
     typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
   }
 }
-let bi = class {
+let xi = class {
   constructor(e, t, i) {
     this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = i;
   }
@@ -458,22 +458,22 @@ let bi = class {
     return this._$AM._$AU;
   }
   _$AI(e) {
-    Q(this, e);
+    ce(this, e);
   }
 };
-const mi = { I: J }, vi = Ge.litHtmlPolyfillSupport;
-vi?.(ue, J), (Ge.litHtmlVersions ??= []).push("3.3.3");
-const yi = (n, e, t) => {
+const wi = { I: de }, $i = wt.litHtmlPolyfillSupport;
+$i?.(Te, de), (wt.litHtmlVersions ??= []).push("3.3.3");
+const Si = (a, e, t) => {
   const i = t?.renderBefore ?? e;
   let r = i._$litPart$;
   if (r === void 0) {
     const o = t?.renderBefore ?? null;
-    i._$litPart$ = r = new J(e.insertBefore(ce(), o), o, void 0, t ?? {});
+    i._$litPart$ = r = new de(e.insertBefore(Ce(), o), o, void 0, t ?? {});
   }
-  return r._$AI(n), r;
+  return r._$AI(a), r;
 };
-const We = globalThis;
-let Z = class extends X {
+const St = globalThis;
+let le = class extends ae {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -483,7 +483,7 @@ let Z = class extends X {
   }
   update(e) {
     const t = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = yi(t, this.renderRoot, this.renderOptions);
+    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Si(t, this.renderRoot, this.renderOptions);
   }
   connectedCallback() {
     super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -492,51 +492,51 @@ let Z = class extends X {
     super.disconnectedCallback(), this._$Do?.setConnected(!1);
   }
   render() {
-    return Y;
+    return J;
   }
 };
-Z._$litElement$ = !0, Z.finalized = !0, We.litElementHydrateSupport?.({ LitElement: Z });
-const xi = We.litElementPolyfillSupport;
-xi?.({ LitElement: Z });
-(We.litElementVersions ??= []).push("4.2.2");
-const $i = { attribute: !0, type: String, converter: $e, reflect: !1, hasChanged: Fe }, wi = (n = $i, e, t) => {
+le._$litElement$ = !0, le.finalized = !0, St.litElementHydrateSupport?.({ LitElement: le });
+const Ci = St.litElementPolyfillSupport;
+Ci?.({ LitElement: le });
+(St.litElementVersions ??= []).push("4.2.2");
+const ki = { attribute: !0, type: String, converter: je, reflect: !1, hasChanged: xt }, Ti = (a = ki, e, t) => {
   const { kind: i, metadata: r } = t;
   let o = globalThis.litPropertyMetadata.get(r);
-  if (o === void 0 && globalThis.litPropertyMetadata.set(r, o = /* @__PURE__ */ new Map()), i === "setter" && ((n = Object.create(n)).wrapped = !0), o.set(t.name, n), i === "accessor") {
-    const { name: a } = t;
+  if (o === void 0 && globalThis.litPropertyMetadata.set(r, o = /* @__PURE__ */ new Map()), i === "setter" && ((a = Object.create(a)).wrapped = !0), o.set(t.name, a), i === "accessor") {
+    const { name: n } = t;
     return { set(s) {
       const l = e.get.call(this);
-      e.set.call(this, s), this.requestUpdate(a, l, n, !0, s);
+      e.set.call(this, s), this.requestUpdate(n, l, a, !0, s);
     }, init(s) {
-      return s !== void 0 && this.C(a, void 0, n, s), s;
+      return s !== void 0 && this.C(n, void 0, a, s), s;
     } };
   }
   if (i === "setter") {
-    const { name: a } = t;
+    const { name: n } = t;
     return function(s) {
-      const l = this[a];
-      e.call(this, s), this.requestUpdate(a, l, n, !0, s);
+      const l = this[n];
+      e.call(this, s), this.requestUpdate(n, l, a, !0, s);
     };
   }
   throw Error("Unsupported decorator location: " + i);
 };
-function Ce(n) {
-  return (e, t) => typeof t == "object" ? wi(n, e, t) : ((i, r, o) => {
-    const a = r.hasOwnProperty(o);
-    return r.constructor.createProperty(o, i), a ? Object.getOwnPropertyDescriptor(r, o) : void 0;
-  })(n, e, t);
+function rt(a) {
+  return (e, t) => typeof t == "object" ? Ti(a, e, t) : ((i, r, o) => {
+    const n = r.hasOwnProperty(o);
+    return r.constructor.createProperty(o, i), n ? Object.getOwnPropertyDescriptor(r, o) : void 0;
+  })(a, e, t);
 }
-function Te(n) {
-  return Ce({ ...n, state: !0, attribute: !1 });
+function ot(a) {
+  return rt({ ...a, state: !0, attribute: !1 });
 }
-function Dt(n) {
+function Jt(a) {
   return (e, t) => {
     const i = typeof e == "function" ? e : e[t];
-    Object.assign(i, n);
+    Object.assign(i, a);
   };
 }
-const Si = { CHILD: 2 }, ki = (n) => (...e) => ({ _$litDirective$: n, values: e });
-let Ci = class {
+const Ai = { CHILD: 2 }, Mi = (a) => (...e) => ({ _$litDirective$: a, values: e });
+let Ei = class {
   constructor(e) {
   }
   get _$AU() {
@@ -552,99 +552,99 @@ let Ci = class {
     return this.render(...t);
   }
 };
-const { I: Ti } = mi, yt = (n) => n, xt = () => document.createComment(""), ae = (n, e, t) => {
-  const i = n._$AA.parentNode, r = e === void 0 ? n._$AB : e._$AA;
+const { I: Pi } = wi, zt = (a) => a, It = () => document.createComment(""), xe = (a, e, t) => {
+  const i = a._$AA.parentNode, r = e === void 0 ? a._$AB : e._$AA;
   if (t === void 0) {
-    const o = i.insertBefore(xt(), r), a = i.insertBefore(xt(), r);
-    t = new Ti(o, a, n, n.options);
+    const o = i.insertBefore(It(), r), n = i.insertBefore(It(), r);
+    t = new Pi(o, n, a, a.options);
   } else {
-    const o = t._$AB.nextSibling, a = t._$AM, s = a !== n;
+    const o = t._$AB.nextSibling, n = t._$AM, s = n !== a;
     if (s) {
       let l;
-      t._$AQ?.(n), t._$AM = n, t._$AP !== void 0 && (l = n._$AU) !== a._$AU && t._$AP(l);
+      t._$AQ?.(a), t._$AM = a, t._$AP !== void 0 && (l = a._$AU) !== n._$AU && t._$AP(l);
     }
     if (o !== r || s) {
       let l = t._$AA;
       for (; l !== o; ) {
-        const d = yt(l).nextSibling;
-        yt(i).insertBefore(l, r), l = d;
+        const d = zt(l).nextSibling;
+        zt(i).insertBefore(l, r), l = d;
       }
     }
   }
   return t;
-}, G = (n, e, t = n) => (n._$AI(e, t), n), Ai = {}, Mi = (n, e = Ai) => n._$AH = e, Pi = (n) => n._$AH, Be = (n) => {
-  n._$AR(), n._$AA.remove();
+}, X = (a, e, t = a) => (a._$AI(e, t), a), Li = {}, Di = (a, e = Li) => a._$AH = e, Ri = (a) => a._$AH, ht = (a) => {
+  a._$AR(), a._$AA.remove();
 };
-const $t = (n, e, t) => {
+const Ut = (a, e, t) => {
   const i = /* @__PURE__ */ new Map();
-  for (let r = e; r <= t; r++) i.set(n[r], r);
+  for (let r = e; r <= t; r++) i.set(a[r], r);
   return i;
-}, Ei = ki(class extends Ci {
-  constructor(n) {
-    if (super(n), n.type !== Si.CHILD) throw Error("repeat() can only be used in text expressions");
+}, Hi = Mi(class extends Ei {
+  constructor(a) {
+    if (super(a), a.type !== Ai.CHILD) throw Error("repeat() can only be used in text expressions");
   }
-  dt(n, e, t) {
+  dt(a, e, t) {
     let i;
     t === void 0 ? t = e : e !== void 0 && (i = e);
     const r = [], o = [];
-    let a = 0;
-    for (const s of n) r[a] = i ? i(s, a) : a, o[a] = t(s, a), a++;
+    let n = 0;
+    for (const s of a) r[n] = i ? i(s, n) : n, o[n] = t(s, n), n++;
     return { values: o, keys: r };
   }
-  render(n, e, t) {
-    return this.dt(n, e, t).values;
+  render(a, e, t) {
+    return this.dt(a, e, t).values;
   }
-  update(n, [e, t, i]) {
-    const r = Pi(n), { values: o, keys: a } = this.dt(e, t, i);
-    if (!Array.isArray(r)) return this.ut = a, o;
+  update(a, [e, t, i]) {
+    const r = Ri(a), { values: o, keys: n } = this.dt(e, t, i);
+    if (!Array.isArray(r)) return this.ut = n, o;
     const s = this.ut ??= [], l = [];
-    let d, h, c = 0, _ = r.length - 1, p = 0, b = o.length - 1;
-    for (; c <= _ && p <= b; ) if (r[c] === null) c++;
-    else if (r[_] === null) _--;
-    else if (s[c] === a[p]) l[p] = G(r[c], o[p]), c++, p++;
-    else if (s[_] === a[b]) l[b] = G(r[_], o[b]), _--, b--;
-    else if (s[c] === a[b]) l[b] = G(r[c], o[b]), ae(n, l[b + 1], r[c]), c++, b--;
-    else if (s[_] === a[p]) l[p] = G(r[_], o[p]), ae(n, r[c], r[_]), _--, p++;
-    else if (d === void 0 && (d = $t(a, p, b), h = $t(s, c, _)), d.has(s[c])) if (d.has(s[_])) {
-      const y = h.get(a[p]), $ = y !== void 0 ? r[y] : null;
-      if ($ === null) {
-        const g = ae(n, r[c]);
-        G(g, o[p]), l[p] = g;
-      } else l[p] = G($, o[p]), ae(n, r[c], $), r[y] = null;
-      p++;
-    } else Be(r[_]), _--;
-    else Be(r[c]), c++;
-    for (; p <= b; ) {
-      const y = ae(n, l[b + 1]);
-      G(y, o[p]), l[p++] = y;
+    let d, _, c = 0, f = r.length - 1, h = 0, m = o.length - 1;
+    for (; c <= f && h <= m; ) if (r[c] === null) c++;
+    else if (r[f] === null) f--;
+    else if (s[c] === n[h]) l[h] = X(r[c], o[h]), c++, h++;
+    else if (s[f] === n[m]) l[m] = X(r[f], o[m]), f--, m--;
+    else if (s[c] === n[m]) l[m] = X(r[c], o[m]), xe(a, l[m + 1], r[c]), c++, m--;
+    else if (s[f] === n[h]) l[h] = X(r[f], o[h]), xe(a, r[c], r[f]), f--, h++;
+    else if (d === void 0 && (d = Ut(n, h, m), _ = Ut(s, c, f)), d.has(s[c])) if (d.has(s[f])) {
+      const y = _.get(n[h]), S = y !== void 0 ? r[y] : null;
+      if (S === null) {
+        const p = xe(a, r[c]);
+        X(p, o[h]), l[h] = p;
+      } else l[h] = X(S, o[h]), xe(a, r[c], S), r[y] = null;
+      h++;
+    } else ht(r[f]), f--;
+    else ht(r[c]), c++;
+    for (; h <= m; ) {
+      const y = xe(a, l[m + 1]);
+      X(y, o[h]), l[h++] = y;
     }
-    for (; c <= _; ) {
+    for (; c <= f; ) {
       const y = r[c++];
-      y !== null && Be(y);
+      y !== null && ht(y);
     }
-    return this.ut = a, Mi(n, l), Y;
+    return this.ut = n, Di(a, l), J;
   }
 });
-var wt, St;
-(function(n) {
-  n.language = "language", n.system = "system", n.comma_decimal = "comma_decimal", n.decimal_comma = "decimal_comma", n.space_comma = "space_comma", n.none = "none";
-})(wt || (wt = {})), function(n) {
-  n.language = "language", n.system = "system", n.am_pm = "12", n.twenty_four = "24";
-}(St || (St = {}));
-function Li(n) {
-  return n.substr(0, n.indexOf("."));
+var Ft, Gt;
+(function(a) {
+  a.language = "language", a.system = "system", a.comma_decimal = "comma_decimal", a.decimal_comma = "decimal_comma", a.space_comma = "space_comma", a.none = "none";
+})(Ft || (Ft = {})), function(a) {
+  a.language = "language", a.system = "system", a.am_pm = "12", a.twenty_four = "24";
+}(Gt || (Gt = {}));
+function Ni(a) {
+  return a.substr(0, a.indexOf("."));
 }
-var Hi = ["closed", "locked", "off"], he = function(n, e, t, i) {
+var Oi = ["closed", "locked", "off"], Ae = function(a, e, t, i) {
   i = i || {}, t = t ?? {};
   var r = new Event(e, { bubbles: i.bubbles === void 0 || i.bubbles, cancelable: !!i.cancelable, composed: i.composed === void 0 || i.composed });
-  return r.detail = t, n.dispatchEvent(r), r;
-}, se = function(n) {
-  he(window, "haptic", n);
-}, Ni = function(n, e, t) {
-  t === void 0 && (t = !1), t ? history.replaceState(null, "", e) : history.pushState(null, "", e), he(window, "location-changed", { replace: t });
-}, Ri = function(n, e, t) {
+  return r.detail = t, a.dispatchEvent(r), r;
+}, $e = function(a) {
+  Ae(window, "haptic", a);
+}, Bi = function(a, e, t) {
+  t === void 0 && (t = !1), t ? history.replaceState(null, "", e) : history.pushState(null, "", e), Ae(window, "location-changed", { replace: t });
+}, zi = function(a, e, t) {
   t === void 0 && (t = !0);
-  var i, r = Li(e), o = r === "group" ? "homeassistant" : r;
+  var i, r = Ni(e), o = r === "group" ? "homeassistant" : r;
   switch (r) {
     case "lock":
       i = t ? "unlock" : "lock";
@@ -655,39 +655,39 @@ var Hi = ["closed", "locked", "off"], he = function(n, e, t, i) {
     default:
       i = t ? "turn_on" : "turn_off";
   }
-  return n.callService(o, i, { entity_id: e });
-}, Bi = function(n, e) {
-  var t = Hi.includes(n.states[e].state);
-  return Ri(n, e, t);
-}, Di = function(n, e, t, i) {
+  return a.callService(o, i, { entity_id: e });
+}, Ii = function(a, e) {
+  var t = Oi.includes(a.states[e].state);
+  return zi(a, e, t);
+}, Ui = function(a, e, t, i) {
   if (i || (i = { action: "more-info" }), !i.confirmation || i.confirmation.exemptions && i.confirmation.exemptions.some(function(o) {
     return o.user === e.user.id;
-  }) || (se("warning"), confirm(i.confirmation.text || "Are you sure you want to " + i.action + "?"))) switch (i.action) {
+  }) || ($e("warning"), confirm(i.confirmation.text || "Are you sure you want to " + i.action + "?"))) switch (i.action) {
     case "more-info":
-      (t.entity || t.camera_image) && he(n, "hass-more-info", { entityId: t.entity ? t.entity : t.camera_image });
+      (t.entity || t.camera_image) && Ae(a, "hass-more-info", { entityId: t.entity ? t.entity : t.camera_image });
       break;
     case "navigate":
-      i.navigation_path && Ni(0, i.navigation_path);
+      i.navigation_path && Bi(0, i.navigation_path);
       break;
     case "url":
       i.url_path && window.open(i.url_path);
       break;
     case "toggle":
-      t.entity && (Bi(e, t.entity), se("success"));
+      t.entity && (Ii(e, t.entity), $e("success"));
       break;
     case "call-service":
-      if (!i.service) return void se("failure");
+      if (!i.service) return void $e("failure");
       var r = i.service.split(".", 2);
-      e.callService(r[0], r[1], i.service_data, i.target), se("success");
+      e.callService(r[0], r[1], i.service_data, i.target), $e("success");
       break;
     case "fire-dom-event":
-      he(n, "ll-custom", i);
+      Ae(a, "ll-custom", i);
   }
-}, kt = function(n, e, t, i) {
+}, Fi = function(a, e, t, i) {
   var r;
-  i === "double_tap" && t.double_tap_action ? r = t.double_tap_action : i === "hold" && t.hold_action ? r = t.hold_action : i === "tap" && t.tap_action && (r = t.tap_action), Di(n, e, t, r);
+  i === "double_tap" && t.double_tap_action ? r = t.double_tap_action : i === "hold" && t.hold_action ? r = t.hold_action : i === "tap" && t.tap_action && (r = t.tap_action), Ui(a, e, t, r);
 };
-const Oe = {
+const mt = {
   // Multi-Stage Fade & Decay defaults
   fade_transition_enabled: !1,
   fade_trigger: "on_inactive",
@@ -739,31 +739,31 @@ const Oe = {
   haptic_type: "light",
   slider_stepped_movement: !1,
   tap_slider_to_toggle: !1,
-  slider_style: "full",
+  slider_style: "circle",
   full_slider_opacity: 100,
-  show_slider_percent: !0,
+  show_slider_percent: !1,
   slider_color: "",
   slider_track_color: "",
-  slider_height: 14,
-  slider_border_radius: 6,
+  slider_height: 11,
+  slider_border_radius: 5,
   slider_start_offset: 0,
   slider_end_offset: 0,
   slider_spacing: 8,
-  show_slider: !0,
-  hide_slider_when_off: !1,
+  show_slider: !1,
+  hide_slider_when_off: !0,
   // Light color and temperature sliders
-  show_color_temp: !1,
-  hide_color_temp_when_off: !1,
+  show_color_temp: !0,
+  hide_color_temp_when_off: !0,
   color_temp_type: "gradient",
-  color_temp_height: 14,
-  color_temp_border_radius: 6,
+  color_temp_height: 12,
+  color_temp_border_radius: 5,
   color_temp_start_offset: 0,
   color_temp_end_offset: 0,
   show_color_picker: !1,
-  hide_color_picker_when_off: !1,
-  show_color_slider: !1,
-  hide_color_slider_when_off: !1,
-  color_slider_height: 14,
+  hide_color_picker_when_off: !0,
+  show_color_slider: !0,
+  hide_color_slider_when_off: !0,
+  color_slider_height: 12,
   color_slider_border_radius: 6,
   color_slider_start_offset: 0,
   color_slider_end_offset: 0,
@@ -776,21 +776,21 @@ const Oe = {
   show_name: !0,
   show_state: !0,
   fill_container: !1,
-  overflow_hidden: !0,
+  overflow_hidden: !1,
   visibility_state: "always",
-  layout: "default",
+  layout: "horizontal",
   card_layout: "normal",
   primary_info: "name",
-  secondary_info: "state",
+  secondary_info: "last-updated",
   font_size_primary: 14,
-  font_size_secondary: 12,
-  font_weight_primary: "bold",
-  text_color_primary: "",
-  text_color_secondary: "",
+  font_size_secondary: 15,
+  font_weight_primary: "800",
+  text_color_primary: "rgb(255, 255, 255)",
+  text_color_secondary: "rgb(255, 255, 255)",
   text_scrolling_primary: "none",
   text_scrolling_secondary: "none",
   text_scrolling_speed: 10,
-  text_transform_primary: "none",
+  text_transform_primary: "capitalize",
   text_transform_secondary: "capitalize",
   letter_spacing: -0.5,
   line_height: 1.1,
@@ -801,14 +801,22 @@ const Oe = {
   sub_button_spacing: -4,
   sub_button_padding: 6,
   sub_button_alignment: "flex-end",
-  text_offset_x: 0,
-  text_offset_y: 0,
+  text_offset_x: -28,
+  text_offset_y: 2,
+  primary_text_offset_x: 0,
+  primary_text_offset_y: 0,
+  primary_text_start_offset: 8,
+  primary_text_end_offset: 250,
+  secondary_text_offset_x: 0,
+  secondary_text_offset_y: 0,
+  secondary_text_start_offset: 8,
+  secondary_text_end_offset: 250,
   features_offset_x: 0,
   features_offset_y: 0,
   // Box shadow and blur
   box_shadow: "none",
   backdrop_blur: 0,
-  transition_duration: 300,
+  transition_duration: 1e4,
   // Actions
   tap_action: { action: "toggle" },
   hold_action: { action: "more-info" },
@@ -835,6 +843,7 @@ const Oe = {
   sub_button_2_tap_action: { action: "toggle" },
   sub_button_2_hold_action: { action: "none" },
   sub_button_2_double_tap_action: { action: "none" },
+  // Sub-button 3 defaults
   sub_button_3_entity: "",
   sub_button_3_type: "button",
   sub_button_3_icon: "",
@@ -845,6 +854,7 @@ const Oe = {
   sub_button_3_tap_action: { action: "toggle" },
   sub_button_3_hold_action: { action: "none" },
   sub_button_3_double_tap_action: { action: "none" },
+  // Sub-button 4 defaults
   sub_button_4_entity: "",
   sub_button_4_type: "button",
   sub_button_4_icon: "",
@@ -855,15 +865,35 @@ const Oe = {
   sub_button_4_tap_action: { action: "toggle" },
   sub_button_4_hold_action: { action: "none" },
   sub_button_4_double_tap_action: { action: "none" },
-  // Miscellaneous
+  // Miscellaneous & Icons
+  show_icon: !1,
+  icon: "",
+  icon_type: "none",
+  icon_color: "var(--primary-color)",
+  icon_shape: "circle",
+  icon_animation: "none",
+  icon_opacity: 100,
+  icon_rotate: 0,
+  icon_size: 16,
+  icon_margin: -11,
+  icon_container_size: 20,
+  active_pulse: !1,
+  text_alignment: "left",
+  content_alignment: "flex-start",
+  icon_offset_x: 0,
+  icon_offset_y: 0,
+  badge_icon: "",
+  badge_color: "",
+  badge_size: 16,
+  badge_offset: -2,
   custom_styles: ""
 };
-var Oi = Object.defineProperty, Ye = (n, e, t, i) => {
-  for (var r = void 0, o = n.length - 1, a; o >= 0; o--)
-    (a = n[o]) && (r = a(e, t, r) || r);
-  return r && Oi(e, t, r), r;
+var Gi = Object.defineProperty, Ct = (a, e, t, i) => {
+  for (var r = void 0, o = a.length - 1, n; o >= 0; o--)
+    (n = a[o]) && (r = n(e, t, r) || r);
+  return r && Gi(e, t, r), r;
 };
-const zi = [
+const Vi = [
   { name: "entity", selector: { entity: {} } },
   { name: "name", selector: { text: {} } },
   { name: "visibility_state", selector: { select: { options: [
@@ -909,7 +939,7 @@ const zi = [
   { name: "show_state", selector: { boolean: {} } },
   { name: "fill_container", selector: { boolean: {} } },
   { name: "overflow_hidden", selector: { boolean: {} } }
-], Ii = [
+], Wi = [
   { name: "theme_preset", selector: { select: { options: [
     { value: "default", label: "Default (Card Colors)" },
     { value: "glassmorphism", label: "Frosted Glass (Glassmorphism)" },
@@ -982,7 +1012,7 @@ const zi = [
   { name: "fade_stage_3_duration", selector: { number: { min: 0, max: 7200, mode: "slider", unit_of_measurement: "sec", step: 30 } } },
   { name: "fade_stage_3_pickup", selector: { boolean: {} } },
   { name: "fade_stage_3_color", selector: { color_rgb: {} } }
-], Ui = [
+], Yi = [
   { name: "use_light_color", label: "Dynamic Light Color Accent (Mushroom/Bubble Style)", selector: { boolean: {} } },
   { name: "haptic_feedback", label: "Haptic Feedback Vibrations (Mobile / Companion App)", selector: { boolean: {} } },
   { name: "haptic_type", label: "Haptic Vibration Intensity / Pattern", selector: { select: { options: [
@@ -1048,7 +1078,7 @@ const zi = [
     { value: "hold", label: "Long Press / Hold Card (Recommended)" },
     { value: "double_tap", label: "Double Tap Card" }
   ] } } }
-], Fi = [
+], qi = [
   { name: "card_padding", label: "Card Base Padding (All Sides px)", selector: { number: { min: 0, max: 64, mode: "slider" } } },
   { name: "card_padding_vertical", label: "Card Vertical Padding (Top/Bottom px)", selector: { number: { min: 0, max: 64, mode: "slider" } } },
   { name: "card_padding_horizontal", label: "Card Horizontal Padding (Left/Right px)", selector: { number: { min: 0, max: 64, mode: "slider" } } },
@@ -1095,9 +1125,15 @@ const zi = [
   ] } } },
   { name: "text_offset_x", selector: { number: { min: -150, max: 250, mode: "slider" } } },
   { name: "text_offset_y", selector: { number: { min: -150, max: 250, mode: "slider" } } },
+  { name: "primary_text_start_offset", selector: { number: { min: -150, max: 250, mode: "slider" } } },
+  { name: "primary_text_end_offset", selector: { number: { min: -150, max: 250, mode: "slider" } } },
+  { name: "primary_text_offset_y", selector: { number: { min: -150, max: 250, mode: "slider" } } },
+  { name: "secondary_text_start_offset", selector: { number: { min: -150, max: 250, mode: "slider" } } },
+  { name: "secondary_text_end_offset", selector: { number: { min: -150, max: 250, mode: "slider" } } },
+  { name: "secondary_text_offset_y", selector: { number: { min: -150, max: 250, mode: "slider" } } },
   { name: "features_offset_x", selector: { number: { min: -150, max: 250, mode: "slider" } } },
   { name: "features_offset_y", selector: { number: { min: -150, max: 250, mode: "slider" } } }
-], Gi = [
+], Ki = [
   { name: "text_color_mode", selector: { select: { options: [
     { value: "selected", label: "Fixed Selected Color (Default)" },
     { value: "inverse", label: "Inverse Dynamic Text (Blend Mode Difference)" },
@@ -1113,6 +1149,12 @@ const zi = [
   ] } } },
   { name: "text_color_primary", selector: { color_rgb: {} } },
   { name: "text_color_secondary", selector: { color_rgb: {} } },
+  { name: "primary_text_start_offset", selector: { number: { min: -150, max: 250, mode: "slider" } } },
+  { name: "primary_text_end_offset", selector: { number: { min: -150, max: 250, mode: "slider" } } },
+  { name: "primary_text_offset_y", selector: { number: { min: -150, max: 250, mode: "slider" } } },
+  { name: "secondary_text_start_offset", selector: { number: { min: -150, max: 250, mode: "slider" } } },
+  { name: "secondary_text_end_offset", selector: { number: { min: -150, max: 250, mode: "slider" } } },
+  { name: "secondary_text_offset_y", selector: { number: { min: -150, max: 250, mode: "slider" } } },
   { name: "text_scrolling_primary", selector: { select: { options: [
     { value: "none", label: "None (Standard Truncate with Ellipsis)" },
     { value: "marquee", label: "Marquee (Smooth Bounce / Ping-Pong)" },
@@ -1140,7 +1182,7 @@ const zi = [
   ] } } },
   { name: "letter_spacing", selector: { number: { min: -4, max: 16, mode: "slider", step: 0.5 } } },
   { name: "line_height", selector: { number: { min: 0.5, max: 3.5, mode: "slider", step: 0.05 } } }
-], Ct = [
+], Vt = [
   { name: "sub_button_alignment", selector: { select: { options: [
     { value: "flex-end", label: "Right Aligned (Default)" },
     { value: "flex-start", label: "Left Aligned" },
@@ -1152,10 +1194,10 @@ const zi = [
   { name: "sub_button_padding", label: "Sub-Button Internal Padding (px)", selector: { number: { min: 0, max: 48, mode: "slider" } } },
   { name: "sub_button_container_padding", label: "Container Top Padding (px)", selector: { number: { min: 0, max: 48, mode: "slider" } } }
 ];
-function Ae(n) {
+function nt(a) {
   return [
-    { name: `sub_button_${n}_entity`, selector: { entity: {} } },
-    { name: `sub_button_${n}_type`, selector: { select: { options: [
+    { name: `sub_button_${a}_entity`, selector: { entity: {} } },
+    { name: `sub_button_${a}_type`, selector: { select: { options: [
       { value: "button", label: "Standard Action Button (Default)" },
       { value: "play_pause", label: "Media: Play/Pause Dynamic Toggle" },
       { value: "next", label: "Media: Next Track" },
@@ -1180,50 +1222,220 @@ function Ae(n) {
       { value: "color_picker", label: "Inline Control: Mini RGB Hue Slider" },
       { value: "brightness", label: "Inline Control: Direct Brightness Slider" }
     ] } } },
-    { name: `sub_button_${n}_icon`, selector: { icon: {} } },
-    { name: `sub_button_${n}_name`, selector: { text: {} } },
-    { name: `sub_button_${n}_show_state`, selector: { boolean: {} } },
-    { name: `sub_button_${n}_color`, selector: { color_rgb: {} } },
-    { name: `sub_button_${n}_show_background`, selector: { boolean: {} } },
-    { name: `sub_button_${n}_tap_action`, selector: { "ui-action": {} } },
-    { name: `sub_button_${n}_hold_action`, selector: { "ui-action": {} } },
-    { name: `sub_button_${n}_double_tap_action`, selector: { "ui-action": {} } }
+    { name: `sub_button_${a}_icon`, selector: { icon: {} } },
+    { name: `sub_button_${a}_name`, selector: { text: {} } },
+    { name: `sub_button_${a}_show_state`, selector: { boolean: {} } },
+    { name: `sub_button_${a}_color`, selector: { color_rgb: {} } },
+    { name: `sub_button_${a}_show_background`, selector: { boolean: {} } },
+    { name: `sub_button_${a}_tap_action`, selector: { "ui-action": {} } },
+    { name: `sub_button_${a}_hold_action`, selector: { "ui-action": {} } },
+    { name: `sub_button_${a}_double_tap_action`, selector: { "ui-action": {} } }
   ];
 }
-const Vi = Ae(1), Wi = Ae(2), Yi = Ae(3), qi = Ae(4), Ki = [
+const Xi = nt(1), Zi = nt(2), Qi = nt(3), Ji = nt(4), ji = [
   { name: "tap_action", selector: { "ui-action": {} } },
   { name: "hold_action", selector: { "ui-action": {} } },
   { name: "double_tap_action", selector: { "ui-action": {} } },
   { name: "custom_styles", selector: { text: { multiline: !0 } } }
 ];
-function L(n) {
-  if (!n) return;
-  if (Array.isArray(n)) {
+function R(a) {
+  if (!a) return;
+  if (Array.isArray(a)) {
     const i = (r) => Math.round(Math.max(0, Math.min(255, r))).toString(16).padStart(2, "0");
-    return `#${i(n[0] ?? 0)}${i(n[1] ?? 0)}${i(n[2] ?? 0)}`;
+    return `#${i(a[0] ?? 0)}${i(a[1] ?? 0)}${i(a[2] ?? 0)}`;
   }
-  if (typeof n != "string") return;
-  if (n.startsWith("#")) return n;
-  const e = n.match(/rgba?\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+  if (typeof a != "string") return;
+  if (a.startsWith("#")) return a;
+  const e = a.match(/rgba?\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
   if (e) {
     const i = (r) => Math.round(Math.max(0, Math.min(255, parseInt(r, 10)))).toString(16).padStart(2, "0");
     return `#${i(e[1])}${i(e[2])}${i(e[3])}`;
   }
-  const t = n.match(/^(\d+)\s*,\s*(\d+)\s*,\s*(\d+)$/);
+  const t = a.match(/^(\d+)\s*,\s*(\d+)\s*,\s*(\d+)$/);
   if (t) {
     const i = (r) => Math.round(Math.max(0, Math.min(255, parseInt(r, 10)))).toString(16).padStart(2, "0");
     return `#${i(t[1])}${i(t[2])}${i(t[3])}`;
   }
-  return n;
+  return a;
 }
-function P(n) {
-  const e = L(n);
+function P(a) {
+  const e = R(a);
   if (!e || !e.startsWith("#") || e.length < 7) return;
   const t = parseInt(e.slice(1, 3), 16), i = parseInt(e.slice(3, 5), 16), r = parseInt(e.slice(5, 7), 16);
   if (!(isNaN(t) || isNaN(i) || isNaN(r)))
     return [t, i, r];
 }
-class _e extends Z {
+const er = {
+  entity: "Entity",
+  name: "Name (Optional Override)",
+  theme_preset: "Visual Design Theme Preset",
+  hover_effect: "Card Hover / Interaction Effect",
+  layout: "Content Flow Layout",
+  card_layout: "Card Sizing",
+  primary_info: "Primary Text Display",
+  secondary_info: "Secondary Text Display",
+  features_position: "Slider / Controls Position",
+  aspect_ratio: "Card Aspect Ratio",
+  show_name: "Show Primary Name",
+  show_state: "Show Secondary State",
+  visibility_state: "Conditional Visibility / Display Filter",
+  fill_container: "Fill Container Height (100%)",
+  overflow_hidden: "Clip Overflow Content",
+  show_slider: "Interactive Slider",
+  hide_slider_when_off: "Hide Main Slider When Off",
+  slider_style: "Slider Visual Style",
+  full_slider_opacity: "Full Card Slider Background Opacity %",
+  show_slider_percent: "Show Live Percentage Badge on Slider",
+  slider_height: "Slider Track Height (px)",
+  slider_border_radius: "Slider Track Roundness (px)",
+  slider_start_offset: "Main Slider Start Position (Left Offset px)",
+  slider_end_offset: "Main Slider End Position (Right Offset px)",
+  show_color_temp: "Expanding Color Temp Slider (Lights)",
+  hide_color_temp_when_off: "Hide Color Temp Slider When Off",
+  color_temp_height: "Color Temp Slider Height (px)",
+  color_temp_border_radius: "Color Temp Slider Corner Radius (px)",
+  color_temp_start_offset: "Color Temp Start Position (Left Offset px)",
+  color_temp_end_offset: "Color Temp End Position (Right Offset px)",
+  show_color_slider: "Expanding Color Hue Slider (Lights)",
+  hide_color_slider_when_off: "Hide Color Hue Slider When Off",
+  color_slider_height: "Color Hue Slider Height (px)",
+  color_slider_border_radius: "Color Hue Slider Corner Radius (px)",
+  color_slider_start_offset: "Color Hue Start Position (Left Offset px)",
+  color_slider_end_offset: "Color Hue End Position (Right Offset px)",
+  font_size_primary: "Primary Font Size (px)",
+  font_size_secondary: "Secondary Font Size (px)",
+  font_weight_primary: "Primary Text Weight",
+  text_color_primary: "Primary Text Color",
+  text_color_secondary: "Secondary Text Color",
+  text_scrolling_primary: "Primary Text Scrolling Effect",
+  text_scrolling_secondary: "Secondary Text Scrolling Effect",
+  text_scrolling_speed: "Text Scrolling Speed (seconds)",
+  text_transform_primary: "Primary Text Case",
+  text_transform_secondary: "Secondary Text Case",
+  letter_spacing: "Letter Spacing (px)",
+  line_height: "Line Height",
+  card_padding: "Card Inner Base Padding (px)",
+  card_padding_vertical: "Vertical Padding (Top/Bottom px)",
+  card_padding_horizontal: "Horizontal Padding (Left/Right px)",
+  card_padding_top: "Top Padding (px)",
+  card_padding_bottom: "Bottom Padding (px)",
+  card_padding_left: "Left Padding (px)",
+  card_padding_right: "Right Padding (px)",
+  card_margin: "Card Outer Margin (px)",
+  card_margin_vertical: "Card Vertical Margin / Separator (px)",
+  card_margin_horizontal: "Card Horizontal Margin / Separator (px)",
+  card_margin_top: "Card Margin Top (px)",
+  card_margin_bottom: "Card Margin Bottom (px)",
+  card_margin_left: "Card Margin Left (px)",
+  card_margin_right: "Card Margin Right (px)",
+  text_padding: "Text Base Padding (px)",
+  text_padding_vertical: "Text Vertical Padding (px)",
+  text_padding_horizontal: "Text Horizontal Padding (px)",
+  features_padding: "Controls Container Padding (px)",
+  features_padding_vertical: "Controls Vertical Padding (px)",
+  features_padding_horizontal: "Controls Horizontal Padding (px)",
+  sub_button_container_padding: "Sub-Buttons Container Padding (px)",
+  content_spacing: "Content Gap (Text, Features px)",
+  text_spacing: "Text Gap (Primary & Secondary px)",
+  features_margin: "Features Margin Top (px)",
+  slider_spacing: "Gap Between Multiple Sliders (px)",
+  sub_button_spacing: "Sub-Buttons Gap (px)",
+  sub_button_padding: "Sub-Buttons Padding (px)",
+  sub_button_alignment: "Sub-Buttons Alignment & Distribution",
+  card_width: "Card Width (e.g. 100%, 300px)",
+  card_max_width: "Card Max Width (e.g. 400px, 100%)",
+  card_height: "Card Fixed Height (e.g. auto, 120px)",
+  card_min_height: "Card Minimum Height (px)",
+  text_box_width: "Text Box / Info Area Width (e.g. 100%, 180px, auto)",
+  text_alignment: "Text Alignment",
+  content_alignment: "Content Box Alignment",
+  text_offset_x: "Text Offset X (px)",
+  text_offset_y: "Text Offset Y (px)",
+  primary_text_start_offset: "Primary Text Start Position (Left Offset px)",
+  primary_text_end_offset: "Primary Text End Position (Right Margin px)",
+  primary_text_offset_x: "Primary Text Horizontal Offset X (px)",
+  primary_text_offset_y: "Primary Text Vertical Offset Y (px)",
+  secondary_text_start_offset: "Secondary Text Start Position (Left Offset px)",
+  secondary_text_end_offset: "Secondary Text End Position (Right Margin px)",
+  secondary_text_offset_x: "Secondary Text Horizontal Offset X (px)",
+  secondary_text_offset_y: "Secondary Text Vertical Offset Y (px)",
+  features_offset_x: "Controls Offset X (px)",
+  features_offset_y: "Controls Offset Y (px)",
+  fade_transition_enabled: "Enable Multi-Stage Fade & Decay",
+  fade_trigger: "Fade Trigger Mode",
+  fade_target: "Fade Color Application Target",
+  fade_smooth_retrigger: "Smooth Re-trigger (Pick up current live color if state changes mid-fade)",
+  show_decay_slider: "Show Live Cooldown / Decay Progress Bar",
+  decay_slider_height: "Decay Slider Height (px)",
+  decay_slider_position: "Decay Slider Position",
+  fade_stage_1_duration: "Stage 1 Duration (e.g. 60s for 1 min quick fade)",
+  fade_stage_1_pickup: "Stage 1: Pick up from active/live state color",
+  fade_stage_1_color: "Stage 1 Target Color (e.g. Amber / Orange)",
+  fade_stage_2_duration: "Stage 2 Duration (e.g. 600s for 10 min mid fade)",
+  fade_stage_2_pickup: "Stage 2: Pick up where Stage 1 left off",
+  fade_stage_2_color: "Stage 2 Target Color (e.g. Yellow / Lime)",
+  fade_stage_3_duration: "Stage 3 Duration (e.g. 1800s for 30 min final fade)",
+  fade_stage_3_pickup: "Stage 3: Pick up where Stage 2 left off",
+  fade_stage_3_color: "Stage 3 Final Color (e.g. Resting Green)",
+  bg_color: "Card Background Color",
+  bg_opacity: "Background Opacity %",
+  border_radius: "Border Radius (px)",
+  card_border_width: "Border Width (px)",
+  card_border_color: "Border Color",
+  card_border_style: "Border Style",
+  active_color: "Active State Color",
+  inactive_color: "Inactive State Color",
+  box_shadow: "Box Shadow Preset",
+  backdrop_blur: "Backdrop Blur (Frosted Glass px)",
+  card_opacity: "Card Opacity %",
+  transition_duration: "Transition Speed (ms)",
+  active_glow: "Glow Card Outer Border When Active",
+  tap_action: "Card Tap Action",
+  hold_action: "Card Hold Action",
+  double_tap_action: "Card Double Tap Action",
+  sub_button_1_entity: "Entity",
+  sub_button_1_type: "Control Type",
+  sub_button_1_icon: "Icon Override",
+  sub_button_1_name: "Label Text",
+  sub_button_1_show_state: "Show Live State Text / Chip",
+  sub_button_1_color: "Color",
+  sub_button_1_show_background: "Show Background",
+  sub_button_1_tap_action: "Tap Action",
+  sub_button_1_hold_action: "Hold Action",
+  sub_button_1_double_tap_action: "Double Tap Action",
+  sub_button_2_entity: "Entity",
+  sub_button_2_type: "Control Type",
+  sub_button_2_icon: "Icon Override",
+  sub_button_2_name: "Label Text",
+  sub_button_2_show_state: "Show Live State Text / Chip",
+  sub_button_2_color: "Color",
+  sub_button_2_show_background: "Show Background",
+  sub_button_2_tap_action: "Tap Action",
+  sub_button_2_hold_action: "Hold Action",
+  sub_button_2_double_tap_action: "Double Tap Action",
+  sub_button_3_entity: "Entity",
+  sub_button_3_type: "Control Type",
+  sub_button_3_icon: "Icon Override",
+  sub_button_3_name: "Label Text",
+  sub_button_3_show_state: "Show Live State Text / Chip",
+  sub_button_3_color: "Color",
+  sub_button_3_show_background: "Show Background",
+  sub_button_3_tap_action: "Tap Action",
+  sub_button_3_hold_action: "Hold Action",
+  sub_button_3_double_tap_action: "Double Tap Action",
+  sub_button_4_entity: "Entity",
+  sub_button_4_type: "Control Type",
+  sub_button_4_icon: "Icon Override",
+  sub_button_4_name: "Label Text",
+  sub_button_4_show_state: "Show Live State Text / Chip",
+  sub_button_4_color: "Color",
+  sub_button_4_show_background: "Show Background",
+  sub_button_4_tap_action: "Tap Action",
+  sub_button_4_hold_action: "Hold Action",
+  sub_button_4_double_tap_action: "Double Tap Action",
+  custom_styles: "Scoped Custom CSS Injection"
+};
+class Me extends le {
   constructor() {
     super(...arguments), this._openPanels = {
       core: !0,
@@ -1243,176 +1455,15 @@ class _e extends Z {
     const t = { ...e };
     if (t.bg_color) {
       const i = typeof t.bg_color == "string" ? t.bg_color.match(/rgba\s*\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*([\d.]+)\s*\)/i) : null;
-      i && t.bg_opacity === void 0 && (t.bg_opacity = Math.round(parseFloat(i[1]) * 100)), t.bg_color = L(t.bg_color);
+      i && t.bg_opacity === void 0 && (t.bg_opacity = Math.round(parseFloat(i[1]) * 100)), t.bg_color = R(t.bg_color);
     }
-    t.card_border_color && (t.card_border_color = L(t.card_border_color)), t.active_color && (t.active_color = L(t.active_color)), t.inactive_color && (t.inactive_color = L(t.inactive_color)), t.slider_color && (t.slider_color = L(t.slider_color)), t.slider_track_color && (t.slider_track_color = L(t.slider_track_color)), t.text_color_primary && (t.text_color_primary = L(t.text_color_primary)), t.text_color_secondary && (t.text_color_secondary = L(t.text_color_secondary)), t.sub_button_1_color && (t.sub_button_1_color = L(t.sub_button_1_color)), t.sub_button_2_color && (t.sub_button_2_color = L(t.sub_button_2_color)), t.sub_button_3_color && (t.sub_button_3_color = L(t.sub_button_3_color)), t.sub_button_4_color && (t.sub_button_4_color = L(t.sub_button_4_color)), this._config = {
-      ...Oe,
+    t.card_border_color && (t.card_border_color = R(t.card_border_color)), t.active_color && (t.active_color = R(t.active_color)), t.inactive_color && (t.inactive_color = R(t.inactive_color)), t.slider_color && (t.slider_color = R(t.slider_color)), t.slider_track_color && (t.slider_track_color = R(t.slider_track_color)), t.text_color_primary && (t.text_color_primary = R(t.text_color_primary)), t.text_color_secondary && (t.text_color_secondary = R(t.text_color_secondary)), t.sub_button_1_color && (t.sub_button_1_color = R(t.sub_button_1_color)), t.sub_button_2_color && (t.sub_button_2_color = R(t.sub_button_2_color)), t.sub_button_3_color && (t.sub_button_3_color = R(t.sub_button_3_color)), t.sub_button_4_color && (t.sub_button_4_color = R(t.sub_button_4_color)), this._config = {
+      ...mt,
       ...t
     };
   }
   _computeLabel(e) {
-    return {
-      entity: "Entity",
-      name: "Name (Optional Override)",
-      theme_preset: "Visual Design Theme Preset",
-      hover_effect: "Card Hover / Interaction Effect",
-      layout: "Content Flow Layout",
-      card_layout: "Card Sizing",
-      primary_info: "Primary Text Display",
-      secondary_info: "Secondary Text Display",
-      features_position: "Slider / Controls Position",
-      aspect_ratio: "Card Aspect Ratio",
-      show_name: "Show Primary Name",
-      show_state: "Show Secondary State",
-      visibility_state: "Conditional Visibility / Display Filter",
-      fill_container: "Fill Container Height (100%)",
-      overflow_hidden: "Clip Overflow Content",
-      show_slider: "Interactive Slider",
-      hide_slider_when_off: "Hide Main Slider When Off",
-      slider_style: "Slider Visual Style",
-      full_slider_opacity: "Full Card Slider Background Opacity %",
-      show_slider_percent: "Show Live Percentage Badge on Slider",
-      slider_height: "Slider Track Height (px)",
-      slider_border_radius: "Slider Track Roundness (px)",
-      slider_start_offset: "Main Slider Start Position (Left Offset px)",
-      slider_end_offset: "Main Slider End Position (Right Offset px)",
-      show_color_temp: "Expanding Color Temp Slider (Lights)",
-      hide_color_temp_when_off: "Hide Color Temp Slider When Off",
-      color_temp_height: "Color Temp Slider Height (px)",
-      color_temp_border_radius: "Color Temp Slider Corner Radius (px)",
-      color_temp_start_offset: "Color Temp Start Position (Left Offset px)",
-      color_temp_end_offset: "Color Temp End Position (Right Offset px)",
-      show_color_slider: "Expanding Color Hue Slider (Lights)",
-      hide_color_slider_when_off: "Hide Color Hue Slider When Off",
-      color_slider_height: "Color Hue Slider Height (px)",
-      color_slider_border_radius: "Color Hue Slider Corner Radius (px)",
-      color_slider_start_offset: "Color Hue Start Position (Left Offset px)",
-      color_slider_end_offset: "Color Hue End Position (Right Offset px)",
-      font_size_primary: "Primary Font Size (px)",
-      font_size_secondary: "Secondary Font Size (px)",
-      font_weight_primary: "Primary Text Weight",
-      text_color_primary: "Primary Text Color",
-      text_color_secondary: "Secondary Text Color",
-      text_scrolling_primary: "Primary Text Scrolling Effect",
-      text_scrolling_secondary: "Secondary Text Scrolling Effect",
-      text_scrolling_speed: "Text Scrolling Speed (seconds)",
-      text_transform_primary: "Primary Text Case",
-      text_transform_secondary: "Secondary Text Case",
-      letter_spacing: "Letter Spacing (px)",
-      line_height: "Line Height",
-      card_padding: "Card Inner Base Padding (px)",
-      card_padding_vertical: "Vertical Padding (Top/Bottom px)",
-      card_padding_horizontal: "Horizontal Padding (Left/Right px)",
-      card_padding_top: "Top Padding (px)",
-      card_padding_bottom: "Bottom Padding (px)",
-      card_padding_left: "Left Padding (px)",
-      card_padding_right: "Right Padding (px)",
-      card_margin: "Card Outer Margin (px)",
-      card_margin_vertical: "Card Vertical Margin / Separator (px)",
-      card_margin_horizontal: "Card Horizontal Margin / Separator (px)",
-      card_margin_top: "Card Margin Top (px)",
-      card_margin_bottom: "Card Margin Bottom (px)",
-      card_margin_left: "Card Margin Left (px)",
-      card_margin_right: "Card Margin Right (px)",
-      text_padding: "Text Block Base Padding (px)",
-      text_padding_vertical: "Text Vertical Padding (px)",
-      text_padding_horizontal: "Text Horizontal Padding (px)",
-      features_padding: "Controls Container Padding (px)",
-      features_padding_vertical: "Controls Vertical Padding (px)",
-      features_padding_horizontal: "Controls Horizontal Padding (px)",
-      sub_button_container_padding: "Sub-Buttons Container Padding (px)",
-      content_spacing: "Content Gap (Text, Features px)",
-      text_spacing: "Text Gap (Primary & Secondary px)",
-      features_margin: "Features Margin Top (px)",
-      slider_spacing: "Gap Between Multiple Sliders (px)",
-      sub_button_spacing: "Sub-Buttons Gap (px)",
-      sub_button_padding: "Sub-Buttons Padding (px)",
-      sub_button_alignment: "Sub-Buttons Alignment & Distribution",
-      card_width: "Card Width (e.g. 100%, 300px)",
-      card_max_width: "Card Max Width (e.g. 400px, 100%)",
-      card_height: "Card Fixed Height (e.g. auto, 120px)",
-      card_min_height: "Card Minimum Height (px)",
-      text_box_width: "Text Box / Info Area Width (e.g. 100%, 180px, auto)",
-      text_alignment: "Text Alignment",
-      content_alignment: "Content Box Alignment",
-      text_offset_x: "Text Offset X (px)",
-      text_offset_y: "Text Offset Y (px)",
-      features_offset_x: "Controls Offset X (px)",
-      features_offset_y: "Controls Offset Y (px)",
-      fade_transition_enabled: "Enable Multi-Stage Fade & Decay",
-      fade_trigger: "Fade Trigger Mode",
-      fade_target: "Fade Color Application Target",
-      fade_smooth_retrigger: "Smooth Re-trigger (Pick up current live color if state changes mid-fade)",
-      show_decay_slider: "Show Live Cooldown / Decay Progress Bar",
-      decay_slider_height: "Decay Slider Height (px)",
-      decay_slider_position: "Decay Slider Position",
-      fade_stage_1_duration: "Stage 1 Duration (e.g. 60s for 1 min quick fade)",
-      fade_stage_1_pickup: "Stage 1: Pick up from active/live state color",
-      fade_stage_1_color: "Stage 1 Target Color (e.g. Amber / Orange)",
-      fade_stage_2_duration: "Stage 2 Duration (e.g. 600s for 10 min mid fade)",
-      fade_stage_2_pickup: "Stage 2: Pick up where Stage 1 left off",
-      fade_stage_2_color: "Stage 2 Target Color (e.g. Yellow / Lime)",
-      fade_stage_3_duration: "Stage 3 Duration (e.g. 1800s for 30 min final fade)",
-      fade_stage_3_pickup: "Stage 3: Pick up where Stage 2 left off",
-      fade_stage_3_color: "Stage 3 Final Color (e.g. Resting Green)",
-      bg_color: "Card Background Color",
-      bg_opacity: "Background Opacity %",
-      border_radius: "Border Radius (px)",
-      card_border_width: "Border Width (px)",
-      card_border_color: "Border Color",
-      card_border_style: "Border Style",
-      active_color: "Active State Color",
-      inactive_color: "Inactive State Color",
-      box_shadow: "Box Shadow Preset",
-      backdrop_blur: "Backdrop Blur (Frosted Glass px)",
-      card_opacity: "Card Opacity %",
-      transition_duration: "Transition Speed (ms)",
-      active_glow: "Glow Card Outer Border When Active",
-      tap_action: "Card Tap Action",
-      hold_action: "Card Hold Action",
-      double_tap_action: "Card Double Tap Action",
-      sub_button_1_entity: "Entity",
-      sub_button_1_type: "Control Type",
-      sub_button_1_icon: "Icon Override",
-      sub_button_1_name: "Label Text",
-      sub_button_1_show_state: "Show Live State Text / Chip",
-      sub_button_1_color: "Color",
-      sub_button_1_show_background: "Show Background",
-      sub_button_1_tap_action: "Tap Action",
-      sub_button_1_hold_action: "Hold Action",
-      sub_button_1_double_tap_action: "Double Tap Action",
-      sub_button_2_entity: "Entity",
-      sub_button_2_type: "Control Type",
-      sub_button_2_icon: "Icon Override",
-      sub_button_2_name: "Label Text",
-      sub_button_2_show_state: "Show Live State Text / Chip",
-      sub_button_2_color: "Color",
-      sub_button_2_show_background: "Show Background",
-      sub_button_2_tap_action: "Tap Action",
-      sub_button_2_hold_action: "Hold Action",
-      sub_button_2_double_tap_action: "Double Tap Action",
-      sub_button_3_entity: "Entity",
-      sub_button_3_type: "Control Type",
-      sub_button_3_icon: "Icon Override",
-      sub_button_3_name: "Label Text",
-      sub_button_3_show_state: "Show Live State Text / Chip",
-      sub_button_3_color: "Color",
-      sub_button_3_show_background: "Show Background",
-      sub_button_3_tap_action: "Tap Action",
-      sub_button_3_hold_action: "Hold Action",
-      sub_button_3_double_tap_action: "Double Tap Action",
-      sub_button_4_entity: "Entity",
-      sub_button_4_type: "Control Type",
-      sub_button_4_icon: "Icon Override",
-      sub_button_4_name: "Label Text",
-      sub_button_4_show_state: "Show Live State Text / Chip",
-      sub_button_4_color: "Color",
-      sub_button_4_show_background: "Show Background",
-      sub_button_4_tap_action: "Tap Action",
-      sub_button_4_hold_action: "Hold Action",
-      sub_button_4_double_tap_action: "Double Tap Action",
-      custom_styles: "Scoped Custom CSS Injection"
-    }[e.name] || e.name;
+    return er[e.name] || e.name;
   }
   _transformConfigForForm() {
     const e = { ...this._config };
@@ -1423,12 +1474,12 @@ class _e extends Z {
     if (t) {
       for (const o of t)
         if (o.name in i) {
-          const a = i[o.name];
-          Array.isArray(a) && a.length === 3 && a.every((s) => typeof s == "number") ? r[o.name] = `rgb(${a[0]}, ${a[1]}, ${a[2]})` : r[o.name] = a;
+          const n = i[o.name];
+          Array.isArray(n) && n.length === 3 && n.every((s) => typeof s == "number") ? r[o.name] = `rgb(${n[0]}, ${n[1]}, ${n[2]})` : r[o.name] = n;
         }
     } else
       Object.assign(r, i);
-    this._config = r, he(this, "config-changed", { config: this._config });
+    this._config = r, Ae(this, "config-changed", { config: this._config });
   }
   _togglePanel(e) {
     this._openPanels = {
@@ -1437,17 +1488,17 @@ class _e extends Z {
     }, this.requestUpdate();
   }
   _renderSection(e, t, i, r, o) {
-    const a = !!this._openPanels[e];
+    const n = !!this._openPanels[e];
     return w`
-      <div class="custom-panel ${a ? "open" : ""}">
+      <div class="custom-panel ${n ? "open" : ""}">
         <div class="panel-header" @click=${() => this._togglePanel(e)}>
           <div class="header-left">
             <span class="header-icon">${t}</span>
             <span class="header-title">${i}</span>
           </div>
-          <ha-icon class="chevron-icon ${a ? "rotated" : ""}" icon="mdi:chevron-down"></ha-icon>
+          <ha-icon class="chevron-icon ${n ? "rotated" : ""}" icon="mdi:chevron-down"></ha-icon>
         </div>
-        ${a ? w`
+        ${n ? w`
           <div class="panel-body">
             <ha-form
               .hass=${this.hass}
@@ -1457,22 +1508,22 @@ class _e extends Z {
               @value-changed=${(s) => this._valueChanged(s, r)}
             ></ha-form>
           </div>
-        ` : m}
+        ` : b}
       </div>
     `;
   }
   _renderSubButtonPanel(e, t, i, r) {
-    const o = `sub${e}`, a = !!this._openPanels[o];
+    const o = `sub${e}`, n = !!this._openPanels[o];
     return w`
-      <div class="sub-nested-panel ${a ? "open" : ""}">
+      <div class="sub-nested-panel ${n ? "open" : ""}">
         <div class="sub-panel-header" @click=${() => this._togglePanel(o)}>
           <div class="header-left">
             <span class="sub-dot ${t ? "active" : ""}"></span>
             <span class="sub-title">Sub-Button ${e} ${t ? `(${t})` : "• Inactive"}</span>
           </div>
-          <ha-icon class="chevron-icon ${a ? "rotated" : ""}" icon="mdi:chevron-down"></ha-icon>
+          <ha-icon class="chevron-icon ${n ? "rotated" : ""}" icon="mdi:chevron-down"></ha-icon>
         </div>
-        ${a ? w`
+        ${n ? w`
           <div class="sub-panel-body">
             <ha-form
               .hass=${this.hass}
@@ -1482,67 +1533,67 @@ class _e extends Z {
               @value-changed=${(s) => this._valueChanged(s, i)}
             ></ha-form>
           </div>
-        ` : m}
+        ` : b}
       </div>
     `;
   }
   render() {
     if (!this.hass || !this._config) return w``;
-    const e = this._transformConfigForForm(), t = this._config?.sub_button_1_entity || "", i = this._config?.sub_button_2_entity || "", r = this._config?.sub_button_3_entity || "", o = this._config?.sub_button_4_entity || "", a = !!this._openPanels.sub_buttons;
+    const e = this._transformConfigForForm(), t = this._config?.sub_button_1_entity || "", i = this._config?.sub_button_2_entity || "", r = this._config?.sub_button_3_entity || "", o = this._config?.sub_button_4_entity || "", n = !!this._openPanels.sub_buttons;
     return w`
       <div class="editor-container">
         <!-- 1. CORE & LAYOUT -->
-        ${this._renderSection("core", "📦", "Core & Layout", zi, e)}
+        ${this._renderSection("core", "📦", "Core & Layout", Vi, e)}
 
         <!-- 2. APPEARANCE & THEMING -->
-        ${this._renderSection("appearance", "🎨", "Appearance & Theming", Ii, e)}
+        ${this._renderSection("appearance", "🎨", "Appearance & Theming", Wi, e)}
 
         <!-- 3. SLIDERS & CONTROLS -->
-        ${this._renderSection("controls", "🎛️", "Sliders & Interactive Controls", Ui, e)}
+        ${this._renderSection("controls", "🎛️", "Sliders & Interactive Controls", Yi, e)}
 
         <!-- 4. SPACING, PADDING & SIZING -->
-        ${this._renderSection("spacing", "📏", "Spacing, Padding & Sizing", Fi, e)}
+        ${this._renderSection("spacing", "📏", "Spacing, Padding & Sizing", qi, e)}
 
         <!-- 5. TYPOGRAPHY & LIVE SCROLLING -->
-        ${this._renderSection("typography", "✍️", "Typography & Live Scrolling", Gi, e)}
+        ${this._renderSection("typography", "✍️", "Typography & Live Scrolling", Ki, e)}
 
         <!-- 6. CONSOLIDATED SUB-BUTTONS (1-4) -->
-        <div class="custom-panel ${a ? "open" : ""}">
+        <div class="custom-panel ${n ? "open" : ""}">
           <div class="panel-header" @click=${() => this._togglePanel("sub_buttons")}>
             <div class="header-left">
               <span class="header-icon">🔘</span>
               <span class="header-title">Sub-Buttons (1 – 4)</span>
             </div>
-            <ha-icon class="chevron-icon ${a ? "rotated" : ""}" icon="mdi:chevron-down"></ha-icon>
+            <ha-icon class="chevron-icon ${n ? "rotated" : ""}" icon="mdi:chevron-down"></ha-icon>
           </div>
-          ${a ? w`
+          ${n ? w`
             <div class="panel-body sub-buttons-master">
               <div class="section-subtitle">Global Sub-Button Layout</div>
               <ha-form
                 .hass=${this.hass}
                 .data=${e}
-                .schema=${Ct}
+                .schema=${Vt}
                 .computeLabel=${this._computeLabel}
-                @value-changed=${(s) => this._valueChanged(s, Ct)}
+                @value-changed=${(s) => this._valueChanged(s, Vt)}
               ></ha-form>
               
               <div class="sub-buttons-nested-list">
-                ${this._renderSubButtonPanel(1, t, Vi, e)}
-                ${this._renderSubButtonPanel(2, i, Wi, e)}
-                ${this._renderSubButtonPanel(3, r, Yi, e)}
-                ${this._renderSubButtonPanel(4, o, qi, e)}
+                ${this._renderSubButtonPanel(1, t, Xi, e)}
+                ${this._renderSubButtonPanel(2, i, Zi, e)}
+                ${this._renderSubButtonPanel(3, r, Qi, e)}
+                ${this._renderSubButtonPanel(4, o, Ji, e)}
               </div>
             </div>
-          ` : m}
+          ` : b}
         </div>
 
         <!-- 7. ACTIONS & CUSTOM STYLESHEET -->
-        ${this._renderSection("actions", "⚡", "Actions & Scoped CSS", Ki, e)}
+        ${this._renderSection("actions", "⚡", "Actions & Scoped CSS", ji, e)}
       </div>
     `;
   }
   static get styles() {
-    return Lt`
+    return qt`
       .editor-container {
         display: flex;
         flex-direction: column;
@@ -1661,25 +1712,25 @@ class _e extends Z {
     `;
   }
 }
-Ye([
-  Ce({ attribute: !1 })
-], _e.prototype, "hass");
-Ye([
-  Te()
-], _e.prototype, "_config");
-Ye([
-  Te()
-], _e.prototype, "_openPanels");
-customElements.get("antigravity-no-icon-card-editor") || customElements.define("antigravity-no-icon-card-editor", _e);
-customElements.get("antigravity-card-editor") || customElements.define("antigravity-card-editor", _e);
-var Xi = Object.defineProperty, Zi = Object.getOwnPropertyDescriptor, j = (n, e, t, i) => {
-  for (var r = i > 1 ? void 0 : i ? Zi(e, t) : e, o = n.length - 1, a; o >= 0; o--)
-    (a = n[o]) && (r = (i ? a(e, t, r) : a(r)) || r);
-  return i && r && Xi(e, t, r), r;
+Ct([
+  rt({ attribute: !1 })
+], Me.prototype, "hass");
+Ct([
+  ot()
+], Me.prototype, "_config");
+Ct([
+  ot()
+], Me.prototype, "_openPanels");
+customElements.get("antigravity-no-icon-card-editor") || customElements.define("antigravity-no-icon-card-editor", Me);
+customElements.get("antigravity-card-editor") || customElements.define("antigravity-card-editor", Me);
+var tr = Object.defineProperty, ir = Object.getOwnPropertyDescriptor, ue = (a, e, t, i) => {
+  for (var r = i > 1 ? void 0 : i ? ir(e, t) : e, o = a.length - 1, n; o >= 0; o--)
+    (n = a[o]) && (r = (i ? n(e, t, r) : n(r)) || r);
+  return i && r && tr(e, t, r), r;
 };
-const Qi = "108";
+const rr = "125";
 console.info(
-  `%c 🚀 ANTIGRAVITY-CARD (NO-ICON) %c v${Qi} `,
+  `%c 🚀 ANTIGRAVITY-CARD (NO-ICON) %c v${rr} `,
   "color: white; background: #6200ea; font-weight: 700; padding: 2px 6px; border-radius: 4px 0 0 4px;",
   "color: #6200ea; background: #ede7f6; font-weight: 700; padding: 2px 6px; border-radius: 0 4px 4px 0;"
 );
@@ -1696,7 +1747,13 @@ window.customCards.push({
   preview: !0,
   description: "Default Antigravity Card (No Icon)"
 });
-const Ji = /* @__PURE__ */ new Set([
+let se = Date.now();
+typeof window < "u" && !window.__AG_RESUME_LISTENER_ATTACHED__ && (window.__AG_RESUME_LISTENER_ATTACHED__ = !0, window.addEventListener("focus", () => {
+  se = Date.now();
+}, { passive: !0 }), document.addEventListener("visibilitychange", () => {
+  document.visibilityState === "visible" && (se = Date.now());
+}, { passive: !0 }));
+const or = /* @__PURE__ */ new Set([
   "on",
   "home",
   "playing",
@@ -1729,7 +1786,7 @@ const Ji = /* @__PURE__ */ new Set([
   "electric",
   "gas",
   "heat_pump"
-]), ji = /* @__PURE__ */ new Set([
+]), nr = /* @__PURE__ */ new Set([
   "primary",
   "accent",
   "red",
@@ -1754,81 +1811,99 @@ const Ji = /* @__PURE__ */ new Set([
   "black",
   "white",
   "disabled"
-]), Ot = /^\d+\s*,\s*\d+\s*,\s*\d+$/, er = /^\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*[\d.]+$/;
-function O(n) {
-  const e = Math.max(1e3, Math.min(4e4, n)) / 100;
-  let t, i, r;
-  if (e <= 66)
-    t = 255;
-  else {
-    const o = e - 60;
-    t = 329.698727446 * Math.pow(o, -0.1332047592), t = Math.max(0, Math.min(255, t));
-  }
-  if (e <= 66)
-    i = e, i = 99.4708025861 * Math.log(i) - 161.1195681661, i = Math.max(0, Math.min(255, i));
-  else {
-    const o = e - 60;
-    i = 288.1221695283 * Math.pow(o, -0.0755148492), i = Math.max(0, Math.min(255, i));
-  }
-  if (e >= 66)
+]), ar = /* @__PURE__ */ new Set(["hs", "xy", "rgb", "rgbw", "rgbww"]), sr = /* @__PURE__ */ new Set([
+  "binary_sensor",
+  "sensor",
+  "camera",
+  "weather",
+  "sun",
+  "zone",
+  "person",
+  "device_tracker",
+  "update",
+  "image",
+  "calendar",
+  "event",
+  "counter"
+]), jt = /^\d+\s*,\s*\d+\s*,\s*\d+$/, lr = /^\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*[\d.]+$/, Xe = /* @__PURE__ */ new Map();
+function U(a) {
+  (isNaN(a) || !isFinite(a)) && (a = 3e3);
+  const e = Math.max(1e3, Math.min(4e4, Math.round(a))), t = Xe.get(e);
+  if (t) return t;
+  const i = e / 100;
+  let r, o, n;
+  if (i <= 66)
     r = 255;
-  else if (e <= 19)
-    r = 0;
   else {
-    const o = e - 10;
-    r = 138.5177312231 * Math.log(o) - 305.0447927307, r = Math.max(0, Math.min(255, r));
+    const l = i - 60;
+    r = 329.698727446 * Math.pow(l, -0.1332047592), r = Math.max(0, Math.min(255, r));
   }
-  return [Math.round(t), Math.round(i), Math.round(r)];
+  if (i <= 66)
+    o = i, o = 99.4708025861 * Math.log(o) - 161.1195681661, o = Math.max(0, Math.min(255, o));
+  else {
+    const l = i - 60;
+    o = 288.1221695283 * Math.pow(l, -0.0755148492), o = Math.max(0, Math.min(255, o));
+  }
+  if (i >= 66)
+    n = 255;
+  else if (i <= 19)
+    n = 0;
+  else {
+    const l = i - 10;
+    n = 138.5177312231 * Math.log(l) - 305.0447927307, n = Math.max(0, Math.min(255, n));
+  }
+  const s = [Math.round(r), Math.round(o), Math.round(n)];
+  return Xe.size > 256 && Xe.clear(), Xe.set(e, s), s;
 }
-function Tt(n) {
-  return !Array.isArray(n) || n.length < 3 ? "#ffffff" : "#" + n.slice(0, 3).map((e) => Math.round(Number(e) || 0).toString(16).padStart(2, "0")).join("");
+function Ze(a) {
+  return !Array.isArray(a) || a.length < 3 ? "#ffffff" : "#" + a.slice(0, 3).map((e) => Math.round(Number(e) || 0).toString(16).padStart(2, "0")).join("");
 }
-function tr(n, e, t) {
-  n /= 255, e /= 255, t /= 255;
-  const i = Math.max(n, e, t), r = Math.min(n, e, t);
+function cr(a, e, t) {
+  a /= 255, e /= 255, t /= 255;
+  const i = Math.max(a, e, t), r = Math.min(a, e, t);
   let o = 0;
-  const a = i - r;
-  if (a === 0) return 0;
+  const n = i - r;
+  if (n === 0) return 0;
   switch (i) {
-    case n:
-      o = (e - t) / a + (e < t ? 6 : 0);
+    case a:
+      o = (e - t) / n + (e < t ? 6 : 0);
       break;
     case e:
-      o = (t - n) / a + 2;
+      o = (t - a) / n + 2;
       break;
     case t:
-      o = (n - e) / a + 4;
+      o = (a - e) / n + 4;
       break;
   }
   return Math.round(o * 60);
 }
-function At(n, e) {
-  n = n % 360 / 360, e = Math.max(0, Math.min(100, e)) / 100;
-  const t = 1, i = Math.floor(n * 6), r = n * 6 - i, o = t * (1 - e), a = t * (1 - r * e), s = t * (1 - (1 - r) * e);
-  let l = 0, d = 0, h = 0;
+function pt(a, e) {
+  a = a % 360 / 360, e = Math.max(0, Math.min(100, e)) / 100;
+  const t = 1, i = Math.floor(a * 6), r = a * 6 - i, o = t * (1 - e), n = t * (1 - r * e), s = t * (1 - (1 - r) * e);
+  let l = 0, d = 0, _ = 0;
   switch (i % 6) {
     case 0:
-      l = t, d = s, h = o;
+      l = t, d = s, _ = o;
       break;
     case 1:
-      l = a, d = t, h = o;
+      l = n, d = t, _ = o;
       break;
     case 2:
-      l = o, d = t, h = s;
+      l = o, d = t, _ = s;
       break;
     case 3:
-      l = o, d = a, h = t;
+      l = o, d = n, _ = t;
       break;
     case 4:
-      l = s, d = o, h = t;
+      l = s, d = o, _ = t;
       break;
     case 5:
-      l = t, d = o, h = a;
+      l = t, d = o, _ = n;
       break;
   }
-  return [Math.round(l * 255), Math.round(d * 255), Math.round(h * 255)];
+  return [Math.round(l * 255), Math.round(d * 255), Math.round(_ * 255)];
 }
-const ze = [
+const bt = [
   { hex: "#f44336", label: "Red", rgb: [244, 67, 54] },
   { hex: "#ff9800", label: "Orange", rgb: [255, 152, 0] },
   { hex: "#ffeb3b", label: "Yellow", rgb: [255, 235, 59] },
@@ -1839,104 +1914,126 @@ const ze = [
   { hex: "#e91e63", label: "Pink", rgb: [233, 30, 99] },
   { hex: "#ffffff", label: "White", rgb: [255, 255, 255] },
   { hex: "#ffe0b2", label: "Warm", rgb: [255, 224, 178] }
-], ir = [
-  { k: 2200, label: "2200K", rgb: O(2200) },
-  { k: 2700, label: "2700K", rgb: O(2700) },
-  { k: 3e3, label: "3000K", rgb: O(3e3) },
-  { k: 4e3, label: "4000K", rgb: O(4e3) },
-  { k: 5e3, label: "5000K", rgb: O(5e3) },
-  { k: 6500, label: "6500K", rgb: O(6500) }
-];
-function ne(n) {
-  if (!n) return null;
-  const e = n.trim().toLowerCase();
+], dr = [
+  { k: 2200, label: "2200K", rgb: U(2200) },
+  { k: 2700, label: "2700K", rgb: U(2700) },
+  { k: 3e3, label: "3000K", rgb: U(3e3) },
+  { k: 4e3, label: "4000K", rgb: U(4e3) },
+  { k: 5e3, label: "5000K", rgb: U(5e3) },
+  { k: 6500, label: "6500K", rgb: U(6500) }
+], we = /* @__PURE__ */ new Map(), ur = 200;
+function O(a) {
+  if (!a) return null;
+  const e = a.trim().toLowerCase();
   if (!e) return null;
-  if (e.startsWith("#")) {
-    const t = e.slice(1);
-    if (t.length === 3)
+  const t = we.get(e);
+  if (t !== void 0) return t;
+  const i = _r(e);
+  if (we.size >= ur) {
+    const r = we.keys().next().value;
+    r && we.delete(r);
+  }
+  return we.set(e, i), i;
+}
+function _r(a) {
+  if (a.startsWith("#")) {
+    const e = a.slice(1);
+    if (e.length === 3)
       return [
-        parseInt(t[0] + t[0], 16),
-        parseInt(t[1] + t[1], 16),
-        parseInt(t[2] + t[2], 16)
+        parseInt(e[0] + e[0], 16),
+        parseInt(e[1] + e[1], 16),
+        parseInt(e[2] + e[2], 16)
       ];
-    if (t.length >= 6)
+    if (e.length >= 6)
       return [
-        parseInt(t.slice(0, 2), 16),
-        parseInt(t.slice(2, 4), 16),
-        parseInt(t.slice(4, 6), 16)
+        parseInt(e.slice(0, 2), 16),
+        parseInt(e.slice(2, 4), 16),
+        parseInt(e.slice(4, 6), 16)
       ];
   }
-  if (e.startsWith("rgb")) {
-    const t = e.indexOf("("), i = e.lastIndexOf(")");
-    if (t !== -1 && i !== -1) {
-      const r = e.slice(t + 1, i).split(",").map((o) => parseFloat(o.trim()));
-      if (r.length >= 3 && !r.slice(0, 3).some(isNaN))
+  if (a.startsWith("rgb")) {
+    const e = a.indexOf("("), t = a.lastIndexOf(")");
+    if (e !== -1 && t !== -1) {
+      const i = a.slice(e + 1, t).split(",").map((r) => parseFloat(r.trim()));
+      if (i.length >= 3 && !i.slice(0, 3).some(isNaN))
         return [
-          Math.max(0, Math.min(255, Math.round(r[0]))),
-          Math.max(0, Math.min(255, Math.round(r[1]))),
-          Math.max(0, Math.min(255, Math.round(r[2])))
+          Math.max(0, Math.min(255, Math.round(i[0]))),
+          Math.max(0, Math.min(255, Math.round(i[1]))),
+          Math.max(0, Math.min(255, Math.round(i[2])))
         ];
     }
   }
-  if (Ot.test(e)) {
-    const t = e.split(",").map((i) => parseInt(i.trim(), 10));
-    if (t.length >= 3 && !t.some(isNaN))
-      return [t[0], t[1], t[2]];
+  if (jt.test(a)) {
+    const e = a.split(",").map((t) => parseInt(t.trim(), 10));
+    if (e.length >= 3 && !e.some(isNaN))
+      return [e[0], e[1], e[2]];
   }
-  for (let t = 0; t < ze.length; t++) {
-    const i = ze[t];
-    if (e === i.label.toLowerCase() || e === i.hex)
-      return [i.rgb[0], i.rgb[1], i.rgb[2]];
+  for (let e = 0; e < bt.length; e++) {
+    const t = bt[e];
+    if (a === t.label.toLowerCase() || a === t.hex)
+      return [t.rgb[0], t.rgb[1], t.rgb[2]];
   }
   return null;
 }
-function De(n, e, t) {
+function ft(a, e, t) {
   const i = Math.max(0, Math.min(1, t));
   return [
-    Math.round(n[0] + (e[0] - n[0]) * i),
-    Math.round(n[1] + (e[1] - n[1]) * i),
-    Math.round(n[2] + (e[2] - n[2]) * i)
+    Math.round(a[0] + (e[0] - a[0]) * i),
+    Math.round(a[1] + (e[1] - a[1]) * i),
+    Math.round(a[2] + (e[2] - a[2]) * i)
   ];
 }
-function Mt(n) {
-  return `rgb(${n[0]}, ${n[1]}, ${n[2]})`;
+function gt(a) {
+  return `rgb(${a[0]}, ${a[1]}, ${a[2]})`;
 }
-function E(n, e = !0) {
-  if (e)
+const Qe = Object.freeze({
+  enabled: !1,
+  activeFade: !1,
+  currentColor: "",
+  progressPct: 0,
+  remainingSeconds: 0,
+  currentStage: 0,
+  stageLabel: ""
+});
+function L(a, e = !0) {
+  if (!(!e || typeof window > "u"))
     try {
-      se(n);
+      if ($e(a), typeof navigator < "u" && "vibrate" in navigator && typeof navigator.vibrate == "function") {
+        const t = a === "heavy" ? 20 : a === "medium" ? 12 : 6;
+        navigator.vibrate(t);
+      }
     } catch {
     }
 }
-const K = /* @__PURE__ */ new Map(), Pt = 250;
-function rr(n) {
-  if (!n) return "";
-  const e = K.get(n);
+const ne = /* @__PURE__ */ new Map(), Wt = 250;
+function hr(a) {
+  if (!a) return "";
+  const e = ne.get(a);
   if (e !== void 0) return e;
-  const t = n.trim();
+  const t = a.trim();
   if (!t)
-    return K.set(n, ""), "";
+    return ne.set(a, ""), "";
   let i = t;
-  if (t.startsWith("#") || t.startsWith("rgb") || t.startsWith("hsl") || t.startsWith("var(") ? i = t : Ot.test(t) ? i = `rgb(${t})` : er.test(t) ? i = `rgba(${t})` : t.toLowerCase() === "state" ? i = "var(--state-icon-color, var(--primary-color))" : ji.has(t.toLowerCase()) && (i = `var(--${t.toLowerCase()}-color, ${t.toLowerCase()})`), K.size >= Pt) {
-    const r = Math.floor(Pt / 4), o = K.keys();
-    for (let a = 0; a < r; a++) {
+  if (t.startsWith("#") || t.startsWith("rgb") || t.startsWith("hsl") || t.startsWith("var(") ? i = t : jt.test(t) ? i = `rgb(${t})` : lr.test(t) ? i = `rgba(${t})` : t.toLowerCase() === "state" ? i = "var(--state-icon-color, var(--primary-color))" : nr.has(t.toLowerCase()) && (i = `var(--${t.toLowerCase()}-color, ${t.toLowerCase()})`), ne.size >= Wt) {
+    const r = Math.floor(Wt / 4), o = ne.keys();
+    for (let n = 0; n < r; n++) {
       const s = o.next().value;
-      s !== void 0 && K.delete(s);
+      s !== void 0 && ne.delete(s);
     }
   }
-  return K.set(n, i), i;
+  return ne.set(a, i), i;
 }
-class I extends Z {
+class W extends le {
   constructor() {
-    super(...arguments), this._previousLiveRgb = null, this._currentLiveRgb = null, this._lastTrackedState = null, this.preview = !1, this._collapsed = !0, this._holdTimer = null, this._held = !1, this._moved = !1, this._tapTimer = null, this._throttleMap = /* @__PURE__ */ new Map(), this._startX = 0, this._startY = 0, this._subHoldTimer = null, this._subHeld = !1, this._subMoved = !1, this._subStartX = 0, this._subStartY = 0, this._subTapTimerMap = /* @__PURE__ */ new Map(), this._monitoredEntities = [], this._staticCardStyles = "", this._staticCardClasses = "", this._relativeTimer = null, this._cachedSubButtons = null, this._intersectionObserver = null, this._cachedHasCollapsible = !1, this._canceled = !1, this._subCanceled = !1, this._subPointerDownTime = 0, this._sliderStateMap = /* @__PURE__ */ new WeakMap(), this._onSliderPointerDown = (e) => {
+    super(...arguments), this._previousLiveRgb = null, this._currentLiveRgb = null, this._lastTrackedState = null, this.preview = !1, this._collapsed = !0, this._holdTimer = null, this._held = !1, this._moved = !1, this._tapTimer = null, this._throttleMap = /* @__PURE__ */ new Map(), this._startX = 0, this._startY = 0, this._subHoldTimer = null, this._subHeld = !1, this._subMoved = !1, this._subStartX = 0, this._subStartY = 0, this._subTapTimerMap = /* @__PURE__ */ new Map(), this._monitoredEntities = [], this._staticCardStyles = "", this._staticCardClasses = "", this._textOffsetStyle = "", this._featuresOffsetStyle = "", this._mainSliderMarginOffsets = "", this._colorTempMarginOffsets = "", this._colorHueMarginOffsets = "", this._textBoxWidth = "", this._primaryTextStyle = "", this._secondaryTextStyle = "", this._primaryTextOffsetStyle = "", this._secondaryTextOffsetStyle = "", this._fadeStaticConfig = null, this._relativeTimer = null, this._cachedSubButtons = null, this._intersectionObserver = null, this._cachedHasCollapsible = !1, this._mountTime = 0, this._pointerDownReceived = !1, this._pointerDownTime = 0, this._canceled = !1, this._subCanceled = !1, this._subPointerDownTime = 0, this._sliderStateMap = /* @__PURE__ */ new Map(), this._onSliderPointerDown = (e) => {
       const t = e.currentTarget;
       if (!t) return;
-      const r = t.closest(".slider-container, .sub-button-slider-container")?.querySelector(".slider-percent-badge, .sub-slider-pct"), o = Number(t.value) || 0, a = t.style.getPropertyValue("--slider-pct") || "", s = r?.textContent || "";
+      const r = t.closest(".slider-container, .sub-button-slider-container")?.querySelector(".slider-percent-badge, .sub-slider-pct"), o = Number(t.value) || 0, n = t.style.getPropertyValue("--slider-pct") || "", s = r?.textContent || "";
       this._sliderStateMap.set(t, {
         startX: e.clientX,
         startY: e.clientY,
         initialVal: o,
-        initialPct: a,
+        initialPct: n,
         initialBadge: s,
         isScrolling: !1,
         isSliding: !1
@@ -1964,7 +2061,7 @@ class I extends Z {
         }
         if (this.config.tap_slider_to_toggle && !i.isSliding) {
           const r = Math.abs(e.clientX - i.startX), o = Math.abs(e.clientY - i.startY);
-          r < 6 && o < 6 && (this._revertSlider(t, i), E("light", this.config.haptic_feedback !== !1), kt(this, this.hass, this.config, "tap"));
+          r < 6 && o < 6 && (this._revertSlider(t, i), L("light", this.config.haptic_feedback !== !1), this._dispatchAction("tap"));
         }
       }
     };
@@ -1982,7 +2079,7 @@ class I extends Z {
     return this.config?.card_layout === "large" ? 3 : 2;
   }
   static getStubConfig() {
-    return { ...Oe };
+    return { ...mt };
   }
   static async getConfigElement() {
     return document.createElement("antigravity-no-icon-card-editor");
@@ -1991,97 +2088,147 @@ class I extends Z {
     if (!e)
       throw new Error("Invalid configuration");
     this.config = {
-      ...Oe,
+      ...mt,
       ...e
     }, this._cachedSubButtons = null;
-    const t = [];
-    this.config.entity && t.push(this.config.entity), this.config.sub_button_1_entity && t.push(this.config.sub_button_1_entity), this.config.sub_button_2_entity && t.push(this.config.sub_button_2_entity), this.config.sub_button_3_entity && t.push(this.config.sub_button_3_entity), this.config.sub_button_4_entity && t.push(this.config.sub_button_4_entity), this._monitoredEntities = t, this._computeStaticStylesAndClasses();
+    const t = /* @__PURE__ */ new Set();
+    if (this.config.entity && t.add(this.config.entity), this.config.sub_button_1_entity && t.add(this.config.sub_button_1_entity), this.config.sub_button_2_entity && t.add(this.config.sub_button_2_entity), this.config.sub_button_3_entity && t.add(this.config.sub_button_3_entity), this.config.sub_button_4_entity && t.add(this.config.sub_button_4_entity), this.config.tap_action?.target?.entity_id) {
+      const i = this.config.tap_action.target.entity_id;
+      typeof i == "string" ? t.add(i) : Array.isArray(i) && i.forEach((r) => t.add(r));
+    }
+    if (this.config.hold_action?.target?.entity_id) {
+      const i = this.config.hold_action.target.entity_id;
+      typeof i == "string" ? t.add(i) : Array.isArray(i) && i.forEach((r) => t.add(r));
+    }
+    this._monitoredEntities = Array.from(t), this._computeStaticStylesAndClasses();
   }
-  _computeStaticStylesAndClasses() {
-    if (!this.config) return;
-    const e = this.config.card_padding ?? 12, t = this.config.card_padding_vertical ?? 4, i = this.config.card_padding_horizontal ?? e, r = this.config.card_padding_top ?? t, o = this.config.card_padding_bottom ?? t, a = this.config.card_padding_left ?? i, s = this.config.card_padding_right ?? i, l = this.config.card_margin, d = this.config.card_margin_vertical ?? l, h = this.config.card_margin_horizontal ?? l, c = this.config.card_margin_top ?? d, _ = this.config.card_margin_bottom ?? d, p = this.config.card_margin_left ?? h, b = this.config.card_margin_right ?? h;
-    let y = "";
-    (c !== void 0 || _ !== void 0 || p !== void 0 || b !== void 0) && (y = `margin: ${c ?? 0}px ${b ?? 0}px ${_ ?? 0}px ${p ?? 0}px;`);
-    const $ = this.config.border_radius ?? 12, g = this.config.slider_style === "google", k = this.config.slider_style === "full", f = g ? 42 : k ? 40 : 12, C = g ? 21 : k ? 15 : 6;
-    let v = "";
-    this.config.card_width && (v += `width: ${this.config.card_width}; `), this.config.card_max_width && (v += `max-width: ${this.config.card_max_width}; `), this.config.card_height && (v += `height: ${this.config.card_height}; `), this.config.card_min_height !== void 0 && this.config.card_min_height > 0 && (v += `min-height: ${this.config.card_min_height}px; `);
-    let S = "";
-    this.config.card_border_width && this.config.card_border_width > 0 && this.config.card_border_style && this.config.card_border_style !== "none" && (S = `border: ${this.config.card_border_width}px ${this.config.card_border_style} ${this._resolveColor(this.config.card_border_color) || "var(--divider-color)"};`);
-    const T = this.config.backdrop_blur ? `backdrop-filter: blur(${this.config.backdrop_blur}px); -webkit-backdrop-filter: blur(${this.config.backdrop_blur}px);` : "", u = this.config.fill_container ? "height: 100%;" : "", x = this.config.overflow_hidden !== !1 ? "overflow: hidden;" : "overflow: visible;", A = this.config.aspect_ratio ? `aspect-ratio: ${this.config.aspect_ratio};` : "", R = this.config.card_opacity !== void 0 && this.config.card_opacity < 100 ? `opacity: ${this.config.card_opacity / 100};` : "", H = this.config.transition_duration ?? 300, q = H > 0 ? `transition: background ${H}ms ease-out, box-shadow ${H}ms ease-out, border-color ${H}ms ease-out, opacity ${H}ms ease-out;` : "transition: none;", B = `--ag-sub-btn-align: ${this.config.sub_button_alignment ?? "flex-end"};`, ee = `--ag-full-slider-opacity: ${(this.config.full_slider_opacity ?? 30) / 100};`, D = `--ag-marquee-speed: ${this.config.text_scrolling_speed ?? 10}s;`, pe = this.config.text_padding_vertical ?? this.config.text_padding ?? 0, ge = this.config.text_padding_horizontal ?? this.config.text_padding ?? 0, fe = this.config.text_padding !== void 0 || this.config.text_padding_vertical !== void 0 || this.config.text_padding_horizontal !== void 0 ? `--ag-text-padding: ${pe}px ${ge}px;` : "", be = this.config.features_padding_vertical ?? this.config.features_padding ?? 0, me = this.config.features_padding_horizontal ?? this.config.features_padding ?? 0, ve = this.config.features_padding !== void 0 || this.config.features_padding_vertical !== void 0 || this.config.features_padding_horizontal !== void 0 ? `--ag-features-padding: ${be}px ${me}px;` : "", Pe = this.config.sub_button_container_padding !== void 0 ? `--ag-sub-btn-container-padding: ${this.config.sub_button_container_padding}px;` : "";
-    this._staticCardStyles = [
-      v,
-      `border-radius: ${$}px;`,
-      `padding: ${r}px ${s}px ${o}px ${a}px;`,
-      S,
-      T,
-      u,
-      x,
-      A,
-      R,
-      q,
-      y,
-      fe,
-      ve,
-      Pe,
-      `--ag-slider-height: ${this.config.slider_height ?? f}px;`,
-      `--ag-slider-radius: ${this.config.slider_border_radius ?? C}px;`,
-      `--ag-content-spacing: ${this.config.content_spacing ?? 12}px;`,
-      `--ag-text-spacing: ${this.config.text_spacing ?? 0}px;`,
-      `--ag-features-margin: ${this.config.features_margin ?? 4}px;`,
-      `--ag-slider-spacing: ${this.config.slider_spacing ?? 4}px;`,
-      `--ag-sub-button-spacing: ${this.config.sub_button_spacing ?? 8}px;`,
-      `--ag-sub-button-padding: ${this.config.sub_button_padding ?? 6}px;`,
-      `--ag-content-alignment: ${this.config.content_alignment ?? "flex-start"};`,
-      `--ag-text-alignment: ${this.config.text_alignment ?? "left"};`,
-      B,
-      D,
-      ee
-    ].filter(Boolean).join(" "), this._staticCardClasses = [
-      `layout-${this.config.layout}`,
-      this.config.card_layout === "large" ? "card-large" : "",
-      `theme-${this.config.theme_preset ?? "default"}`,
-      `hover-${this.config.hover_effect ?? "none"}`,
-      `slider-style-${this.config.slider_style ?? "circle"}`,
-      this.config.text_color_mode === "inverse" ? "text-color-mode-inverse" : ""
-    ].filter(Boolean).join(" ");
-  }
-  // --- PERFORMANCE: Zero-allocation re-render check ---
   shouldUpdate(e) {
     if (!this.config || !this.hass || e.has("config") || e.has("preview") || e.has("_collapsed")) return !0;
     const t = e.get("hass");
-    if (!t || t.themes !== this.hass.themes || t.locale !== this.hass.locale || t.language !== this.hass.language || t.config !== this.hass.config)
+    if (!t || t.themes !== this.hass.themes || t.locale !== this.hass.locale || t.language !== this.hass.language || t.selectedTheme !== this.hass.selectedTheme)
       return !0;
-    const i = this._monitoredEntities;
-    for (let r = 0; r < i.length; r++) {
-      const o = i[r];
-      if (t.states[o] !== this.hass.states[o])
+    const i = this._monitoredEntities, r = i.length;
+    for (let o = 0; o < r; o++) {
+      const n = i[o];
+      if (t.states[n] !== this.hass.states[n])
         return !0;
     }
     return !1;
   }
-  _getSubButtons() {
-    if (this._cachedSubButtons) return this._cachedSubButtons;
-    const e = this.config.entity, t = [];
-    for (let i = 1; i <= 4; i++) {
-      const r = this.config[`sub_button_${i}_entity`], o = this.config[`sub_button_${i}_icon`], a = this.config[`sub_button_${i}_name`], s = this.config[`sub_button_${i}_tap_action`], l = this.config[`sub_button_${i}_hold_action`], d = this.config[`sub_button_${i}_double_tap_action`], h = this.config[`sub_button_${i}_type`], c = this.config[`sub_button_${i}_color`], _ = this.config[`sub_button_${i}_show_background`], p = this.config[`sub_button_${i}_show_state`];
-      if (!!(r || o || a || h && h !== "button" || p)) {
-        const y = r || e;
-        t.push({
-          key: `${y || "sub"}_${i}`,
-          entity: y,
-          type: h || "button",
-          icon: o,
-          color: c,
-          bg: _,
-          name: a,
-          showState: p === !0,
-          tapAction: s,
-          holdAction: l,
-          doubleTapAction: d
-        });
+  _computeStaticStylesAndClasses() {
+    if (!this.config) return;
+    const e = this.config.card_padding ?? 12, t = this.config.card_padding_vertical ?? 4, i = this.config.card_padding_horizontal ?? e, r = this.config.card_padding_top ?? t, o = this.config.card_padding_bottom ?? t, n = this.config.card_padding_left ?? i, s = this.config.card_padding_right ?? i, l = this.config.card_margin, d = this.config.card_margin_vertical ?? l, _ = this.config.card_margin_horizontal ?? l, c = this.config.card_margin_top ?? d, f = this.config.card_margin_bottom ?? d, h = this.config.card_margin_left ?? _, m = this.config.card_margin_right ?? _;
+    let y = "";
+    (c !== void 0 || f !== void 0 || h !== void 0 || m !== void 0) && (y = `margin: ${c ?? 0}px ${m ?? 0}px ${f ?? 0}px ${h ?? 0}px;`);
+    const S = this.config.border_radius ?? 12, p = this.config.slider_style === "google", C = this.config.slider_style === "full", g = p ? 42 : C ? 40 : 12, k = this.config.slider_height !== void 0 ? this.config.slider_height : g, x = p ? 21 : C ? 0 : k / 2, $ = this.config.slider_border_radius !== void 0 ? this.config.slider_border_radius : x, T = this.config.card_border_width ?? (this.config.card_border_color ? 1 : 0), u = this.config.card_border_style ?? "solid", v = T > 0 ? `border: ${T}px ${u} ${this._resolveColor(this.config.card_border_color) || "var(--divider-color, rgba(150, 150, 150, 0.2))"};` : "", A = this.config.card_width ? `width: ${this.config.card_width};` : "", B = this.config.card_max_width ? `max-width: ${this.config.card_max_width};` : "", Y = this.config.card_height ? `height: ${this.config.card_height};` : "", j = this.config.card_min_height !== void 0 ? `min-height: ${this.config.card_min_height}px;` : "", q = this.config.fill_container === !0 ? "height: 100%; width: 100%;" : "", _e = this.config.overflow_hidden !== !1 ? "overflow: hidden;" : "overflow: visible;", Ee = this.config.backdrop_blur !== void 0 ? `backdrop-filter: blur(${this.config.backdrop_blur}px); -webkit-backdrop-filter: blur(${this.config.backdrop_blur}px);` : "", Pe = this.config.card_opacity !== void 0 ? `opacity: ${this.config.card_opacity / 100};` : "", Le = this.config.transition_duration !== void 0 ? `transition: all ${this.config.transition_duration}ms ease;` : "", F = this.config.text_padding_vertical ?? this.config.text_padding ?? 0, De = this.config.text_padding_horizontal ?? this.config.text_padding ?? 0, Re = this.config.features_padding_vertical ?? this.config.features_padding ?? 0, He = this.config.features_padding_horizontal ?? this.config.features_padding ?? 0, Ne = this.config.sub_button_padding ?? 0, Oe = this.config.sub_button_container_padding ?? 0, Be = this.config.sub_button_alignment ? `--ag-sub-button-alignment: ${this.config.sub_button_alignment};` : "", at = this.config.text_scrolling_speed ? `--ag-scroll-speed: ${this.config.text_scrolling_speed}s;` : "", st = this.config.full_slider_opacity !== void 0 ? `--ag-full-slider-opacity: ${this.config.full_slider_opacity / 100};` : "";
+    this._staticCardStyles = [
+      y,
+      `border-radius: ${S}px;`,
+      v,
+      A,
+      B,
+      Y,
+      j,
+      q,
+      _e,
+      Ee,
+      Pe,
+      Le,
+      `--ag-card-padding: ${r}px ${s}px ${o}px ${n}px;`,
+      `--ag-text-padding: ${F}px ${De}px;`,
+      `--ag-features-padding: ${Re}px ${He}px;`,
+      `--ag-sub-button-padding: ${Ne}px;`,
+      `--ag-sub-button-container-padding: ${Oe}px;`,
+      `--ag-content-spacing: ${this.config.content_spacing ?? 12}px;`,
+      `--ag-text-spacing: ${this.config.text_spacing ?? 2}px;`,
+      `--ag-features-margin: ${this.config.features_margin ?? 4}px;`,
+      `--ag-slider-spacing: ${this.config.slider_spacing ?? 6}px;`,
+      `--ag-sub-button-spacing: ${this.config.sub_button_spacing ?? 6}px;`,
+      `--ag-slider-height: ${k}px;`,
+      `--ag-slider-radius: ${$}px;`,
+      `--ag-text-alignment: ${this.config.text_alignment ?? "left"};`,
+      `--ag-content-alignment: ${this.config.content_alignment ?? "flex-start"};`,
+      Be,
+      at,
+      st
+    ].filter(Boolean).join(" "), this._staticCardClasses = [
+      `layout-${this.config.layout}`,
+      this.config.card_layout === "large" ? "card-large" : "",
+      `theme-${this.config.theme_preset ?? "default"}`,
+      `hover-${this.config.hover_effect ?? "glow"}`,
+      `slider-style-${this.config.slider_style ?? "circle"}`,
+      this.config.text_color_mode === "inverse" ? "text-color-mode-inverse" : ""
+    ].filter(Boolean).join(" ");
+    const ze = Number(this.config.text_offset_x) || 0, D = Number(this.config.text_offset_y) || 0;
+    this._textOffsetStyle = ze !== 0 || D !== 0 ? `transform: translate(${ze}px, ${D}px);` : "";
+    const G = Number(this.config.primary_text_start_offset ?? this.config.primary_text_offset_x) || 0, he = Number(this.config.primary_text_end_offset) || 0, H = Number(this.config.primary_text_offset_y) || 0, pe = G !== 0 || H !== 0 ? `transform: translate(${G}px, ${H}px);` : "", ee = G !== 0 || he !== 0 ? `margin-left: ${G}px; margin-right: ${he}px;` : "";
+    this._primaryTextOffsetStyle = `${pe} ${ee}`.trim();
+    const te = Number(this.config.secondary_text_start_offset ?? this.config.secondary_text_offset_x) || 0, N = Number(this.config.secondary_text_end_offset) || 0, Ie = Number(this.config.secondary_text_offset_y) || 0, lt = te !== 0 || Ie !== 0 ? `transform: translate(${te}px, ${Ie}px);` : "", ct = te !== 0 || N !== 0 ? `margin-left: ${te}px; margin-right: ${N}px;` : "";
+    this._secondaryTextOffsetStyle = `${lt} ${ct}`.trim();
+    const Ue = Number(this.config.features_offset_x) || 0, Fe = Number(this.config.features_offset_y) || 0;
+    this._featuresOffsetStyle = Ue !== 0 || Fe !== 0 ? `transform: translate(${Ue}px, ${Fe}px);` : "";
+    const ie = Number(this.config.slider_start_offset) || 0, z = Number(this.config.slider_end_offset) || 0;
+    this._mainSliderMarginOffsets = [
+      ie ? `margin-left: ${ie}px !important;` : "",
+      z ? `margin-right: ${z}px !important;` : ""
+    ].filter(Boolean).join(" ");
+    const I = Number(this.config.color_temp_start_offset) || 0, Ge = Number(this.config.color_temp_end_offset) || 0;
+    this._colorTempMarginOffsets = [
+      I ? `margin-left: ${I}px !important;` : "",
+      Ge ? `margin-right: ${Ge}px !important;` : ""
+    ].filter(Boolean).join(" ");
+    const Ve = Number(this.config.color_slider_start_offset) || 0, fe = Number(this.config.color_slider_end_offset) || 0;
+    this._colorHueMarginOffsets = [
+      Ve ? `margin-left: ${Ve}px !important;` : "",
+      fe ? `margin-right: ${fe}px !important;` : ""
+    ].filter(Boolean).join(" "), this._textBoxWidth = this.config.text_box_width ? `max-width: ${this.config.text_box_width}; width: ${this.config.text_box_width};` : "width: 100%; max-width: 100%;";
+    const We = this.config.text_transform_primary && this.config.text_transform_primary !== "none" ? `text-transform: ${this.config.text_transform_primary};` : "", Ye = `text-transform: ${this.config.text_transform_secondary ?? "capitalize"};`, re = this.config.letter_spacing ? `letter-spacing: ${this.config.letter_spacing}px;` : "", qe = this.config.line_height ? `line-height: ${this.config.line_height};` : "", ge = this.config.font_weight_primary ?? "800";
+    this._primaryTextStyle = `font-size: ${this.config.font_size_primary ?? 14}px; font-weight: ${ge}; ${We} ${re} ${qe}`, this._secondaryTextStyle = `font-size: ${this.config.font_size_secondary ?? 15}px; ${Ye} ${re} ${qe}`;
+    const M = this.config.entity, oe = [];
+    for (let E = 1; E <= 4; E++) {
+      const me = this.config[`sub_button_${E}_entity`], be = this.config[`sub_button_${E}_icon`], Ke = this.config[`sub_button_${E}_name`], dt = this.config[`sub_button_${E}_tap_action`], ve = this.config[`sub_button_${E}_hold_action`], ei = this.config[`sub_button_${E}_double_tap_action`], ut = this.config[`sub_button_${E}_type`], ti = this.config[`sub_button_${E}_color`], ii = this.config[`sub_button_${E}_show_background`], kt = this.config[`sub_button_${E}_show_state`];
+      if (!!(me || be || Ke || ut && ut !== "button" || kt)) {
+        const Tt = me || M;
+        oe.push(Object.freeze({
+          key: `${Tt || "sub"}_${E}`,
+          entity: Tt,
+          type: ut || "button",
+          icon: be,
+          color: ti,
+          bg: ii,
+          name: Ke,
+          showState: kt === !0,
+          tapAction: dt,
+          holdAction: ve,
+          doubleTapAction: ei
+        }));
       }
     }
-    return this._cachedSubButtons = t, this._cachedSubButtons;
+    if (this._cachedSubButtons = Object.freeze(oe), this.config.fade_transition_enabled) {
+      const E = Number(this.config.fade_stage_1_duration) || 60, me = Number(this.config.fade_stage_2_duration) || 600, be = Number(this.config.fade_stage_3_duration) || 1800, Ke = O(this.config.fade_stage_1_color) || [255, 152, 0], dt = O(this.config.fade_stage_2_color) || [205, 220, 57], ve = O(this.config.fade_stage_3_color);
+      this._fadeStaticConfig = {
+        d1: E,
+        d2: me,
+        d3: be,
+        totalDuration: E + me + be,
+        c1Rgb: Ke,
+        c2Rgb: dt,
+        c3Rgb: ve,
+        restingResult: Object.freeze({
+          enabled: !0,
+          activeFade: !1,
+          currentColor: ve ? gt(ve) : "",
+          progressPct: 100,
+          remainingSeconds: 0,
+          currentStage: 0,
+          stageLabel: "Resting"
+        })
+      };
+    } else
+      this._fadeStaticConfig = null;
+  }
+  _getSubButtons() {
+    return this._cachedSubButtons || [];
   }
   _hasCollapsible() {
     return this._cachedHasCollapsible;
@@ -2096,11 +2243,11 @@ class I extends Z {
       this._cachedHasCollapsible = !1;
       return;
     }
-    const i = this.config.entity.split(".")[0] === "light", r = e.state === "on", o = this.config.hide_color_temp_when_off !== !1, a = this.config.hide_color_picker_when_off !== !1, s = this.config.hide_color_slider_when_off !== !1, l = e.attributes?.color_temp_kelvin ?? e.attributes?.color_temp, d = i && this.config.show_color_temp === !0 && (l !== void 0 || e.attributes?.supported_color_modes?.some((g) => ["color_temp"].includes(g))) && (!o || r), h = e.attributes?.supported_color_modes, c = Array.isArray(h) && h.some((g) => ["hs", "xy", "rgb", "rgbw", "rgbww"].includes(g)), _ = this.config.color_picker_type !== "wheel", p = i && (this.config.show_color_slider === !0 || this.config.show_color_picker === !0 && _) && c && (!s || r), b = i && this.config.show_color_picker === !0 && !_ && c && (!a || r), y = d || p || b, $ = this._getSubButtons();
-    this._cachedHasCollapsible = y || $.length > 0;
+    const i = this.config.entity.split(".")[0] === "light", r = e.state === "on", o = this.config.hide_color_temp_when_off !== !1, n = this.config.hide_color_picker_when_off !== !1, s = this.config.hide_color_slider_when_off !== !1, l = e.attributes?.color_temp_kelvin ?? e.attributes?.color_temp, d = i && this.config.show_color_temp === !0 && (l !== void 0 || e.attributes?.supported_color_modes?.some((p) => ["color_temp"].includes(p))) && (!o || r), _ = e.attributes?.supported_color_modes, c = Array.isArray(_) && _.some((p) => ["hs", "xy", "rgb", "rgbw", "rgbww"].includes(p)), f = this.config.color_picker_type !== "wheel", h = i && (this.config.show_color_slider === !0 || this.config.show_color_picker === !0 && f) && c && (!s || r), m = i && this.config.show_color_picker === !0 && !f && c && (!n || r), y = d || h || m, S = this._getSubButtons();
+    this._cachedHasCollapsible = y || S.length > 0;
   }
   connectedCallback() {
-    super.connectedCallback(), this._setupRelativeTimer(), this._setupIntersectionObserver();
+    super.connectedCallback(), this._mountTime = Date.now(), this._pointerDownReceived = !1, this._setupRelativeTimer(), this._setupIntersectionObserver();
   }
   _setupIntersectionObserver() {
     typeof IntersectionObserver > "u" || this._intersectionObserver || (this._intersectionObserver = new IntersectionObserver((e) => {
@@ -2109,16 +2256,36 @@ class I extends Z {
     }, { threshold: 0 }), this._intersectionObserver.observe(this));
   }
   _setupRelativeTimer() {
-    const e = this.config?.primary_info, t = this.config?.secondary_info, i = this.config?.entity, r = i ? i.split(".")[0] : "", o = (r === "binary_sensor" || r === "timer") && (e === "state" || t === "state"), a = this.config?.fade_transition_enabled === !0, s = a || o || e === "last-changed" || e === "last_changed" || e === "last-updated" || e === "last_updated" || e === "last-triggered" || t === "last-changed" || t === "last_changed" || t === "last-updated" || t === "last_updated" || t === "last-triggered";
-    if (s && !this._relativeTimer) {
-      const l = a ? 1e3 : 5e3;
+    const e = this.config?.primary_info, t = this.config?.secondary_info, i = this.config?.entity, r = i ? i.split(".")[0] : "", o = (r === "binary_sensor" || r === "timer") && (e === "state" || t === "state"), n = this.config?.fade_transition_enabled === !0, s = i && this.hass ? this.hass.states[i] : null;
+    let l = !1;
+    if (n && s) {
+      const _ = this._computeMultiStageFade(s);
+      l = _.enabled && _.activeFade && _.progressPct < 100;
+    }
+    const d = l || o || e === "last-changed" || e === "last_changed" || e === "last-updated" || e === "last_updated" || e === "last-triggered" || t === "last-changed" || t === "last_changed" || t === "last-updated" || t === "last_updated" || t === "last-triggered";
+    if (d && !this._relativeTimer) {
+      const _ = l ? 1e3 : 5e3;
       this._relativeTimer = setInterval(() => {
-        !this.hasAttribute("offscreen") && this.style.display !== "none" && this.requestUpdate();
-      }, l);
-    } else !s && this._relativeTimer && (clearInterval(this._relativeTimer), this._relativeTimer = null);
+        if (!this.hasAttribute("offscreen") && this.style.display !== "none") {
+          if (l && !this._isFadeActive()) {
+            this._setupRelativeTimer();
+            return;
+          }
+          this.requestUpdate();
+        }
+      }, _);
+    } else !d && this._relativeTimer && (clearInterval(this._relativeTimer), this._relativeTimer = null);
+  }
+  _isFadeActive() {
+    const e = this.config?.entity;
+    if (!e || !this.hass) return !1;
+    const t = this.hass.states[e];
+    if (!t) return !1;
+    const i = this._computeMultiStageFade(t);
+    return i.enabled && i.activeFade && i.progressPct < 100;
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), this._throttleMap.clear(), this._subTapTimerMap.forEach((e) => clearTimeout(e)), this._subTapTimerMap.clear(), this._intersectionObserver && (this._intersectionObserver.disconnect(), this._intersectionObserver = null), this._relativeTimer && (clearInterval(this._relativeTimer), this._relativeTimer = null), this._holdTimer && (clearTimeout(this._holdTimer), this._holdTimer = null), this._tapTimer && (clearTimeout(this._tapTimer), this._tapTimer = null), this._subHoldTimer && (clearTimeout(this._subHoldTimer), this._subHoldTimer = null);
+    super.disconnectedCallback(), this._throttleMap.clear(), this._subTapTimerMap.forEach((e) => clearTimeout(e)), this._subTapTimerMap.clear(), this._intersectionObserver && (this._intersectionObserver.disconnect(), this._intersectionObserver = null), this._relativeTimer && (clearInterval(this._relativeTimer), this._relativeTimer = null), this._holdTimer && (clearTimeout(this._holdTimer), this._holdTimer = null), this._tapTimer && (clearTimeout(this._tapTimer), this._tapTimer = null), this._subHoldTimer && (clearTimeout(this._subHoldTimer), this._subHoldTimer = null), this._sliderStateMap.clear();
   }
   firstUpdated(e) {
     super.firstUpdated(e);
@@ -2128,7 +2295,7 @@ class I extends Z {
       this._recomputeHasCollapsible(), this._setupRelativeTimer();
     else if (e.has("hass") && this.config?.entity) {
       const t = e.get("hass");
-      (!t || t.states[this.config.entity] !== this.hass.states[this.config.entity]) && this._recomputeHasCollapsible();
+      (!t || t.states[this.config.entity] !== this.hass.states[this.config.entity]) && (this._recomputeHasCollapsible(), this._setupRelativeTimer());
     }
   }
   _toggleDisplay(e) {
@@ -2155,59 +2322,49 @@ class I extends Z {
     (e === "on" && !r || e === "off" && r) && (o = !0), this._toggleDisplay(o);
   }
   _isEntityActive(e) {
-    return e ? Ji.has(e.state) : !1;
+    return e ? or.has(e.state) : !1;
   }
   _calculateMultiStageFade(e, t, i) {
-    const r = {
-      enabled: !1,
-      activeFade: !1,
-      currentColor: "",
-      progressPct: 0,
-      remainingSeconds: 0,
-      currentStage: 0,
-      stageLabel: ""
-    };
     if (!this.config?.fade_transition_enabled || !e)
-      return r;
-    const o = this._isEntityActive(e), a = this.config.fade_trigger ?? "on_inactive";
-    if (!(a === "on_inactive" && !o || a === "on_active" && o || a === "both"))
-      return r;
-    const l = o ? this._resolveColor(this.config.inactive_color) || i || "#4caf50" : this._resolveColor(this.config.active_color) || t || "#d60000", d = o ? this._resolveColor(this.config.active_color) || t || "#d60000" : this._resolveColor(this.config.inactive_color) || i || "#03b100", h = ne(l) || [214, 0, 0], c = ne(d) || [3, 177, 0], _ = Number(this.config.fade_stage_1_duration) ?? 60, p = Number(this.config.fade_stage_2_duration) ?? 600, b = Number(this.config.fade_stage_3_duration) ?? 1800;
+      return Qe;
+    const r = this._isEntityActive(e), o = this.config.fade_trigger ?? "on_inactive";
+    if (!(o === "on_inactive" && !r || o === "on_active" && r || o === "both"))
+      return Qe;
+    const s = r ? this._resolveColor(this.config.inactive_color) || i || "#4caf50" : this._resolveColor(this.config.active_color) || t || "#d60000", l = r ? this._resolveColor(this.config.active_color) || t || "#d60000" : this._resolveColor(this.config.inactive_color) || i || "#03b100", d = O(s) || [214, 0, 0], _ = O(l) || [3, 177, 0], c = this._fadeStaticConfig, f = c?.d1 ?? (Number(this.config.fade_stage_1_duration) || 60), h = c?.d2 ?? (Number(this.config.fade_stage_2_duration) || 600), m = c?.d3 ?? (Number(this.config.fade_stage_3_duration) || 1800), y = c?.totalDuration ?? f + h + m;
+    if (y <= 0)
+      return Qe;
     this._lastTrackedState !== null && this._lastTrackedState !== e.state && this._currentLiveRgb && this.config.fade_smooth_retrigger !== !1 && (this._previousLiveRgb = this._currentLiveRgb), this._lastTrackedState = e.state;
-    const y = this.config.fade_stage_1_pickup !== !1 && this._previousLiveRgb && this.config.fade_smooth_retrigger !== !1 ? this._previousLiveRgb : h, $ = ne(this.config.fade_stage_1_color) || [255, 152, 0], g = this.config.fade_stage_2_pickup !== !1 ? $ : h, k = ne(this.config.fade_stage_2_color) || [205, 220, 57], f = this.config.fade_stage_3_pickup !== !1 ? k : $, C = ne(this.config.fade_stage_3_color) || c, v = _ + p + b;
-    if (v <= 0)
-      return r;
-    const S = this._parseDate(e.last_changed || e.last_updated);
-    if (!S)
-      return r;
-    const T = Math.max(0, (Date.now() - S.getTime()) / 1e3);
-    if (T >= v)
-      return this._currentLiveRgb = C, this._previousLiveRgb = null, {
+    const S = this.config.fade_stage_1_pickup !== !1 && this._previousLiveRgb && this.config.fade_smooth_retrigger !== !1 ? this._previousLiveRgb : d, p = c?.c1Rgb ?? (O(this.config.fade_stage_1_color) || [255, 152, 0]), C = this.config.fade_stage_2_pickup !== !1 ? p : d, g = c?.c2Rgb ?? (O(this.config.fade_stage_2_color) || [205, 220, 57]), k = this.config.fade_stage_3_pickup !== !1 ? g : p, x = c?.c3Rgb ?? (O(this.config.fade_stage_3_color) || _), $ = this._parseDate(e.last_changed || e.last_updated);
+    if (!$)
+      return Qe;
+    const T = Math.max(0, (Date.now() - $.getTime()) / 1e3);
+    if (T >= y)
+      return this._currentLiveRgb = x, this._previousLiveRgb = null, c?.restingResult ? c.restingResult : {
         enabled: !0,
         activeFade: !1,
-        currentColor: Mt(C),
+        currentColor: gt(x),
         progressPct: 100,
         remainingSeconds: 0,
         currentStage: 0,
         stageLabel: "Resting"
       };
-    let u, x = 1, A = 0;
-    const R = Math.max(0, Math.round(v - T));
-    T < _ && _ > 0 ? (x = 1, A = T / _, u = De(y, $, A)) : T < _ + p && p > 0 ? (x = 2, A = (T - _) / p, u = De(g, k, A)) : b > 0 ? (x = 3, A = (T - _ - p) / b, u = De(f, C, A)) : (x = 0, u = C), this._currentLiveRgb = u;
-    const H = Math.min(100, Math.round(T / v * 100)), q = Mt(u);
-    let B = "";
-    return R >= 60 ? B = `${Math.ceil(R / 60)}m left` : B = `${R}s left`, {
+    let u, v = 1, A = 0;
+    const B = Math.max(0, Math.round(y - T));
+    T < f && f > 0 ? (v = 1, A = T / f, u = ft(S, p, A)) : T < f + h && h > 0 ? (v = 2, A = (T - f) / h, u = ft(C, g, A)) : m > 0 ? (v = 3, A = (T - f - h) / m, u = ft(k, x, A)) : (v = 0, u = x), this._currentLiveRgb = u;
+    const Y = Math.min(100, Math.round(T / y * 100)), j = gt(u);
+    let q = "";
+    return B >= 60 ? q = `${Math.ceil(B / 60)}m left` : q = `${B}s left`, {
       enabled: !0,
       activeFade: !0,
-      currentColor: q,
-      progressPct: H,
-      remainingSeconds: R,
-      currentStage: x,
-      stageLabel: B
+      currentColor: j,
+      progressPct: Y,
+      remainingSeconds: B,
+      currentStage: v,
+      stageLabel: q
     };
   }
   _resolveColor(e) {
-    return rr(e);
+    return hr(e);
   }
   // Shared date parser — eliminates duplication between _formatRelativeTime and _formatForDuration
   _parseDate(e) {
@@ -2218,11 +2375,14 @@ class I extends Z {
       return isNaN(t.getTime()) ? null : t;
     }
     if (typeof e == "string") {
-      let t = e.trim();
-      t.includes(" ") && !t.includes("T") && (t = t.replace(" ", "T")), t.includes("T") && !t.endsWith("Z") && !/[+-]\d{2}:\d{2}$/.test(t) && !/[+-]\d{4}$/.test(t) && (t += "Z");
-      const i = Number(t);
-      let r;
-      return !isNaN(i) && t !== "" && !t.includes("T") ? r = new Date(i > 1e11 ? i : i * 1e3) : r = new Date(t), isNaN(r.getTime()) ? null : r;
+      const t = Date.parse(e);
+      if (!isNaN(t))
+        return new Date(t);
+      let i = e.trim();
+      i.includes(" ") && !i.includes("T") && (i = i.replace(" ", "T")), i.includes("T") && !i.endsWith("Z") && !/[+-]\d{2}:\d{2}$/.test(i) && !/[+-]\d{4}$/.test(i) && (i += "Z");
+      const r = Number(i);
+      let o;
+      return !isNaN(r) && i !== "" && !i.includes("T") ? o = new Date(r > 1e11 ? r : r * 1e3) : o = new Date(i), isNaN(o.getTime()) ? null : o;
     }
     return null;
   }
@@ -2232,16 +2392,16 @@ class I extends Z {
     const o = Math.max(0, Math.round(((i ?? Date.now()) - r.getTime()) / 1e3));
     if (o < 5) return t ? "< 5 sec" : "just now";
     if (o < 60) return t ? `${o} sec` : `${o} seconds ago`;
-    const a = Math.round(o / 60);
-    if (a < 60) return t ? `${a} ${a === 1 ? "min" : "mins"}` : `${a} ${a === 1 ? "minute" : "minutes"} ago`;
-    const s = Math.round(a / 60);
+    const n = Math.round(o / 60);
+    if (n < 60) return t ? `${n} ${n === 1 ? "min" : "mins"}` : `${n} ${n === 1 ? "minute" : "minutes"} ago`;
+    const s = Math.round(n / 60);
     if (s < 24) return `${s} ${s === 1 ? "hour" : "hours"}${t ? "" : " ago"}`;
     const l = Math.round(s / 24);
     if (l < 7) return `${l} ${l === 1 ? "day" : "days"}${t ? "" : " ago"}`;
     const d = Math.round(l / 7);
     if (d < 4) return `${d} ${d === 1 ? "week" : "weeks"}${t ? "" : " ago"}`;
-    const h = Math.round(l / 30);
-    if (h < 12) return `${h} ${h === 1 ? "month" : "months"}${t ? "" : " ago"}`;
+    const _ = Math.round(l / 30);
+    if (_ < 12) return `${_} ${_ === 1 ? "month" : "months"}${t ? "" : " ago"}`;
     const c = Math.round(l / 365);
     return `${c} ${c === 1 ? "year" : "years"}${t ? "" : " ago"}`;
   }
@@ -2261,8 +2421,8 @@ class I extends Z {
         if (r === "timer" && t.state === "active" && t.attributes?.finishes_at) {
           const o = Date.parse(t.attributes.finishes_at);
           if (!isNaN(o)) {
-            const a = Math.max(0, Math.round((o - Date.now()) / 1e3)), s = Math.floor(a / 60), l = a % 60, d = Math.floor(s / 60), h = (s % 60).toString().padStart(2, "0"), c = l.toString().padStart(2, "0");
-            return d > 0 ? `${d}:${h}:${c}` : `${h}:${c}`;
+            const n = Math.max(0, Math.round((o - Date.now()) / 1e3)), s = Math.floor(n / 60), l = n % 60, d = Math.floor(s / 60), _ = (s % 60).toString().padStart(2, "0"), c = l.toString().padStart(2, "0");
+            return d > 0 ? `${d}:${_}:${c}` : `${_}:${c}`;
           }
         }
         if (r === "binary_sensor")
@@ -2275,9 +2435,9 @@ class I extends Z {
           if (t.state === "unlocking") return "Unlocking...";
         }
         if (r === "light" && t.state === "on") {
-          const o = t.attributes?.brightness, a = o !== void 0 ? Math.round(o / 255 * 100) : 100;
+          const o = t.attributes?.brightness, n = o !== void 0 ? Math.round(o / 255 * 100) : 100;
           if (t.attributes?.color_temp_kelvin)
-            return `${a}% • ${t.attributes.color_temp_kelvin}K`;
+            return `${n}% • ${t.attributes.color_temp_kelvin}K`;
         }
         if (t.attributes?.device_class === "timestamp" || t.attributes?.device_class === "date" || typeof t.state == "string" && (t.state.includes("T") || t.state.match(/^\d{4}-\d{2}-\d{2}/)) && !isNaN(Date.parse(t.state))) {
           const o = this._formatRelativeTime(t.state);
@@ -2320,8 +2480,8 @@ class I extends Z {
         if (r !== void 0) {
           const o = Number(r);
           if (!isNaN(o)) {
-            let a = "#4caf50";
-            return o <= 20 ? a = "#f44336" : o <= 50 && (a = "#ff9800"), w`<span style="color: ${a}; font-weight: bold;">${o}%</span>`;
+            let n = "#4caf50";
+            return o <= 20 ? n = "#f44336" : o <= 50 && (n = "#ff9800"), w`<span style="color: ${n}; font-weight: bold;">${o}%</span>`;
           }
           return `${r}%`;
         }
@@ -2332,50 +2492,57 @@ class I extends Z {
         return "";
     }
   }
-  // _pointerDownTime: reserved for future gesture duration checks
   _dispatchAction(e, t, i) {
-    const r = i || this.config.entity;
-    let o = t;
-    if (o || (e === "double_tap" ? o = this.config.double_tap_action : e === "hold" ? o = this.config.hold_action : o = this.config.tap_action || { action: "toggle" }), !(!o || o.action === "none")) {
-      if (o.action === "more-info") {
-        const a = o.entity || r;
-        if (a) {
+    const r = i || this.config.entity, o = r ? r.split(".")[0] : "", n = sr.has(o);
+    let s = t;
+    if (s || (e === "double_tap" ? s = this.config.double_tap_action : e === "hold" ? s = this.config.hold_action || (n ? { action: "more-info" } : { action: "toggle" }) : this.config.tap_action && this.config.tap_action.action && this.config.tap_action.action !== "default" ? n && this.config.tap_action.action === "toggle" ? s = { action: "none" } : s = this.config.tap_action : s = n ? { action: "none" } : { action: "toggle" }), !(!s || s.action === "none")) {
+      if (s.action === "more-info") {
+        const l = s.entity || r;
+        if (l) {
           this.dispatchEvent(new CustomEvent("hass-more-info", {
-            detail: { entityId: a },
+            detail: { entityId: l },
             bubbles: !0,
             composed: !0
           }));
           return;
         }
       }
-      if (o.action === "toggle" && r) {
-        const a = r.split(".")[0], s = a === "lock" ? this._isEntityActive(this.hass?.states[r]) ? "lock" : "unlock" : "toggle", l = ["lock", "cover"].includes(a) ? a : a === "group" ? "homeassistant" : a;
-        this.hass?.callService(l, s, { entity_id: r });
+      if (s.action === "toggle" && r) {
+        if (n)
+          return;
+        const l = o === "lock" ? this._isEntityActive(this.hass?.states[r]) ? "lock" : "unlock" : "toggle", d = ["lock", "cover"].includes(o) ? o : o === "group" ? "homeassistant" : o;
+        this.hass?.callService(d, l, { entity_id: r });
         return;
       }
-      if (o.action === "navigate" && o.navigation_path) {
-        history.pushState(null, "", o.navigation_path), window.dispatchEvent(new CustomEvent("location-changed", {
+      if (s.action === "navigate" && s.navigation_path) {
+        history.pushState(null, "", s.navigation_path), window.dispatchEvent(new CustomEvent("location-changed", {
           detail: { replace: !1 },
           bubbles: !0,
           composed: !0
         }));
         return;
       }
-      if (o.action === "url" && o.url_path) {
-        window.open(o.url_path, "_blank");
+      if (s.action === "url" && s.url_path) {
+        window.open(s.url_path, "_blank");
         return;
       }
-      if (o.action === "call-service" && o.service) {
-        const [a, s] = o.service.split(".", 2);
-        this.hass?.callService(a, s, o.data || o.service_data || {}, o.target);
+      if (s.action === "call-service" && s.service) {
+        const [l, d] = s.service.split(".", 2);
+        this.hass?.callService(l, d, s.data || s.service_data || {}, s.target);
         return;
       }
-      kt(this, this.hass, { ...this.config, entity: r }, e);
+      n && (!s.action || s.action === "toggle") || Fi(this, this.hass, { ...this.config, entity: r }, e);
     }
   }
   _handleTap(e) {
     if (e.stopPropagation(), this._isSubElement(e)) return;
-    if (this._moved || this._canceled) {
+    if (Date.now() - this._mountTime < 1500 || Date.now() - se < 800) {
+      this._pointerDownReceived = !1;
+      return;
+    }
+    if (!this._pointerDownReceived)
+      return;
+    if (this._pointerDownReceived = !1, this._moved || this._canceled) {
       this._moved = !1, this._canceled = !1;
       return;
     }
@@ -2383,40 +2550,44 @@ class I extends Z {
       this._held = !1;
       return;
     }
+    if (this._pointerDownTime && Date.now() - this._pointerDownTime > 600)
+      return;
     const i = (this.config.collapse_controls_trigger || "hold") === "double_tap";
     if (!(i || this.config.double_tap_action && this.config.double_tap_action.action !== "none")) {
-      E("light", this.config.haptic_feedback !== !1), this._dispatchAction("tap");
+      L("light", this.config.haptic_feedback !== !1), this._dispatchAction("tap");
       return;
     }
     if (this._tapTimer) {
-      clearTimeout(this._tapTimer), this._tapTimer = null, E("medium", this.config.haptic_feedback !== !1), i && this._hasCollapsible() && (this._collapsed = !this._collapsed), this._dispatchAction("double_tap");
+      clearTimeout(this._tapTimer), this._tapTimer = null, L("medium", this.config.haptic_feedback !== !1), i && this._hasCollapsible() && (this._collapsed = !this._collapsed), this._dispatchAction("double_tap");
       return;
     }
     this._tapTimer = setTimeout(() => {
-      this._tapTimer = null, E("light", this.config.haptic_feedback !== !1), this._dispatchAction("tap");
+      this._tapTimer = null, L("light", this.config.haptic_feedback !== !1), this._dispatchAction("tap");
     }, 250);
   }
   _handleKeyDown(e) {
-    this._isSubElement(e) || (e.key === "Enter" || e.key === " ") && (e.preventDefault(), E("light", this.config.haptic_feedback !== !1), this._dispatchAction("tap"));
+    this._isSubElement(e) || Date.now() - this._mountTime < 1500 || Date.now() - se < 800 || (e.key === "Enter" || e.key === " ") && (e.preventDefault(), L("light", this.config.haptic_feedback !== !1), this._dispatchAction("tap"));
   }
   _handleContextMenu(e) {
-    if (e.preventDefault(), e.stopPropagation(), this._held) return;
-    E("medium", this.config.haptic_feedback !== !1), (this.config.collapse_controls_trigger || "hold") === "hold" && this._hasCollapsible() ? this._collapsed = !this._collapsed : this.config.hold_action && this.config.hold_action.action !== "none" && this._dispatchAction("hold");
+    if (e.preventDefault(), e.stopPropagation(), Date.now() - this._mountTime < 1500 || Date.now() - se < 800 || this._held) return;
+    L("medium", this.config.haptic_feedback !== !1), (this.config.collapse_controls_trigger || "hold") === "hold" && this._hasCollapsible() ? this._collapsed = !this._collapsed : this.config.hold_action && this.config.hold_action.action !== "none" && this._dispatchAction("hold");
   }
   _handlePointerDown(e) {
-    this._isSubElement(e) || (this._held = !1, this._moved = !1, this._canceled = !1, this._startX = e.clientX, this._startY = e.clientY, this._holdTimer = setTimeout(() => {
+    this._isSubElement(e) || Date.now() - this._mountTime < 1500 || Date.now() - se < 800 || (this._pointerDownReceived = !0, this._pointerDownTime = Date.now(), this._held = !1, this._moved = !1, this._canceled = !1, this._startX = e.clientX, this._startY = e.clientY, this._holdTimer = setTimeout(() => {
       if (this._moved || this._canceled) return;
-      this._held = !0, this._holdTimer = null, this._tapTimer && (clearTimeout(this._tapTimer), this._tapTimer = null), E("heavy", this.config.haptic_feedback !== !1), (this.config.collapse_controls_trigger || "hold") === "hold" && this._hasCollapsible() ? this._collapsed = !this._collapsed : this.config.hold_action && this.config.hold_action.action !== "none" && this._dispatchAction("hold");
+      this._held = !0, this._holdTimer = null, this._tapTimer && (clearTimeout(this._tapTimer), this._tapTimer = null), L("heavy", this.config.haptic_feedback !== !1), (this.config.collapse_controls_trigger || "hold") === "hold" && this._hasCollapsible() ? this._collapsed = !this._collapsed : this.config.hold_action && this.config.hold_action.action !== "none" && this._dispatchAction("hold");
     }, 500));
   }
   _handlePointerMove(e) {
-    this._isSubElement(e) || Math.hypot(e.clientX - this._startX, e.clientY - this._startY) > 8 && (this._moved = !0, this._holdTimer && (clearTimeout(this._holdTimer), this._holdTimer = null));
+    if (this._isSubElement(e)) return;
+    const t = e.clientX - this._startX, i = e.clientY - this._startY, r = Math.hypot(t, i), o = Math.max(1, Date.now() - this._pointerDownTime), n = r / o;
+    (r > 8 || n > 0.5) && (this._moved = !0, this._pointerDownReceived = !1, this._holdTimer && (clearTimeout(this._holdTimer), this._holdTimer = null));
   }
   _handlePointerUp(e) {
     this._isSubElement(e) || this._holdTimer && (clearTimeout(this._holdTimer), this._holdTimer = null);
   }
   _handlePointerCancel(e) {
-    this._isSubElement(e) || (this._canceled = !0, this._moved = !0, this._holdTimer && (clearTimeout(this._holdTimer), this._holdTimer = null));
+    this._isSubElement(e) || (this._canceled = !0, this._moved = !0, this._pointerDownReceived = !1, this._holdTimer && (clearTimeout(this._holdTimer), this._holdTimer = null));
   }
   _isSubElement(e) {
     const t = e.target;
@@ -2424,11 +2595,13 @@ class I extends Z {
   }
   _handleSubPointerDown(e, t, i) {
     e.stopPropagation(), this._subHeld = !1, this._subMoved = !1, this._subCanceled = !1, this._subPointerDownTime = Date.now(), this._subStartX = e.clientX, this._subStartY = e.clientY, this._subHoldTimer = setTimeout(() => {
-      this._subMoved || this._subCanceled || (this._subHeld = !0, this._subHoldTimer = null, E("heavy", this.config.haptic_feedback !== !1), this._dispatchAction("hold", i || { action: "more-info" }, t));
+      this._subMoved || this._subCanceled || (this._subHeld = !0, this._subHoldTimer = null, L("heavy", this.config.haptic_feedback !== !1), this._dispatchAction("hold", i || { action: "more-info" }, t));
     }, 500);
   }
   _handleSubPointerMove(e) {
-    e.stopPropagation(), Math.hypot(e.clientX - this._subStartX, e.clientY - this._subStartY) > 8 && (this._subMoved = !0, this._subHoldTimer && (clearTimeout(this._subHoldTimer), this._subHoldTimer = null));
+    e.stopPropagation();
+    const t = e.clientX - this._subStartX, i = e.clientY - this._subStartY, r = Math.hypot(t, i), o = Math.max(1, Date.now() - this._subPointerDownTime), n = r / o;
+    (r > 8 || n > 0.5) && (this._subMoved = !0, this._subHoldTimer && (clearTimeout(this._subHoldTimer), this._subHoldTimer = null));
   }
   _handleSubPointerUp(e) {
     e.stopPropagation(), this._subHoldTimer && (clearTimeout(this._subHoldTimer), this._subHoldTimer = null);
@@ -2447,25 +2620,25 @@ class I extends Z {
     }
     if (this._subPointerDownTime && Date.now() - this._subPointerDownTime > 600)
       return;
-    const a = r && r.action !== "none", s = t || "sub_default", l = () => {
-      E("light", this.config.haptic_feedback !== !1), i && i.action && i.action !== "none" && i.action !== "default" ? this._dispatchAction("tap", i, t) : o ? o() : this._dispatchAction("tap", { action: "toggle" }, t);
+    const n = r && r.action !== "none", s = t || "sub_default", l = () => {
+      L("light", this.config.haptic_feedback !== !1), i && i.action && i.action !== "none" && i.action !== "default" ? this._dispatchAction("tap", i, t) : o ? o() : this._dispatchAction("tap", { action: "toggle" }, t);
     };
-    if (!a) {
+    if (!n) {
       l();
       return;
     }
     const d = this._subTapTimerMap.get(s);
     if (d) {
-      clearTimeout(d), this._subTapTimerMap.delete(s), E("medium", this.config.haptic_feedback !== !1), this._dispatchAction("double_tap", r, t);
+      clearTimeout(d), this._subTapTimerMap.delete(s), L("medium", this.config.haptic_feedback !== !1), this._dispatchAction("double_tap", r, t);
       return;
     }
-    const h = setTimeout(() => {
+    const _ = setTimeout(() => {
       this._subTapTimerMap.delete(s), l();
     }, 250);
-    this._subTapTimerMap.set(s, h);
+    this._subTapTimerMap.set(s, _);
   }
   _handleSubContextMenu(e, t, i) {
-    e.preventDefault(), e.stopPropagation(), !this._subHeld && (E("medium", this.config.haptic_feedback !== !1), this._dispatchAction("hold", i || { action: "more-info" }, t));
+    e.preventDefault(), e.stopPropagation(), !this._subHeld && (L("medium", this.config.haptic_feedback !== !1), this._dispatchAction("hold", i || { action: "more-info" }, t));
   }
   // --- THROTTLED SERVICE CALL HELPER ---
   _throttledCall(e, t) {
@@ -2477,37 +2650,41 @@ class I extends Z {
     const r = e.closest(".slider-container, .sub-button-slider-container")?.querySelector(".slider-percent-badge, .sub-slider-pct");
     r && (r.textContent = t.initialBadge);
   }
-  _sliderInput(e, t, i, r, o, a, s) {
+  _sliderInput(e, t, i, r, o, n, s) {
     e.stopPropagation();
     const l = e.target, d = this._sliderStateMap.get(l);
     if (d?.isScrolling) {
       this._revertSlider(l, d);
       return;
     }
-    const h = Number(l.value), c = isNaN(h) ? 0 : h, _ = a ? a(c) : c;
+    const _ = Number(l.value), c = isNaN(_) ? 0 : _, f = n ? n(c) : c;
+    if (d) {
+      if (d.rafPending) return;
+      d.rafPending = !0;
+    }
     requestAnimationFrame(() => {
-      if (d?.isScrolling) {
+      if (d && (d.rafPending = !1), d?.isScrolling) {
         this._revertSlider(l, d);
         return;
       }
-      l.style.setProperty("--slider-pct", `${_}%`);
-      const p = l.closest(".slider-container, .sub-button-slider-container"), b = p?.querySelector(".slider-percent-badge, .sub-slider-pct");
-      if (b && (b.textContent = s ? s(c, _) : `${_}%`), t === "color_hue" && p) {
-        p.style.setProperty("--color-hue-val", `hsl(${c}, 100%, 50%)`);
-        const y = p.querySelector(".color-chip-badge span");
+      l.style.setProperty("--slider-pct", `${f}%`);
+      const h = l.closest(".slider-container, .sub-button-slider-container"), m = h?.querySelector(".slider-percent-badge, .sub-slider-pct");
+      if (m && (m.textContent = s ? s(c, f) : `${f}%`), t === "color_hue" && h) {
+        h.style.setProperty("--color-hue-val", `hsl(${c}, 100%, 50%)`);
+        const y = h.querySelector(".color-chip-badge span");
         y && (y.style.background = `hsl(${c}, 100%, 50%)`);
       }
-    }), E("selection", this.config.haptic_feedback !== !1);
+    }), L("selection", this.config.haptic_feedback !== !1);
   }
   _sliderChange(e, t, i, r) {
     e.stopPropagation();
-    const o = e.target, a = this._sliderStateMap.get(o);
-    if (a?.isScrolling) {
-      this._revertSlider(o, a), a.isScrolling = !1;
+    const o = e.target, n = this._sliderStateMap.get(o);
+    if (n?.isScrolling) {
+      this._revertSlider(o, n), n.isScrolling = !1;
       return;
     }
     const s = Number(o.value), l = isNaN(s) ? 0 : s;
-    if (!(a && l === a.initialVal)) {
+    if (!(n && l === n.initialVal)) {
       if (t === "light" && i === "turn_on") {
         const d = Math.round(l / 255 * 100);
         if (l <= 3 || d <= 1) {
@@ -2523,41 +2700,43 @@ class I extends Z {
     }
   }
   _getLightLiveColor(e) {
-    if (!e || !e.attributes) return null;
+    if (!e || !e.attributes || e.state !== "on") return null;
     const t = e.attributes;
     if (t.color_mode === "color_temp") {
-      const r = t.color_temp_kelvin ?? (t.color_temp ? Math.round(1e6 / t.color_temp) : 3e3), [o, a, s] = O(r);
-      return `rgb(${o}, ${a}, ${s})`;
+      const r = t.color_temp_kelvin ?? (t.color_temp ? Math.round(1e6 / t.color_temp) : 3e3), [o, n, s] = U(r);
+      return `rgb(${o}, ${n}, ${s})`;
     }
     if (Array.isArray(t.rgb_color) && t.rgb_color.length >= 3)
       return `rgb(${t.rgb_color[0]}, ${t.rgb_color[1]}, ${t.rgb_color[2]})`;
     if (Array.isArray(t.hs_color) && t.hs_color.length >= 2) {
-      const [r, o, a] = At(t.hs_color[0], t.hs_color[1]);
-      return `rgb(${r}, ${o}, ${a})`;
+      const [r, o, n] = pt(t.hs_color[0], t.hs_color[1]);
+      return `rgb(${r}, ${o}, ${n})`;
     }
     if (Array.isArray(t.rgbw_color) && t.rgbw_color.length >= 3)
       return `rgb(${t.rgbw_color[0]}, ${t.rgbw_color[1]}, ${t.rgbw_color[2]})`;
     if (Array.isArray(t.rgbww_color) && t.rgbww_color.length >= 3)
       return `rgb(${t.rgbww_color[0]}, ${t.rgbww_color[1]}, ${t.rgbww_color[2]})`;
     if (t.color_temp_kelvin !== void 0 || t.color_temp !== void 0) {
-      const r = t.color_temp_kelvin ?? Math.round(1e6 / t.color_temp), [o, a, s] = O(r);
-      return `rgb(${o}, ${a}, ${s})`;
+      const r = t.color_temp_kelvin ?? Math.round(1e6 / t.color_temp), [o, n, s] = U(r);
+      return `rgb(${o}, ${n}, ${s})`;
     }
     return e.state === "on" ? "var(--state-light-active-color, rgb(255, 205, 120))" : null;
   }
   _getLiveHex(e) {
-    const t = this._getLightLiveColor(e);
-    if (!t) return "#ffffff";
-    const i = t.indexOf("rgb(");
-    if (i !== -1) {
-      const r = t.indexOf(")", i);
-      if (r !== -1) {
-        const o = t.slice(i + 4, r).split(",");
-        if (o.length >= 3)
-          return Tt([parseInt(o[0], 10), parseInt(o[1], 10), parseInt(o[2], 10)]);
-      }
+    if (!e?.attributes || e.state !== "on") return "#ffffff";
+    const t = e.attributes;
+    if (Array.isArray(t.rgb_color) && t.rgb_color.length >= 3)
+      return Ze(t.rgb_color);
+    if (Array.isArray(t.hs_color) && t.hs_color.length >= 2)
+      return Ze(pt(t.hs_color[0], t.hs_color[1]));
+    if (t.color_temp_kelvin !== void 0 || t.color_temp !== void 0) {
+      const o = t.color_temp_kelvin ?? Math.round(1e6 / t.color_temp);
+      return Ze(U(o));
     }
-    return e?.attributes && Array.isArray(e.attributes.rgb_color) && e.attributes.rgb_color.length >= 3 ? Tt(e.attributes.rgb_color) : "#ffffff";
+    const i = this._getLightLiveColor(e);
+    if (!i) return "#ffffff";
+    const r = O(i);
+    return r ? Ze(r) : "#ffffff";
   }
   _getLiveHue(e) {
     if (!e) return 0;
@@ -2565,20 +2744,20 @@ class I extends Z {
       return Math.round(e.attributes.hs_color[0]) % 360;
     if (Array.isArray(e.attributes?.rgb_color) && e.attributes.rgb_color.length >= 3) {
       const [t, i, r] = e.attributes.rgb_color;
-      return tr(t, i, r);
+      return cr(t, i, r);
     }
     return 0;
   }
   _handleColorInput(e, t, i, r) {
     e.stopPropagation();
     const o = e.target.value;
-    if (!o || o.length < 7) return;
-    const a = parseInt(o.slice(1, 3), 16), s = parseInt(o.slice(3, 5), 16), l = parseInt(o.slice(5, 7), 16);
-    if (isNaN(a) || isNaN(s) || isNaN(l)) return;
-    const d = i || this.config.entity, h = () => {
-      this.hass.callService("light", "turn_on", { entity_id: d, rgb_color: [a, s, l] });
+    if (!o) return;
+    const n = O(o);
+    if (!n) return;
+    const s = i || this.config.entity, l = () => {
+      this.hass.callService("light", "turn_on", { entity_id: s, rgb_color: n });
     };
-    t ? this._throttledCall(r || "color_picker", h) : h();
+    t ? this._throttledCall(r || "color_picker", l) : l();
   }
   // --- RENDER ---
   render() {
@@ -2600,48 +2779,51 @@ class I extends Z {
           <span>Entity not found: <code>${e}</code></span>
         </ha-card>
       `;
-    const i = this.config.show_name !== !1 ? this._getInfoContent(this.config.primary_info, t) : "", r = this.config.show_state !== !1 ? this._getInfoContent(this.config.secondary_info, t) : "", o = this._isEntityActive(t), a = e.split(".")[0];
+    const i = this.config.show_name !== !1 ? this._getInfoContent(this.config.primary_info, t) : "", r = this.config.show_state !== !1 ? this._getInfoContent(this.config.secondary_info, t) : "", o = this._isEntityActive(t), n = e.split(".")[0];
     let s = "var(--primary-color)", l = null;
-    a === "climate" ? t.state === "heat" ? s = "var(--state-climate-heat-color, #ff7043)" : t.state === "cool" ? s = "var(--state-climate-cool-color, #42a5f5)" : t.state === "dry" ? s = "var(--state-climate-dry-color, #ab47bc)" : t.state === "fan_only" && (s = "var(--state-climate-fan_only-color, #26a69a)") : a === "light" && (l = this._getLightLiveColor(t), l && (s = l));
+    n === "climate" ? t.state === "heat" ? s = "var(--state-climate-heat-color, #ff7043)" : t.state === "cool" ? s = "var(--state-climate-cool-color, #42a5f5)" : t.state === "dry" ? s = "var(--state-climate-dry-color, #ab47bc)" : t.state === "fan_only" && (s = "var(--state-climate-fan_only-color, #26a69a)") : n === "light" ? (l = this._getLightLiveColor(t), l && (s = l)) : (n === "binary_sensor" || n === "lock" || n === "switch") && (s = "#d60000");
     const d = this.config.color_type === "card";
-    let h = this._resolveColor(this.config.active_color);
-    (!h || this.config.use_light_color) && (a === "light" && l && (this.config.use_light_color || !this.config.active_color) ? h = l : h = s);
-    const c = this._resolveColor(this.config.inactive_color) || "var(--secondary-background-color, rgba(150, 150, 150, 0.2))", _ = this.config.show_slider !== !1, p = a === "light", b = a === "cover", y = a === "fan", $ = a === "humidifier", g = a === "media_player", k = a === "number" || a === "input_number", f = a === "climate", C = this.config.hide_slider_when_off !== !1, v = this.config.hide_color_temp_when_off !== !1, S = this.config.hide_color_picker_when_off !== !1, T = this.config.hide_color_slider_when_off !== !1, u = t.attributes?.brightness !== void 0 || t.attributes?.supported_color_modes?.some((M) => M !== "onoff"), x = p && _ && u && (!C || o), A = t.attributes?.color_temp_kelvin ?? t.attributes?.color_temp, R = p && this.config.show_color_temp === !0 && (A !== void 0 || t.attributes?.supported_color_modes?.some((M) => ["color_temp"].includes(M))) && (!v || o), H = t.attributes?.supported_color_modes, q = Array.isArray(H) && H.some((M) => ["hs", "xy", "rgb", "rgbw", "rgbww"].includes(M)), B = this.config.color_picker_type !== "wheel", ee = p && (this.config.show_color_slider === !0 || this.config.show_color_picker === !0 && B) && q && (!T || o), Me = p && this.config.show_color_picker === !0 && !B && q && (!S || o), D = t.state !== "unavailable" && t.state !== "unknown", pe = b && D && _ && t.attributes?.current_position !== void 0, ge = y && D && o && _ && t.attributes?.percentage !== void 0, fe = $ && D && o && _ && (t.attributes?.humidity !== void 0 || t.attributes?.target_humidity !== void 0), be = g && D && o && _ && t.attributes?.volume_level !== void 0, me = k && D && _, ve = f && D && o && _ && (t.attributes?.temperature !== void 0 || t.attributes?.target_temp_high !== void 0), Pe = (this.config.bg_opacity ?? 10) / 100, zt = this.config.slider_color ? `--slider-color: ${this._resolveColor(this.config.slider_color)};` : d && o && !this.config.use_light_color ? "--slider-color: rgba(255, 255, 255, 0.95);" : `--slider-color: ${h};`, It = this.config.slider_track_color ? `--slider-track-color: ${this._resolveColor(this.config.slider_track_color)};` : d && o ? "--slider-track-color: rgba(0, 0, 0, 0.25);" : "", N = this._calculateMultiStageFade(t, s, c), Ee = this.config.fade_target ?? "card", qe = this._resolveColor(this.config.bg_color);
-    let te;
-    N.activeFade && (Ee === "card" || Ee === "all" || d) ? te = N.currentColor : d ? te = o ? a === "light" && l ? l : h : c : qe ? te = qe : te = `rgba(150, 150, 150, ${Pe})`;
-    let Le = this._resolveColor(this.config.active_color) || (a === "light" && l ? l : h) || "var(--primary-color)";
-    N.activeFade && (Ee === "all" || this.config.active_glow === !0) && (Le = N.currentColor);
-    let ye = "";
-    this.config.box_shadow === "soft" && (ye = "box-shadow: 0 4px 10px rgba(0,0,0,0.1);"), this.config.box_shadow === "deep" && (ye = "box-shadow: 0 10px 20px rgba(0,0,0,0.3);"), (this.config.box_shadow === "glow" || this.config.active_glow === !0) && (ye = o || N.activeFade ? `box-shadow: 0 0 22px ${Le}, 0 0 45px rgba(255, 255, 255, 0.18);` : "");
-    const Ut = this.config.active_glow === !0 || this.config.box_shadow === "glow" ? "card-active-glow" : "", U = t?.attributes?.device_class, Ft = a === "binary_sensor" && (U === "motion" || U === "occupancy" || U === "presence"), Gt = a === "binary_sensor" && (U === "door" || U === "window" || U === "garage_door" || U === "opening"), Vt = Ft && (o || N.activeFade && N.currentStage === 1) ? "motion-active" : "", Wt = Gt && o ? "door-open" : "", Yt = `${this._staticCardClasses} ${Ut} ${Vt} ${Wt}`, Ke = this._getSubButtons(), qt = this.config.font_weight_primary ?? "bold";
-    let ie = "";
-    this.config.text_color_primary ? ie += `--primary-text-color: ${this._resolveColor(this.config.text_color_primary)}; ` : d && o && (ie += "--primary-text-color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.4); "), this.config.text_color_secondary ? ie += `--secondary-text-color: ${this._resolveColor(this.config.text_color_secondary)}; ` : d && o && (ie += "--secondary-text-color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.3); ");
-    const Xe = Number(this.config.text_offset_x) || 0, Ze = Number(this.config.text_offset_y) || 0, Kt = Xe !== 0 || Ze !== 0 ? `transform: translate(${Xe}px, ${Ze}px);` : "", Qe = Number(this.config.features_offset_x) || 0, Je = Number(this.config.features_offset_y) || 0, je = Qe !== 0 || Je !== 0 ? `transform: translate(${Qe}px, ${Je}px);` : "";
-    let He = "";
-    this.config.text_box_width ? He = `max-width: ${this.config.text_box_width}; width: ${this.config.text_box_width};` : He = "width: 100%; max-width: 100%;";
-    const Xt = this.config.text_transform_primary && this.config.text_transform_primary !== "none" ? `text-transform: ${this.config.text_transform_primary};` : "", Zt = `text-transform: ${this.config.text_transform_secondary ?? "capitalize"};`, et = this.config.letter_spacing ? `letter-spacing: ${this.config.letter_spacing}px;` : "", tt = this.config.line_height ? `line-height: ${this.config.line_height};` : "", re = this.config.features_position === "inline", Qt = this.config.text_scrolling_primary || "none", Jt = this.config.text_scrolling_secondary || "none", it = w`
-      ${x ? this._renderLightSlider(t) : m}
-      ${pe ? this._renderCoverSlider(t) : m}
-      ${ge ? this._renderFanSlider(t) : m}
-      ${fe ? this._renderHumidifierSlider(t) : m}
-      ${be ? this._renderMediaSlider(t) : m}
-      ${me ? this._renderNumberSlider(t) : m}
-      ${ve ? this._renderClimateSlider(t) : m}
-    `, rt = w`
-      ${R ? this._renderColorTempSlider(t) : m}
-      ${ee ? this._renderColorSlider(t) : m}
-      ${Me ? this._renderColorPicker(t) : m}
-    `, ot = x || pe || ge || fe || be || me || ve, at = R || ee || Me, nt = Number(this.config.slider_start_offset) || 0, st = Number(this.config.slider_end_offset) || 0, lt = [
-      nt ? `margin-left: ${nt}px !important;` : "",
-      st ? `margin-right: ${st}px !important;` : ""
-    ].filter(Boolean).join(" "), Ne = this.config.decay_slider_position ?? "bottom";
+    let _ = this._resolveColor(this.config.active_color);
+    (!_ || this.config.use_light_color) && (n === "light" && l ? _ = l : _ = s);
+    let c = "var(--secondary-background-color, rgba(150, 150, 150, 0.2))";
+    n === "light" ? c = "#000000" : (n === "binary_sensor" || n === "lock" || n === "switch") && (c = "#03b500");
+    const f = this._resolveColor(this.config.inactive_color) || c, h = this.config.show_slider !== !1, m = n === "light", y = n === "cover", S = n === "fan", p = n === "humidifier", C = n === "media_player", g = n === "number" || n === "input_number", k = n === "climate", x = this.config.hide_slider_when_off !== !1, $ = this.config.hide_color_temp_when_off !== !1, T = this.config.hide_color_picker_when_off !== !1, u = this.config.hide_color_slider_when_off !== !1, v = t.attributes?.supported_color_modes;
+    let A = t.attributes?.brightness !== void 0, B = !1, Y = !1;
+    if (Array.isArray(v))
+      for (let M = 0; M < v.length; M++) {
+        const oe = v[M];
+        oe !== "onoff" && (A = !0), oe === "color_temp" && (B = !0), ar.has(oe) && (Y = !0);
+      }
+    const j = m && h && A && (!x || o), q = t.attributes?.color_temp_kelvin ?? t.attributes?.color_temp, _e = m && this.config.show_color_temp === !0 && (q !== void 0 || B) && (!$ || o), Ee = this.config.color_picker_type !== "wheel", Pe = m && (this.config.show_color_slider === !0 || this.config.show_color_picker === !0 && Ee) && Y && (!u || o), Le = m && this.config.show_color_picker === !0 && !Ee && Y && (!T || o), F = t.state !== "unavailable" && t.state !== "unknown", De = y && F && h && t.attributes?.current_position !== void 0, Re = S && F && o && h && t.attributes?.percentage !== void 0, He = p && F && o && h && (t.attributes?.humidity !== void 0 || t.attributes?.target_humidity !== void 0), Ne = C && F && o && h && t.attributes?.volume_level !== void 0, Oe = g && F && h, Be = k && F && o && h && (t.attributes?.temperature !== void 0 || t.attributes?.target_temp_high !== void 0), at = (this.config.bg_opacity ?? 10) / 100, st = this.config.slider_color ? `--slider-color: ${this._resolveColor(this.config.slider_color)};` : d && o && !this.config.use_light_color ? "--slider-color: rgba(255, 255, 255, 0.95);" : `--slider-color: ${_};`, ze = this.config.slider_track_color ? `--slider-track-color: ${this._resolveColor(this.config.slider_track_color)};` : d && o ? "--slider-track-color: rgba(0, 0, 0, 0.25);" : "", D = this._calculateMultiStageFade(t, s, f), G = this.config.fade_target ?? "card", he = this._resolveColor(this.config.bg_color);
+    let H;
+    D.activeFade && (G === "card" || G === "all" || d) ? H = D.currentColor : d ? n === "light" ? H = o ? l || _ : this.config.inactive_color ? f : "#000000" : H = o ? _ : f : he ? H = he : n === "light" && !o ? H = "#000000" : H = `rgba(150, 150, 150, ${at})`;
+    let pe = this._resolveColor(this.config.active_color) || (n === "light" && l ? l : _) || "var(--primary-color)";
+    D.activeFade && (G === "all" || this.config.active_glow === !0) && (pe = D.currentColor);
+    let ee = "";
+    this.config.box_shadow === "soft" && (ee = "box-shadow: 0 4px 10px rgba(0,0,0,0.1);"), this.config.box_shadow === "deep" && (ee = "box-shadow: 0 10px 20px rgba(0,0,0,0.3);"), (this.config.box_shadow === "glow" || this.config.active_glow === !0) && (ee = o || D.activeFade ? `box-shadow: 0 0 22px ${pe}, 0 0 45px rgba(255, 255, 255, 0.18);` : "");
+    const te = this.config.active_glow === !0 || this.config.box_shadow === "glow" ? "card-active-glow" : "", N = t?.attributes?.device_class, Ie = n === "binary_sensor" && (N === "motion" || N === "occupancy" || N === "presence"), lt = n === "binary_sensor" && (N === "door" || N === "window" || N === "garage_door" || N === "opening"), ct = Ie && (o || D.activeFade && D.currentStage === 1) ? "motion-active" : "", Ue = lt && o ? "door-open" : "", Fe = `${this._staticCardClasses} ${te} ${ct} ${Ue}`, ie = this._getSubButtons();
+    this.config.font_weight_primary;
+    let z = "";
+    this.config.text_color_mode === "active_accent" && o ? z += `--primary-text-color: ${_}; ` : this.config.text_color_primary ? z += `--primary-text-color: ${this._resolveColor(this.config.text_color_primary)}; ` : d && o && (z += "--primary-text-color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.4); "), this.config.text_color_secondary ? z += `--secondary-text-color: ${this._resolveColor(this.config.text_color_secondary)}; ` : d && o && (z += "--secondary-text-color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.3); ");
+    const I = this.config.features_position === "inline", Ge = this.config.text_scrolling_primary || "none", Ve = this.config.text_scrolling_secondary || "none", fe = w`
+      ${j ? this._renderLightSlider(t) : b}
+      ${De ? this._renderCoverSlider(t) : b}
+      ${Re ? this._renderFanSlider(t) : b}
+      ${He ? this._renderHumidifierSlider(t) : b}
+      ${Ne ? this._renderMediaSlider(t) : b}
+      ${Oe ? this._renderNumberSlider(t) : b}
+      ${Be ? this._renderClimateSlider(t) : b}
+    `, We = w`
+      ${_e ? this._renderColorTempSlider(t) : b}
+      ${Pe ? this._renderColorSlider(t) : b}
+      ${Le ? this._renderColorPicker(t) : b}
+    `, Ye = j || De || Re || He || Ne || Oe || Be, re = _e || Pe || Le, qe = !I && re || ie.length > 0, ge = this.config.decay_slider_position ?? "bottom";
     return w`
-      ${this.config.custom_styles ? w`<style>${this.config.custom_styles}</style>` : m}
+      ${this.config.custom_styles ? w`<style>${this.config.custom_styles}</style>` : b}
       <ha-card 
-        tabindex="0"
-        class="${Yt}" 
+        class="${Fe}" 
         ?active=${o}
-        style="${this._staticCardStyles} background: ${te}; ${ye} ${zt} ${It} ${ie} --ag-glow-color: ${Le}; --ag-active-color: ${h};"
+        style="${this._staticCardStyles} background: ${H}; ${ee} ${st} ${ze} ${z} --ag-glow-color: ${pe}; --ag-active-color: ${_};"
         @click=${this._handleTap}
         @keydown=${this._handleKeyDown}
         @contextmenu=${this._handleContextMenu}
@@ -2650,41 +2832,43 @@ class I extends Z {
         @pointerup=${this._handlePointerUp}
         @pointercancel=${this._handlePointerCancel}
       >
-        <div class="card-content ${re ? "features-inline" : ""}" style="justify-content: var(--ag-content-alignment);">
-          ${Ne === "top" ? this._renderDecaySlider(N) : m}
+        <div class="card-content ${I ? "features-inline" : ""}" style="justify-content: var(--ag-content-alignment);">
+          ${ge === "top" ? this._renderDecaySlider(D) : b}
 
           <div class="info-container">
-            <div class="info" style="${Kt} ${He} text-align: var(--ag-text-alignment);">
+            <div class="info" style="${this._textOffsetStyle} ${this._textBoxWidth} text-align: var(--ag-text-alignment);">
               ${i ? w`
-                <div class="text-marquee-container scroll-${Qt}">
-                  <span class="primary scroll-content" style="font-size: ${this.config.font_size_primary ?? 14}px; font-weight: ${qt}; ${Xt} ${et} ${tt}">${i}</span>
-                </div>` : m}
+                <div class="text-marquee-container scroll-${Ge}" style="${this._primaryTextOffsetStyle}">
+                  <span class="primary scroll-content" style="${this._primaryTextStyle}">${i}</span>
+                </div>` : b}
               ${r ? w`
-                <div class="text-marquee-container scroll-${Jt}">
-                  <span class="secondary scroll-content" style="font-size: ${this.config.font_size_secondary ?? 12}px; ${Zt} ${et} ${tt}">${r}</span>
-                </div>` : m}
+                <div class="text-marquee-container scroll-${Ve}" style="${this._secondaryTextOffsetStyle}">
+                  <span class="secondary scroll-content" style="${this._secondaryTextStyle}">${r}</span>
+                </div>` : b}
             </div>
-            ${Ne === "inline" ? w`<div class="inline-sliders">${this._renderDecaySlider(N)}</div>` : m}
-            ${re && ot ? w`<div class="inline-sliders" style="${lt}">${it}</div>` : m}
-            ${re && at ? w`<div class="inline-sliders ${this._collapsed ? "collapsed" : ""}">${rt}</div>` : m}
+            ${ge === "inline" ? w`<div class="inline-sliders">${this._renderDecaySlider(D)}</div>` : b}
+            ${I && Ye ? w`<div class="inline-sliders" style="${this._mainSliderMarginOffsets}">${fe}</div>` : b}
+            ${I && re ? w`<div class="inline-sliders ${this._collapsed ? "collapsed" : ""}">${We}</div>` : b}
           </div>
           
-          ${Ne === "bottom" ? this._renderDecaySlider(N) : m}
-          ${!re && ot ? w`<div class="features-container" style="${je} ${lt}">${it}</div>` : m}
+          ${ge === "bottom" ? this._renderDecaySlider(D) : b}
+          ${!I && Ye ? w`<div class="features-container" style="${this._featuresOffsetStyle} ${this._mainSliderMarginOffsets}">${fe}</div>` : b}
 
-          <div class="collapsible-wrapper ${this._collapsed ? "collapsed" : ""}">
-            ${!re && at ? w`<div class="features-container" style="${je}">${rt}</div>` : m}
+          ${qe ? w`
+            <div class="collapsible-wrapper ${this._collapsed ? "collapsed" : ""}">
+              ${!I && re ? w`<div class="features-container" style="${this._featuresOffsetStyle}">${We}</div>` : b}
 
-            ${Ke.length > 0 ? w`
-              <div class="sub-buttons-container">
-                ${Ei(
-      Ke,
+              ${ie.length > 0 ? w`
+                <div class="sub-buttons-container">
+                  ${Hi(
+      ie,
       (M) => M.key,
       (M) => this._renderSubButton(M.entity || "", M.icon, M.color, M.bg !== !1, M.name, M.tapAction, M.holdAction, M.type, M.doubleTapAction, M.showState)
     )}
-              </div>
-            ` : m}
-          </div>
+                </div>
+              ` : b}
+            </div>
+          ` : b}
 
         </div>
       </ha-card>
@@ -2693,7 +2877,7 @@ class I extends Z {
   // --- DECAY / COOLDOWN SLIDER COMPONENT ---
   _renderDecaySlider(e) {
     if (!this.config.show_decay_slider || !e.enabled || !e.activeFade)
-      return m;
+      return b;
     const t = this.config.slider_style === "google", i = this.config.decay_slider_height ?? (t ? 32 : 10), r = this.config.slider_border_radius ?? (t ? 16 : 5), o = Math.max(0, 100 - e.progressPct);
     return w`
       <div class="decay-slider-container" style="--decay-color: ${e.currentColor};">
@@ -2705,32 +2889,31 @@ class I extends Z {
     `;
   }
   // --- GENERIC SLIDER COMPONENT HELPER ---
-  _renderGenericSlider(e, t, i, r, o, a, s, l, d, h, c, _, p = "", b = "", y) {
-    const $ = this.config.slider_style === "google", g = $ || this.config.show_slider_percent === !0, k = _ ? _(a, s) : `${s}%`, f = this.config.slider_stepped_movement === !1 ? "any" : o, C = e !== "color_temp" && e !== "color_hue", v = this.config.slider_style === "full", S = C && v ? "main-slider-full" : "";
-    let T = 0, u = 0;
-    e === "color_temp" ? (T = Number(this.config.color_temp_start_offset) || 0, u = Number(this.config.color_temp_end_offset) || 0) : e === "color_hue" ? (T = Number(this.config.color_slider_start_offset) || 0, u = Number(this.config.color_slider_end_offset) || 0) : (T = Number(this.config.slider_start_offset) || 0, u = Number(this.config.slider_end_offset) || 0);
-    let x = "";
-    return C && v ? x = `left: ${T}px !important; right: ${u}px !important; width: calc(100% - ${T + u}px) !important;` : x = [
-      T ? `margin-left: ${T}px !important;` : "",
-      u ? `margin-right: ${u}px !important;` : ""
-    ].filter(Boolean).join(" "), w`
-      <div class="slider-container ${p} ${S} ${$ ? "slider-google-wrap" : ""}" style="${x} ${b}">
-        <input type="range" min=${i} max=${r} step=${f} .value=${a}
+  _renderGenericSlider(e, t, i, r, o, n, s, l, d, _, c, f, h = "", m = "", y) {
+    const S = this.config.slider_style === "google", p = S && this.config.show_slider_percent !== !1 || this.config.show_slider_percent === !0, C = f ? f(n, s) : `${s}%`, g = y !== void 0 ? y : C, k = this.config.slider_stepped_movement === !1 ? "any" : o, x = e !== "color_temp" && e !== "color_hue", $ = this.config.slider_style === "full", T = x && $ ? "main-slider-full" : "";
+    let u = "";
+    if (x && $) {
+      const v = Number(this.config.slider_start_offset) || 0, A = Number(this.config.slider_end_offset) || 0;
+      u = `left: ${v}px !important; right: ${A}px !important; width: calc(100% - ${v + A}px) !important;`;
+    } else e === "color_temp" ? u = this._colorTempMarginOffsets : e === "color_hue" ? u = this._colorHueMarginOffsets : u = this._mainSliderMarginOffsets;
+    return w`
+      <div class="slider-container ${h} ${T} ${S ? "slider-google-wrap" : ""}" style="${u} ${m}">
+        <input type="range" min=${i} max=${r} step=${k} .value=${n}
                aria-label="${t}"
                style="--slider-pct: ${s}%;"
                @pointerdown=${this._onSliderPointerDown}
                @pointermove=${this._onSliderPointerMove}
                @pointerup=${this._onSliderPointerUp}
                @pointercancel=${this._onSliderPointerCancel}
-               @input=${(A) => this._sliderInput(A, e, l, d, h, c, _)}
-               @change=${(A) => this._sliderChange(A, l, d, h)} />
-        ${g && (y || k) ? w`<span class="slider-percent-badge">${y || k}</span>` : m}
+               @input=${(v) => this._sliderInput(v, e, l, d, _, c, f)}
+               @change=${(v) => this._sliderChange(v, l, d, _)} />
+        ${p && g ? w`<span class="slider-percent-badge">${g}</span>` : b}
       </div>
     `;
   }
   // --- MULTI-DOMAIN SLIDER RENDERERS ---
   _renderLightSlider(e) {
-    const t = this._isEntityActive(e), i = e.attributes.brightness ?? 0, r = Math.max(0, Math.min(100, Math.round(i / 255 * 100))), o = this._getLightLiveColor(e), a = (this.config.use_light_color !== !1 || !this.config.slider_color) && o ? `--slider-color: ${o};` : "";
+    const t = this._isEntityActive(e), i = e.attributes.brightness ?? 0, r = Math.max(0, Math.min(100, Math.round(i / 255 * 100))), o = this._getLightLiveColor(e), n = (this.config.use_light_color !== !1 || !this.config.slider_color) && o ? `--slider-color: ${o};` : "";
     return this._renderGenericSlider(
       "brightness",
       "Brightness",
@@ -2745,31 +2928,31 @@ class I extends Z {
       (s) => Math.round(s / 255 * 100),
       (s, l) => !t || l <= 0 ? "" : `${l}%`,
       "",
-      a
+      n
     );
   }
   _renderColorTempSlider(e) {
-    const t = this.config.color_temp_type || "gradient", i = e.attributes.color_temp_kelvin !== void 0 || e.attributes.min_color_temp_kelvin !== void 0 || e.attributes.max_color_temp_kelvin !== void 0, r = i ? e.attributes.min_color_temp_kelvin || 2e3 : e.attributes.min_mireds || 153, o = i ? e.attributes.max_color_temp_kelvin || 6500 : e.attributes.max_mireds || 500, a = i ? e.attributes.color_temp_kelvin || 3e3 : e.attributes.color_temp || 300, s = o - r, l = s > 0 ? Math.max(0, Math.min(100, Math.round((a - r) / s * 100))) : 0, d = i ? "color_temp_kelvin" : "color_temp", h = t === "google" || t === "gradient" && this.config.slider_style === "google", c = h ? 42 : t === "thin" ? 6 : 12, _ = h ? 21 : t === "thin" ? 3 : 6, p = this.config.color_temp_height !== void 0 ? this.config.color_temp_height : this.config.slider_height ?? c, b = this.config.color_temp_border_radius !== void 0 ? this.config.color_temp_border_radius : this.config.slider_border_radius ?? _, y = i ? `${a} K` : `${a} mireds`;
+    const t = this.config.color_temp_type || "gradient", i = e.attributes.color_temp_kelvin !== void 0 || e.attributes.min_color_temp_kelvin !== void 0 || e.attributes.max_color_temp_kelvin !== void 0, r = i ? e.attributes.min_color_temp_kelvin || 2e3 : e.attributes.min_mireds || 153, o = i ? e.attributes.max_color_temp_kelvin || 6500 : e.attributes.max_mireds || 500, n = i ? e.attributes.color_temp_kelvin || 3e3 : e.attributes.color_temp || 300, s = o - r, l = s > 0 ? Math.max(0, Math.min(100, Math.round((n - r) / s * 100))) : 0, d = i ? "color_temp_kelvin" : "color_temp", _ = t === "google" || t === "gradient" && this.config.slider_style === "google", c = _ ? 42 : t === "thin" ? 6 : 12, f = _ ? 21 : t === "thin" ? 3 : 6, h = this.config.color_temp_height !== void 0 ? this.config.color_temp_height : this.config.slider_height ?? c, m = this.config.color_temp_border_radius !== void 0 ? this.config.color_temp_border_radius : this.config.slider_border_radius ?? f, y = i ? `${n} K` : `${n} mireds`;
     if (t === "presets") {
-      const $ = Number(this.config.color_temp_start_offset) || 0, g = Number(this.config.color_temp_end_offset) || 0, k = [
-        $ ? `margin-left: ${$}px;` : "",
-        g ? `margin-right: ${g}px;` : ""
+      const S = Number(this.config.color_temp_start_offset) || 0, p = Number(this.config.color_temp_end_offset) || 0, C = [
+        S ? `margin-left: ${S}px;` : "",
+        p ? `margin-right: ${p}px;` : ""
       ].filter(Boolean).join(" ");
       return w`
-        <div class="presets-row" style="display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; ${k}">
-          ${ir.map((f) => {
-        const [C, v, S] = f.rgb, T = Math.abs(a - f.k) < 200;
+        <div class="presets-row" style="display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; ${C}">
+          ${dr.map((g) => {
+        const [k, x, $] = g.rgb, T = Math.abs(n - g.k) < 200;
         return w`
               <button 
                 type="button"
                 tabindex="0"
                 class="temp-preset-chip"
-                style="flex: 1; min-width: 48px; height: ${p}px; border-radius: ${b}px; border: ${T ? "2px solid #ffffff" : "1px solid rgba(150, 150, 150, 0.3)"}; background: rgba(${C}, ${v}, ${S}, 0.2); color: var(--primary-text-color); font-size: 11px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; box-shadow: ${T ? "0 0 8px rgba(" + C + "," + v + "," + S + ", 0.8)" : "none"};"
+                style="flex: 1; min-width: 48px; height: ${h}px; border-radius: ${m}px; border: ${T ? "2px solid #ffffff" : "1px solid rgba(150, 150, 150, 0.3)"}; background: rgba(${k}, ${x}, ${$}, 0.2); color: var(--primary-text-color); font-size: 11px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; box-shadow: ${T ? "0 0 8px rgba(" + k + "," + x + "," + $ + ", 0.8)" : "none"};"
                 @click=${(u) => {
-          u.stopPropagation(), E("light", this.config.haptic_feedback !== !1), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, [d]: f.k });
+          u.stopPropagation(), L("light", this.config.haptic_feedback !== !1), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, [d]: g.k });
         }}>
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: rgb(${C}, ${v}, ${S}); display: inline-block;"></span>
-                ${f.label}
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: rgb(${k}, ${x}, ${$}); display: inline-block;"></span>
+                ${g.label}
               </button>
             `;
       })}
@@ -2782,15 +2965,15 @@ class I extends Z {
       r,
       o,
       1,
-      a,
+      n,
       l,
       "light",
       "turn_on",
-      ($) => ({ [d]: $ }),
-      ($) => s > 0 ? Math.round(($ - r) / s * 100) : 0,
-      ($) => i ? `${$} K` : `${$} mireds`,
-      `color-temp ${i ? "kelvin" : "mireds"} ${h ? "slider-google-wrap" : ""}`,
-      `--ag-slider-height: ${p}px; --ag-slider-radius: ${b}px;`,
+      (S) => ({ [d]: S }),
+      (S) => s > 0 ? Math.round((S - r) / s * 100) : 0,
+      (S) => i ? `${S} K` : `${S} mireds`,
+      `color-temp ${i ? "kelvin" : "mireds"} ${_ ? "slider-google-wrap" : ""}`,
+      `--ag-slider-height: ${h}px; --ag-slider-radius: ${m}px;`,
       y
     );
   }
@@ -2799,23 +2982,23 @@ class I extends Z {
     if (t === "wheel")
       return this._renderColorPicker(e);
     if (t === "swatches") {
-      const _ = this._getLiveHex(e).toLowerCase(), p = this.config.color_slider_height !== void 0 ? this.config.color_slider_height : 32, b = this.config.color_slider_border_radius !== void 0 ? this.config.color_slider_border_radius : 8, y = Number(this.config.color_slider_start_offset) || 0, $ = Number(this.config.color_slider_end_offset) || 0, g = [
+      const f = this._getLiveHex(e).toLowerCase(), h = this.config.color_slider_height !== void 0 ? this.config.color_slider_height : 32, m = this.config.color_slider_border_radius !== void 0 ? this.config.color_slider_border_radius : 8, y = Number(this.config.color_slider_start_offset) || 0, S = Number(this.config.color_slider_end_offset) || 0, p = [
         y ? `margin-left: ${y}px;` : "",
-        $ ? `margin-right: ${$}px;` : ""
+        S ? `margin-right: ${S}px;` : ""
       ].filter(Boolean).join(" ");
       return w`
-        <div class="swatches-palette-row" style="display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; ${g}">
-          ${ze.map((k) => {
-        const f = _ === k.hex.toLowerCase();
+        <div class="swatches-palette-row" style="display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; ${p}">
+          ${bt.map((C) => {
+        const g = f === C.hex.toLowerCase();
         return w`
               <button 
                 type="button"
                 tabindex="0"
                 class="color-swatch-chip"
-                title="${k.label}"
-                style="flex: 1; min-width: 28px; height: ${p}px; border-radius: ${b}px; background: ${k.hex}; border: ${f ? "2px solid #ffffff" : "1px solid rgba(0,0,0,0.2)"}; cursor: pointer; box-shadow: ${f ? "0 0 10px " + k.hex : "0 1px 3px rgba(0,0,0,0.3)"}; transition: transform 0.15s ease;"
-                @click=${(C) => {
-          C.stopPropagation(), E("light", this.config.haptic_feedback !== !1), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: k.rgb });
+                title="${C.label}"
+                style="flex: 1; min-width: 28px; height: ${h}px; border-radius: ${m}px; background: ${C.hex}; border: ${g ? "2px solid #ffffff" : "1px solid rgba(0,0,0,0.2)"}; cursor: pointer; box-shadow: ${g ? "0 0 10px " + C.hex : "0 1px 3px rgba(0,0,0,0.3)"}; transition: transform 0.15s ease;"
+                @click=${(k) => {
+          k.stopPropagation(), L("light", this.config.haptic_feedback !== !1), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: C.rgb });
         }}>
               </button>
             `;
@@ -2823,9 +3006,9 @@ class I extends Z {
         </div>
       `;
     }
-    const i = this._getLiveHue(e), r = Math.max(0, Math.min(100, Math.round(i / 360 * 100))), o = t === "google" || this.config.slider_style === "google", a = o ? 42 : 12, s = o ? 21 : 6, l = this.config.color_slider_height !== void 0 ? this.config.color_slider_height : this.config.slider_height ?? a, d = this.config.color_slider_border_radius !== void 0 ? this.config.color_slider_border_radius : this.config.slider_border_radius ?? s, h = `hsl(${i}, 100%, 50%)`, c = w`
+    const i = this._getLiveHue(e), r = Math.max(0, Math.min(100, Math.round(i / 360 * 100))), o = t === "google" || this.config.slider_style === "google", n = o ? 42 : 12, s = o ? 21 : 6, l = this.config.color_slider_height !== void 0 ? this.config.color_slider_height : this.config.slider_height ?? n, d = this.config.color_slider_border_radius !== void 0 ? this.config.color_slider_border_radius : this.config.slider_border_radius ?? s, _ = `hsl(${i}, 100%, 50%)`, c = w`
       <span class="color-chip-badge" style="display: flex; align-items: center; gap: 6px;">
-        <span style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: ${h}; border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span>
+        <span style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: ${_}; border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span>
         ${i}°
       </span>
     `;
@@ -2839,14 +3022,14 @@ class I extends Z {
       r,
       "light",
       "turn_on",
-      (_) => {
-        const [p, b, y] = At(_, 100);
-        return { rgb_color: [p, b, y] };
+      (f) => {
+        const [h, m, y] = pt(f, 100);
+        return { rgb_color: [h, m, y] };
       },
-      (_) => Math.round(_ / 360 * 100),
-      (_) => `${_}°`,
+      (f) => Math.round(f / 360 * 100),
+      (f) => `${f}°`,
       `color-hue ${o ? "slider-google-wrap" : ""}`,
-      `--ag-slider-height: ${l}px; --ag-slider-radius: ${d}px; --color-hue-val: ${h};`,
+      `--ag-slider-height: ${l}px; --ag-slider-radius: ${d}px; --color-hue-val: ${_};`,
       c
     );
   }
@@ -2914,44 +3097,44 @@ class I extends Z {
     );
   }
   _renderNumberSlider(e) {
-    const t = Number(e.attributes.min ?? 0), i = Number(e.attributes.max ?? 100), r = Number(e.attributes.step ?? 1), o = Number(e.state), a = isNaN(o) ? t : o, s = i - t, l = s > 0 ? Math.max(0, Math.min(100, Math.round((a - t) / s * 100))) : 0, d = (this.config.entity || "number").split(".")[0], h = e.attributes.unit_of_measurement ? ` ${e.attributes.unit_of_measurement}` : "";
+    const t = Number(e.attributes.min ?? 0), i = Number(e.attributes.max ?? 100), r = Number(e.attributes.step ?? 1), o = Number(e.state), n = isNaN(o) ? t : o, s = i - t, l = s > 0 ? Math.max(0, Math.min(100, Math.round((n - t) / s * 100))) : 0, d = (this.config.entity || "number").split(".")[0], _ = e.attributes.unit_of_measurement ? ` ${e.attributes.unit_of_measurement}` : "";
     return this._renderGenericSlider(
       "number",
       "Value",
       t,
       i,
       r,
-      a,
+      n,
       l,
       d,
       "set_value",
       (c) => ({ value: c }),
       (c) => s > 0 ? Math.round((c - t) / s * 100) : 0,
-      (c) => `${r < 1 ? Number(c).toFixed(1) : c}${h}`
+      (c) => `${r < 1 ? Number(c).toFixed(1) : c}${_}`
     );
   }
   _renderClimateSlider(e) {
-    const t = this.hass.config?.unit_system?.temperature === "°F" || this.hass.config?.unit_system?.temperature === "F", i = t ? "°F" : "°C", r = t ? 60 : 16, o = t ? 85 : 30, a = e.attributes.min_temp ?? r, s = e.attributes.max_temp ?? o, l = e.attributes.target_temp_step ?? e.attributes.target_temperature_step ?? (t ? 1 : 0.5), d = e.attributes.temperature ?? e.attributes.target_temp_low ?? e.attributes.target_temp_high ?? a, h = s - a, c = h > 0 ? Math.max(0, Math.min(100, Math.round((d - a) / h * 100))) : 0;
+    const t = this.hass.config?.unit_system?.temperature === "°F" || this.hass.config?.unit_system?.temperature === "F", i = t ? "°F" : "°C", r = t ? 60 : 16, o = t ? 85 : 30, n = e.attributes.min_temp ?? r, s = e.attributes.max_temp ?? o, l = e.attributes.target_temp_step ?? e.attributes.target_temperature_step ?? (t ? 1 : 0.5), d = e.attributes.temperature ?? e.attributes.target_temp_low ?? e.attributes.target_temp_high ?? n, _ = s - n, c = _ > 0 ? Math.max(0, Math.min(100, Math.round((d - n) / _ * 100))) : 0;
     return this._renderGenericSlider(
       "climate",
       "Temperature",
-      a,
+      n,
       s,
       l,
       d,
       c,
       "climate",
       "set_temperature",
-      (_) => ({ temperature: _ }),
-      (_) => h > 0 ? Math.round((_ - a) / h * 100) : 0,
-      (_) => `${_}${i}`,
+      (f) => ({ temperature: f }),
+      (f) => _ > 0 ? Math.round((f - n) / _ * 100) : 0,
+      (f) => `${f}${i}`,
       "climate-temp",
       "",
       `${d}${i}`
     );
   }
   _renderHumidifierSlider(e) {
-    const t = e.attributes?.min_humidity ?? 0, i = e.attributes?.max_humidity ?? 100, r = e.attributes?.humidity ?? e.attributes?.target_humidity ?? t, o = i - t, a = o > 0 ? Math.max(0, Math.min(100, Math.round((r - t) / o * 100))) : 0;
+    const t = e.attributes?.min_humidity ?? 0, i = e.attributes?.max_humidity ?? 100, r = e.attributes?.humidity ?? e.attributes?.target_humidity ?? t, o = i - t, n = o > 0 ? Math.max(0, Math.min(100, Math.round((r - t) / o * 100))) : 0;
     return this._renderGenericSlider(
       "humidifier",
       "Humidity",
@@ -2959,7 +3142,7 @@ class I extends Z {
       i,
       1,
       r,
-      a,
+      n,
       "humidifier",
       "set_humidity",
       (s) => ({ humidity: s }),
@@ -2969,64 +3152,65 @@ class I extends Z {
   }
   // --- EXTRACTED SUB-BUTTON RENDERERS ---
   _renderSubSlider(e, t, i, r, o) {
-    const a = t || this.hass.states[this.config.entity || ""], s = e || this.config.entity || "", l = a?.attributes?.volume_level !== void 0 || a?.entity_id?.startsWith("media_player."), d = a?.attributes?.percentage !== void 0 || a?.entity_id?.startsWith("fan."), h = a?.attributes?.current_position !== void 0 || a?.entity_id?.startsWith("cover.");
-    let c = 0, _ = 0, p = 255, b = "1", y = "turn_on", $ = "light", g = "brightness";
-    l ? (c = a?.attributes?.volume_level ?? 0, p = 1, b = "0.01", y = "set_volume_level", $ = "media_player", g = "volume_level") : d ? (c = a?.attributes?.percentage ?? 0, p = 100, b = "1", y = "set_percentage", $ = "fan", g = "percentage") : h ? (c = a?.attributes?.current_position ?? 0, p = 100, b = "1", y = "set_cover_position", $ = "cover", g = "position") : c = a?.attributes?.brightness ?? 0;
-    const k = Math.round(p === 1 ? c * 100 : p === 100 ? c : c / 255 * 100);
+    const n = t || this.hass.states[this.config.entity || ""], s = e || this.config.entity || "", l = n?.attributes?.volume_level !== void 0 || n?.entity_id?.startsWith("media_player."), d = n?.attributes?.percentage !== void 0 || n?.entity_id?.startsWith("fan."), _ = n?.attributes?.current_position !== void 0 || n?.entity_id?.startsWith("cover.");
+    let c = 0, f = 0, h = 255, m = "1", y = "turn_on", S = "light", p = "brightness";
+    l ? (c = n?.attributes?.volume_level ?? 0, h = 1, m = "0.01", y = "set_volume_level", S = "media_player", p = "volume_level") : d ? (c = n?.attributes?.percentage ?? 0, h = 100, m = "1", y = "set_percentage", S = "fan", p = "percentage") : _ ? (c = n?.attributes?.current_position ?? 0, h = 100, m = "1", y = "set_cover_position", S = "cover", p = "position") : c = n?.attributes?.brightness ?? 0;
+    const C = Math.round(h === 1 ? c * 100 : h === 100 ? c : c / 255 * 100);
     return i === "slider" ? w`
-        <div class="sub-button-slider-container ${o}" style="${r}" title="Level: ${k}%">
+        <div class="sub-button-slider-container ${o}" style="${r}" title="Level: ${C}%">
           <input type="range" 
-                 min="${_}" 
-                 max=${p} 
-                 step=${b} 
+                 min="${f}" 
+                 max=${h} 
+                 step=${m} 
                  .value=${c}
-                 @pointerdown=${(f) => f.stopPropagation()}
-                 @input=${(f) => {
-      f.stopPropagation();
-      const C = parseFloat(f.target.value), v = Math.round(p === 1 ? C * 100 : p === 100 ? C : C / 255 * 100), S = f.target.closest(".sub-button-slider-container");
-      S && S.setAttribute("title", `Level: ${v}%`), this._throttledCall("sub_slider_" + s, () => {
-        this.hass.callService($, y, { entity_id: s, [g]: C });
+                 @pointerdown=${(g) => g.stopPropagation()}
+                 @input=${(g) => {
+      g.stopPropagation();
+      const k = parseFloat(g.target.value), x = Math.round(h === 1 ? k * 100 : h === 100 ? k : k / 255 * 100), $ = g.target.closest(".sub-button-slider-container");
+      $ && $.setAttribute("title", `Level: ${x}%`), this._throttledCall("sub_slider_" + s, () => {
+        this.hass?.callService(S, y, { entity_id: s, [p]: k });
       });
     }}
-                 @change=${(f) => {
-      f.stopPropagation();
-      const C = parseFloat(f.target.value);
-      this.hass.callService($, y, { entity_id: s, [g]: C });
+                 @change=${(g) => {
+      g.stopPropagation();
+      const k = parseFloat(g.target.value);
+      this.hass?.callService(S, y, { entity_id: s, [p]: k });
     }} />
         </div>
       ` : w`
-        <div class="sub-button-google-slider ${o}" style="${r} --slider-pct: ${k}%;" title="Level: ${k}%">
+        <div class="sub-button-google-slider ${o}" style="${r} --slider-pct: ${C}%;" title="Level: ${C}%">
           <input type="range" 
-                 min="${_}" 
-                 max=${p} 
-                 step=${b} 
+                 min="${f}" 
+                 max=${h} 
+                 step=${m} 
                  .value=${c}
-                 style="--slider-pct: ${k}%;"
-                 @pointerdown=${(f) => f.stopPropagation()}
-                 @input=${(f) => {
-      f.stopPropagation();
-      const C = parseFloat(f.target.value), v = Math.round(p === 1 ? C * 100 : p === 100 ? C : C / 255 * 100), S = f.target;
-      S.style.setProperty("--slider-pct", `${v}%`);
-      const T = S.closest(".sub-button-google-slider");
-      if (T) {
-        T.style.setProperty("--slider-pct", `${v}%`), T.setAttribute("title", `Level: ${v}%`);
-        const u = T.querySelector(".sub-slider-pct");
-        u && (u.textContent = `${v}%`);
-      }
-      this._throttledCall("sub_slider_" + s, () => {
-        this.hass.callService($, y, { entity_id: s, [g]: C });
+                 style="--slider-pct: ${C}%;"
+                 @pointerdown=${(g) => g.stopPropagation()}
+                 @input=${(g) => {
+      g.stopPropagation();
+      const k = parseFloat(g.target.value), x = Math.round(h === 1 ? k * 100 : h === 100 ? k : k / 255 * 100), $ = g.target;
+      requestAnimationFrame(() => {
+        $.style.setProperty("--slider-pct", `${x}%`);
+        const T = $.closest(".sub-button-google-slider");
+        if (T) {
+          T.style.setProperty("--slider-pct", `${x}%`), T.setAttribute("title", `Level: ${x}%`);
+          const u = T.querySelector(".sub-slider-pct");
+          u && (u.textContent = `${x}%`);
+        }
+      }), this._throttledCall("sub_slider_" + s, () => {
+        this.hass?.callService(S, y, { entity_id: s, [p]: k });
       });
     }}
-                 @change=${(f) => {
-      f.stopPropagation();
-      const C = parseFloat(f.target.value);
-      this.hass.callService($, y, { entity_id: s, [g]: C });
+                 @change=${(g) => {
+      g.stopPropagation();
+      const k = parseFloat(g.target.value);
+      this.hass?.callService(S, y, { entity_id: s, [p]: k });
     }} />
-          <span class="sub-slider-pct">${k}%</span>
+          <span class="sub-slider-pct">${C}%</span>
         </div>
       `;
   }
-  _renderSubColorPicker(e, t, i, r, o, a) {
+  _renderSubColorPicker(e, t, i, r, o, n) {
     const s = t || this.hass.states[this.config.entity || ""], l = this._getLiveHex(s);
     return w`
       <div class="sub-button sub-color-picker ${r}" 
@@ -3042,12 +3226,12 @@ class I extends Z {
                .value=${l} 
                @input=${(d) => this._handleColorInput(d, !0, e || this.config.entity, "sub_color_picker_" + e)}
                @change=${(d) => this._handleColorInput(d, !1, e || this.config.entity)} />
-        ${o ? w`<span class="sub-button-label">${o}</span>` : m}
-        ${a ? w`<span class="sub-button-state">${a}</span>` : m}
+        ${o ? w`<span class="sub-button-label">${o}</span>` : b}
+        ${n ? w`<span class="sub-button-state">${n}</span>` : b}
       </div>
     `;
   }
-  _renderSubButton(e, t, i, r = !0, o, a, s, l = "button", d, h = !1) {
+  _renderSubButton(e, t, i, r = !0, o, n, s, l = "button", d, _ = !1) {
     const c = e ? this.hass.states[e] : void 0;
     if (e && !c)
       return w`
@@ -3055,166 +3239,167 @@ class I extends Z {
           <ha-icon icon="mdi:alert-circle-outline"></ha-icon>
         </div>
       `;
-    const _ = c ? this._isEntityActive(c) : !1;
-    let p = this._resolveColor(i);
-    !p && _ && c?.attributes?.rgb_color && Array.isArray(c.attributes.rgb_color) && (p = `rgb(${c.attributes.rgb_color.join(",")})`);
-    const b = p ? `color: ${p};` : "", y = r ? "" : "no-bg", $ = h && c ? this._getInfoContent("state", c) : "";
+    const f = c ? this._isEntityActive(c) : !1;
+    let h = this._resolveColor(i);
+    !h && f && c?.attributes?.rgb_color && Array.isArray(c.attributes.rgb_color) && (h = `rgb(${c.attributes.rgb_color.join(",")})`);
+    const m = h ? `color: ${h};` : "", y = r ? "" : "no-bg", S = _ && c ? this._getInfoContent("state", c) : "";
     if (l === "slider" || l === "google_slider")
-      return this._renderSubSlider(e, c, l, b, y);
+      return this._renderSubSlider(e, c, l, m, y);
     if (l === "color_picker")
-      return this._renderSubColorPicker(e, c, b, y, o, $);
-    let g = t, k = _, f = o || "", C = "", v = o, S;
-    if (a && a.action && a.action !== "none" && a.action !== "default")
-      g || (g = c?.attributes?.icon || "mdi:checkbox-blank-circle");
+      return this._renderSubColorPicker(e, c, m, y, o, S);
+    let p = t, C = f, g = o || "", k = "", x = o, $;
+    if (n && n.action && n.action !== "none" && n.action !== "default")
+      p || (p = c?.attributes?.icon || "mdi:checkbox-blank-circle");
     else
       switch (l) {
         case "play_pause": {
           const u = c?.state === "playing";
-          k = u, g || (g = u ? "mdi:pause" : "mdi:play"), f = u ? "Pause" : "Play", S = () => {
-            this.hass.callService("media_player", "media_play_pause", { entity_id: e || this.config.entity });
+          C = u, p || (p = u ? "mdi:pause" : "mdi:play"), g = u ? "Pause" : "Play", $ = () => {
+            this.hass?.callService("media_player", "media_play_pause", { entity_id: e || this.config.entity });
           };
           break;
         }
         case "next": {
-          g || (g = "mdi:skip-next"), f = "Next Track", S = () => {
-            this.hass.callService("media_player", "media_next_track", { entity_id: e || this.config.entity });
+          p || (p = "mdi:skip-next"), g = "Next Track", $ = () => {
+            this.hass?.callService("media_player", "media_next_track", { entity_id: e || this.config.entity });
           };
           break;
         }
         case "previous": {
-          g || (g = "mdi:skip-previous"), f = "Previous Track", S = () => {
-            this.hass.callService("media_player", "media_previous_track", { entity_id: e || this.config.entity });
+          p || (p = "mdi:skip-previous"), g = "Previous Track", $ = () => {
+            this.hass?.callService("media_player", "media_previous_track", { entity_id: e || this.config.entity });
           };
           break;
         }
         case "open_close": {
           const u = c?.state === "open" || c?.state === "on" || c?.attributes?.current_position !== void 0 && c.attributes.current_position > 0;
-          k = u, g || (g = u ? "mdi:window-shutter-open" : "mdi:window-shutter"), f = u ? "Close" : "Open", S = () => {
-            this.hass.callService("cover", "toggle", { entity_id: e || this.config.entity });
+          C = u, p || (p = u ? "mdi:window-shutter-open" : "mdi:window-shutter"), g = u ? "Close" : "Open", $ = () => {
+            this.hass?.callService("cover", "toggle", { entity_id: e || this.config.entity });
           };
           break;
         }
         case "stop": {
-          g || (g = "mdi:stop"), f = "Stop", S = () => {
-            this.hass.callService("cover", "stop_cover", { entity_id: e || this.config.entity });
+          p || (p = "mdi:stop"), g = "Stop", $ = () => {
+            this.hass?.callService("cover", "stop_cover", { entity_id: e || this.config.entity });
           };
           break;
         }
         case "lock_unlock": {
           const u = c?.state === "locked";
-          k = !u, g || (g = u ? "mdi:lock" : "mdi:lock-open-variant"), f = u ? "Unlock" : "Lock", S = () => {
-            this.hass.callService("lock", u ? "unlock" : "lock", { entity_id: e || this.config.entity });
+          C = !u, p || (p = u ? "mdi:lock" : "mdi:lock-open-variant"), g = u ? "Unlock" : "Lock", $ = () => {
+            this.hass?.callService("lock", u ? "unlock" : "lock", { entity_id: e || this.config.entity });
           };
           break;
         }
         case "fan_speed": {
           const u = c?.attributes?.percentage ?? 0;
-          g || (g = "mdi:fan"), _ && (C = "anim-spin"), f = `Speed: ${u}%`, v || (v = u > 0 ? `${u}%` : "Off"), S = () => {
-            let x = 33;
-            u >= 90 ? x = 0 : u >= 60 ? x = 100 : u >= 30 && (x = 66), this.hass.callService("fan", "set_percentage", { entity_id: e || this.config.entity, percentage: x });
+          p || (p = "mdi:fan"), f && (k = "anim-spin"), g = `Speed: ${u}%`, x || (x = u > 0 ? `${u}%` : "Off"), $ = () => {
+            let v = 33;
+            u >= 90 ? v = 0 : u >= 60 ? v = 100 : u >= 30 && (v = 66), this.hass?.callService("fan", "set_percentage", { entity_id: e || this.config.entity, percentage: v });
           };
           break;
         }
         case "clean": {
           const u = c?.state === "cleaning";
-          k = u, g || (g = u ? "mdi:pause" : "mdi:robot-vacuum"), f = u ? "Pause Vacuum" : "Start Vacuum", S = () => {
-            this.hass.callService("vacuum", u ? "pause" : "start", { entity_id: e || this.config.entity });
+          C = u, p || (p = u ? "mdi:pause" : "mdi:robot-vacuum"), g = u ? "Pause Vacuum" : "Start Vacuum", $ = () => {
+            this.hass?.callService("vacuum", u ? "pause" : "start", { entity_id: e || this.config.entity });
           };
           break;
         }
         case "dock": {
-          g || (g = "mdi:home-import-outline"), f = "Return to Dock", S = () => {
-            this.hass.callService("vacuum", "return_to_base", { entity_id: e || this.config.entity });
+          p || (p = "mdi:home-import-outline"), g = "Return to Dock", $ = () => {
+            this.hass?.callService("vacuum", "return_to_base", { entity_id: e || this.config.entity });
           };
           break;
         }
         case "locate": {
-          g || (g = "mdi:map-marker-question-outline"), f = "Locate", S = () => {
-            this.hass.callService("vacuum", "locate", { entity_id: e || this.config.entity });
+          p || (p = "mdi:map-marker-question-outline"), g = "Locate", $ = () => {
+            this.hass?.callService("vacuum", "locate", { entity_id: e || this.config.entity });
           };
           break;
         }
         case "hvac_mode": {
-          const u = c?.state || "off", x = c?.attributes?.hvac_modes || ["off", "heat", "cool", "auto"], A = x[(x.indexOf(u) + 1) % x.length] || "auto";
-          k = u !== "off", g || (u === "heat" ? g = "mdi:fire" : u === "cool" ? g = "mdi:snowflake" : u === "dry" ? g = "mdi:water-percent" : u === "fan_only" ? g = "mdi:fan" : u === "auto" ? g = "mdi:thermostat-auto" : g = "mdi:power"), f = `Mode: ${u} -> Next: ${A}`, v || (v = u), S = () => {
-            this.hass.callService("climate", "set_hvac_mode", { entity_id: e || this.config.entity, hvac_mode: A });
+          const u = c?.state || "off", v = c?.attributes?.hvac_modes || ["off", "heat", "cool", "auto"], A = v[(v.indexOf(u) + 1) % v.length] || "auto";
+          C = u !== "off", p || (u === "heat" ? p = "mdi:fire" : u === "cool" ? p = "mdi:snowflake" : u === "dry" ? p = "mdi:water-percent" : u === "fan_only" ? p = "mdi:fan" : u === "auto" ? p = "mdi:thermostat-auto" : p = "mdi:power"), g = `Mode: ${u} -> Next: ${A}`, x || (x = u), $ = () => {
+            this.hass?.callService("climate", "set_hvac_mode", { entity_id: e || this.config.entity, hvac_mode: A });
           };
           break;
         }
         case "light_effect": {
-          const u = c?.attributes?.effect_list || [], x = c?.attributes?.effect || "None", A = u.length > 0 ? u[(u.indexOf(x) + 1) % u.length] || u[0] : "None";
-          g || (g = "mdi:creation"), k = x !== "None" && x !== "off" && _, f = `Effect: ${x} -> Next: ${A}`, v || (v = x !== "None" ? x : "Effect"), S = () => {
-            u.length > 0 && this.hass.callService("light", "turn_on", { entity_id: e || this.config.entity, effect: A });
+          const u = c?.attributes?.effect_list || [], v = c?.attributes?.effect || "None", A = u.length > 0 ? u[(u.indexOf(v) + 1) % u.length] || u[0] : "None";
+          p || (p = "mdi:creation"), C = v !== "None" && v !== "off" && f, g = `Effect: ${v} -> Next: ${A}`, x || (x = v !== "None" ? v : "Effect"), $ = () => {
+            u.length > 0 && this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, effect: A });
           };
           break;
         }
         case "brightness": {
-          const u = c?.attributes?.brightness, x = u !== void 0 ? Math.round(u / 255 * 100) : 0;
-          g || (g = "mdi:brightness-6"), f = `Brightness: ${x}%`, v || (v = `${x}%`), S = () => {
+          const u = c?.attributes?.brightness, v = u !== void 0 ? Math.round(u / 255 * 100) : 0;
+          p || (p = "mdi:brightness-6"), g = `Brightness: ${v}%`, x || (x = `${v}%`), $ = () => {
             let A = 255;
-            x >= 85 ? A = 76 : x >= 50 ? A = 255 : A = 178, this.hass.callService("light", "turn_on", { entity_id: e || this.config.entity, brightness: A });
+            v >= 85 ? A = 76 : v >= 50 ? A = 255 : A = 178, this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, brightness: A });
           };
           break;
         }
         case "garage_toggle": {
           const u = c?.state === "open" || c?.state === "opening";
-          k = u, g || (g = u ? "mdi:garage-open" : "mdi:garage"), f = u ? "Close Garage" : "Open Garage", S = () => {
-            this.hass.callService("cover", "toggle", { entity_id: e || this.config.entity });
+          C = u, p || (p = u ? "mdi:garage-open" : "mdi:garage"), g = u ? "Close Garage" : "Open Garage", $ = () => {
+            this.hass?.callService("cover", "toggle", { entity_id: e || this.config.entity });
           };
           break;
         }
         case "dim_up": {
-          const u = c?.attributes?.brightness ?? 0, x = Math.min(255, u + 26);
-          g || (g = "mdi:brightness-5"), f = "Brightness +10%", v || (v = "+10%"), S = () => {
-            this.hass.callService("light", "turn_on", { entity_id: e || this.config.entity, brightness: x });
+          const u = c?.attributes?.brightness ?? 0, v = Math.min(255, u + 26);
+          p || (p = "mdi:brightness-5"), g = "Brightness +10%", x || (x = "+10%"), $ = () => {
+            this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, brightness: v });
           };
           break;
         }
         case "dim_down": {
-          const u = c?.attributes?.brightness ?? 0, x = Math.max(1, u - 26);
-          g || (g = "mdi:brightness-4"), f = "Brightness -10%", v || (v = "-10%"), S = () => {
-            this.hass.callService("light", "turn_on", { entity_id: e || this.config.entity, brightness: x });
+          const u = c?.attributes?.brightness ?? 0, v = Math.max(1, u - 26);
+          p || (p = "mdi:brightness-4"), g = "Brightness -10%", x || (x = "-10%"), $ = () => {
+            this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, brightness: v });
           };
           break;
         }
         case "temp_warm": {
-          g || (g = "mdi:weather-sunny"), f = "Warm White (2700K)", v || (v = "2700K"), S = () => {
-            this.hass.callService("light", "turn_on", { entity_id: e || this.config.entity, color_temp_kelvin: 2700 });
+          p || (p = "mdi:weather-sunny"), g = "Warm White (2700K)", x || (x = "2700K"), $ = () => {
+            this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, color_temp_kelvin: 2700 });
           };
           break;
         }
         case "temp_cool": {
-          g || (g = "mdi:weather-sunset-up"), f = "Cool Daylight (6000K)", v || (v = "6000K"), S = () => {
-            this.hass.callService("light", "turn_on", { entity_id: e || this.config.entity, color_temp_kelvin: 6e3 });
+          p || (p = "mdi:weather-sunset-up"), g = "Cool Daylight (6000K)", x || (x = "6000K"), $ = () => {
+            this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, color_temp_kelvin: 6e3 });
           };
           break;
         }
         case "color_temp": {
-          g || (g = "mdi:palette-swatch-outline"), f = "Color Temperature", v || (v = "Temp"), S = () => {
+          p || (p = "mdi:palette-swatch-outline"), g = "Color Temperature", x || (x = "Temp"), $ = () => {
             const u = c?.attributes?.color_temp_kelvin || 3e3;
-            let x = 2700;
-            u < 3300 ? x = 4e3 : u < 5e3 ? x = 6e3 : x = 2700, this.hass.callService("light", "turn_on", { entity_id: e || this.config.entity, color_temp_kelvin: x });
+            let v = 2700;
+            u < 3300 ? v = 4e3 : u < 5e3 ? v = 6e3 : v = 2700, this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, color_temp_kelvin: v });
           };
           break;
         }
         case "button":
         default: {
-          g || (g = c?.attributes?.icon || "mdi:checkbox-blank-circle"), f = o || (c?.attributes?.friendly_name ?? "");
+          p || (p = c?.attributes?.icon || "mdi:checkbox-blank-circle"), g = o || (c?.attributes?.friendly_name ?? "");
           break;
         }
       }
     const T = (u) => {
-      this._handleSubTap(u, e, a, d, S);
+      this._handleSubTap(u, e, n, d, $);
     };
     return w`
       <div 
         tabindex="0"
         data-ag-sub
         class="sub-button ${y}" 
-        ?active=${k} 
-        style="${b} ${k && p && r ? `background: ${p}; color: #fff;` : ""}"
-        title="${f}"
+        ?active=${C} 
+        style="${m} ${C && h && r ? `background: ${h}; color: #fff;` : ""}"
+        title="${g}"
         @click=${T}
+        @dblclick=${(u) => u.stopPropagation()}
         @keydown=${(u) => {
       (u.key === "Enter" || u.key === " ") && (u.preventDefault(), u.stopPropagation(), T(u));
     }}
@@ -3223,15 +3408,15 @@ class I extends Z {
         @pointerup=${this._handleSubPointerUp}
         @pointercancel=${this._handleSubPointerCancel}
         @contextmenu=${(u) => this._handleSubContextMenu(u, e, s)}>
-        <ha-icon .icon=${g} class="${C}"></ha-icon>
-        ${v ? w`<span class="sub-button-label">${v}</span>` : m}
-        ${$ ? w`<span class="sub-button-state">${$}</span>` : m}
+        <ha-icon .icon=${p} class="${k}"></ha-icon>
+        ${x ? w`<span class="sub-button-label">${x}</span>` : b}
+        ${S ? w`<span class="sub-button-state">${S}</span>` : b}
       </div>
     `;
   }
   // --- STATIC STYLES ---
   static get styles() {
-    return Lt`
+    return qt`
       :host([hidden]),
       :host([offscreen]) *,
       :host([offscreen]) .anim-spin,
@@ -3263,6 +3448,7 @@ class I extends Z {
         cursor: pointer;
         box-sizing: border-box;
         overflow: hidden;
+        contain: layout style;
         -webkit-tap-highlight-color: transparent;
         -webkit-touch-callout: none;
         user-select: none;
@@ -3618,7 +3804,7 @@ class I extends Z {
         pointer-events: auto !important;
         border-radius: var(--ag-slider-radius, var(--ha-card-border-radius, 12px)) !important;
         overflow: hidden !important;
-        opacity: var(--ag-full-slider-opacity, 0.3) !important;
+        opacity: var(--ag-full-slider-opacity, 1) !important;
       }
       .slider-style-full .main-slider-full input[type=range] {
         height: 100% !important;
@@ -4089,27 +4275,27 @@ class I extends Z {
     `;
   }
 }
-j([
-  Ce({ attribute: !1 })
-], I.prototype, "hass", 2);
-j([
-  Ce({ type: Boolean })
-], I.prototype, "preview", 2);
-j([
-  Te()
-], I.prototype, "config", 2);
-j([
-  Te()
-], I.prototype, "_collapsed", 2);
-j([
-  Dt({ passive: !0 })
-], I.prototype, "_handlePointerMove", 1);
-j([
-  Dt({ passive: !0 })
-], I.prototype, "_handleSubPointerMove", 1);
-customElements.get("antigravity-no-icon-card") || customElements.define("antigravity-no-icon-card", I);
-customElements.get("antigravity-card") || customElements.define("antigravity-card", I);
+ue([
+  rt({ attribute: !1 })
+], W.prototype, "hass", 2);
+ue([
+  rt({ type: Boolean })
+], W.prototype, "preview", 2);
+ue([
+  ot()
+], W.prototype, "config", 2);
+ue([
+  ot()
+], W.prototype, "_collapsed", 2);
+ue([
+  Jt({ passive: !0 })
+], W.prototype, "_handlePointerMove", 1);
+ue([
+  Jt({ passive: !0 })
+], W.prototype, "_handleSubPointerMove", 1);
+customElements.get("antigravity-no-icon-card") || customElements.define("antigravity-no-icon-card", W);
+customElements.get("antigravity-card") || customElements.define("antigravity-card", W);
 export {
-  I as AntigravityCard,
-  Qi as CARD_VERSION
+  W as AntigravityCard,
+  rr as CARD_VERSION
 };
