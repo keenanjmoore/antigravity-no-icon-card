@@ -1,5 +1,5 @@
 import { LitElement, html, css, PropertyValues, nothing, TemplateResult } from 'lit';
-import { customElement, property, state, eventOptions } from 'lit/decorators.js';
+import { property, state, eventOptions } from 'lit/decorators.js';
 import { repeat } from 'lit/directives/repeat.js';
 import type { HomeAssistant } from 'custom-card-helpers';
 import { handleAction, forwardHaptic } from 'custom-card-helpers';
@@ -20,7 +20,7 @@ declare global {
   }
 }
 
-export const CARD_VERSION = "105";
+export const CARD_VERSION = "115";
 console.info(
   `%c 🚀 ANTIGRAVITY-CARD (NO-ICON) %c v${CARD_VERSION} `,
   'color: white; background: #6200ea; font-weight: 700; padding: 2px 6px; border-radius: 4px 0 0 4px;',
@@ -62,6 +62,8 @@ const HA_NAMED_COLORS = new Set([
   'yellow', 'amber', 'orange', 'deep-orange', 'brown', 'grey', 'blue-grey',
   'black', 'white', 'disabled'
 ]);
+
+const COLOR_MODES_SET = new Set(['hs', 'xy', 'rgb', 'rgbw', 'rgbww']);
 
 // ---- Regex Constants (Module-Level for Performance) ----
 const RGB_TRIPLET_REGEX = /^\d+\s*,\s*\d+\s*,\s*\d+$/;
@@ -166,11 +168,27 @@ const COLOR_TEMP_PRESETS = [
   { k: 6500, label: '6500K', rgb: kelvinToRgb(6500) },
 ];
 
-// ---- Color Parsing & Linear Interpolation for Multi-Stage Fading ----
+// ---- Color Parsing Cache (O(1) Lookup, LRU Eviction) ----
+const PARSE_COLOR_CACHE = new Map<string, [number, number, number] | null>();
+const PARSE_COLOR_CACHE_MAX = 200;
+
 function parseColorToRgb(str: string | undefined): [number, number, number] | null {
   if (!str) return null;
   const clean = str.trim().toLowerCase();
   if (!clean) return null;
+  const cached = PARSE_COLOR_CACHE.get(clean);
+  if (cached !== undefined) return cached;
+
+  const result = _parseColorToRgbInternal(clean);
+  if (PARSE_COLOR_CACHE.size >= PARSE_COLOR_CACHE_MAX) {
+    const firstKey = PARSE_COLOR_CACHE.keys().next().value;
+    if (firstKey) PARSE_COLOR_CACHE.delete(firstKey);
+  }
+  PARSE_COLOR_CACHE.set(clean, result);
+  return result;
+}
+
+function _parseColorToRgbInternal(clean: string): [number, number, number] | null {
 
   // Hex format
   if (clean.startsWith('#')) {
@@ -249,6 +267,16 @@ export interface FadeCalculationResult {
   stageLabel: string;
 }
 
+const DISABLED_FADE_RESULT: FadeCalculationResult = Object.freeze({
+  enabled: false,
+  activeFade: false,
+  currentColor: '',
+  progressPct: 0,
+  remainingSeconds: 0,
+  currentStage: 0,
+  stageLabel: ''
+});
+
 // ---- Safe Haptic Dispatcher ----
 function safeForwardHaptic(type: any, enabled = true) {
   if (!enabled) return;
@@ -299,7 +327,6 @@ function resolveColorCached(colorStr: string | undefined): string {
   return res;
 }
 
-@customElement('antigravity-card')
 export class AntigravityCard extends LitElement {
   private _previousLiveRgb: [number, number, number] | null = null;
   private _currentLiveRgb: [number, number, number] | null = null;
@@ -375,6 +402,17 @@ export class AntigravityCard extends LitElement {
 
   private _staticCardStyles = '';
   private _staticCardClasses = '';
+  private _textOffsetStyle = '';
+  private _featuresOffsetStyle = '';
+  private _mainSliderMarginOffsets = '';
+  private _colorTempMarginOffsets = '';
+  private _colorHueMarginOffsets = '';
+  private _textBoxWidth = '';
+  private _primaryTextStyle = '';
+  private _secondaryTextStyle = '';
+  private _primaryTextOffsetStyle = '';
+  private _secondaryTextOffsetStyle = '';
+  private _fadeStaticConfig: any = null;
 
   private _computeStaticStylesAndClasses() {
     if (!this.config) return;
@@ -405,65 +443,62 @@ export class AntigravityCard extends LitElement {
     const isGoogleSlider = this.config.slider_style === 'google';
     const isFullSlider = this.config.slider_style === 'full';
     const defaultSliderHeight = isGoogleSlider ? 42 : isFullSlider ? 40 : 12;
-    const defaultSliderRadius = isGoogleSlider ? 21 : isFullSlider ? 15 : 6;
+    const sliderHeight = this.config.slider_height !== undefined ? this.config.slider_height : defaultSliderHeight;
+    const defaultSliderRadius = isGoogleSlider ? 21 : isFullSlider ? 0 : (sliderHeight / 2);
+    const sliderRadius = this.config.slider_border_radius !== undefined ? this.config.slider_border_radius : defaultSliderRadius;
 
-    let cardSizeStyle = '';
-    if (this.config.card_width) cardSizeStyle += `width: ${this.config.card_width}; `;
-    if (this.config.card_max_width) cardSizeStyle += `max-width: ${this.config.card_max_width}; `;
-    if (this.config.card_height) cardSizeStyle += `height: ${this.config.card_height}; `;
-    if (this.config.card_min_height !== undefined && this.config.card_min_height > 0) cardSizeStyle += `min-height: ${this.config.card_min_height}px; `;
+    const borderWidth = this.config.card_border_width ?? (this.config.card_border_color ? 1 : 0);
+    const borderStyle = this.config.card_border_style ?? 'solid';
+    const borderProp = borderWidth > 0 ? `border: ${borderWidth}px ${borderStyle} ${this._resolveColor(this.config.card_border_color) || 'var(--divider-color, rgba(150, 150, 150, 0.2))'};` : '';
 
-    let borderStyle = '';
-    if (this.config.card_border_width && this.config.card_border_width > 0 && this.config.card_border_style && this.config.card_border_style !== 'none') {
-      borderStyle = `border: ${this.config.card_border_width}px ${this.config.card_border_style} ${this._resolveColor(this.config.card_border_color) || 'var(--divider-color)'};`;
-    }
-
-    const blurStyle = this.config.backdrop_blur ? `backdrop-filter: blur(${this.config.backdrop_blur}px); -webkit-backdrop-filter: blur(${this.config.backdrop_blur}px);` : '';
-    const fillStyle = this.config.fill_container ? 'height: 100%;' : '';
+    const widthStyle = this.config.card_width ? `width: ${this.config.card_width};` : '';
+    const maxWidthStyle = this.config.card_max_width ? `max-width: ${this.config.card_max_width};` : '';
+    const heightStyle = this.config.card_height ? `height: ${this.config.card_height};` : '';
+    const minHeightStyle = this.config.card_min_height !== undefined ? `min-height: ${this.config.card_min_height}px;` : '';
+    const fillStyle = this.config.fill_container === true ? 'height: 100%; width: 100%;' : '';
     const overflowStyle = this.config.overflow_hidden !== false ? 'overflow: hidden;' : 'overflow: visible;';
-    const aspectRatioStyle = this.config.aspect_ratio ? `aspect-ratio: ${this.config.aspect_ratio};` : '';
-    const cardOpacityStyle = (this.config.card_opacity !== undefined && this.config.card_opacity < 100) ? `opacity: ${this.config.card_opacity / 100};` : '';
-    const dur = this.config.transition_duration ?? 300;
-    const transitionStyle = dur > 0 ? `transition: background ${dur}ms ease-out, box-shadow ${dur}ms ease-out, border-color ${dur}ms ease-out, opacity ${dur}ms ease-out;` : 'transition: none;';
+    const blurStyle = this.config.backdrop_blur !== undefined ? `backdrop-filter: blur(${this.config.backdrop_blur}px); -webkit-backdrop-filter: blur(${this.config.backdrop_blur}px);` : '';
+    const cardOpacityStyle = this.config.card_opacity !== undefined ? `opacity: ${this.config.card_opacity / 100};` : '';
+    const transitionStyle = this.config.transition_duration !== undefined ? `transition: all ${this.config.transition_duration}ms ease;` : '';
 
-    const subBtnAlign = `--ag-sub-btn-align: ${this.config.sub_button_alignment ?? 'flex-end'};`;
-    const fullSliderOpacity = `--ag-full-slider-opacity: ${(this.config.full_slider_opacity ?? 30) / 100};`;
-    const scrollSpeed = this.config.text_scrolling_speed ?? 10;
-    const scrollSpeedVar = `--ag-marquee-speed: ${scrollSpeed}s;`;
+    const textPaddingVert = this.config.text_padding_vertical ?? this.config.text_padding ?? 0;
+    const textPaddingHoriz = this.config.text_padding_horizontal ?? this.config.text_padding ?? 0;
+    const featuresPaddingVert = this.config.features_padding_vertical ?? this.config.features_padding ?? 0;
+    const featuresPaddingHoriz = this.config.features_padding_horizontal ?? this.config.features_padding ?? 0;
+    const subBtnPadding = this.config.sub_button_padding ?? 0;
+    const subBtnContainerPadding = this.config.sub_button_container_padding ?? 0;
 
-    const textPaddingV = this.config.text_padding_vertical ?? this.config.text_padding ?? 0;
-    const textPaddingH = this.config.text_padding_horizontal ?? this.config.text_padding ?? 0;
-    const textPaddingVar = (this.config.text_padding !== undefined || this.config.text_padding_vertical !== undefined || this.config.text_padding_horizontal !== undefined) ? `--ag-text-padding: ${textPaddingV}px ${textPaddingH}px;` : '';
-    const featPaddingV = this.config.features_padding_vertical ?? this.config.features_padding ?? 0;
-    const featPaddingH = this.config.features_padding_horizontal ?? this.config.features_padding ?? 0;
-    const featPaddingVar = (this.config.features_padding !== undefined || this.config.features_padding_vertical !== undefined || this.config.features_padding_horizontal !== undefined) ? `--ag-features-padding: ${featPaddingV}px ${featPaddingH}px;` : '';
-    const subBtnContainerPaddingVar = this.config.sub_button_container_padding !== undefined ? `--ag-sub-btn-container-padding: ${this.config.sub_button_container_padding}px;` : '';
+    const subBtnAlign = this.config.sub_button_alignment ? `--ag-sub-button-alignment: ${this.config.sub_button_alignment};` : '';
+    const scrollSpeedVar = this.config.text_scrolling_speed ? `--ag-scroll-speed: ${this.config.text_scrolling_speed}s;` : '';
+    const fullSliderOpacity = this.config.full_slider_opacity !== undefined ? `--ag-full-slider-opacity: ${this.config.full_slider_opacity / 100};` : '';
 
     this._staticCardStyles = [
-      cardSizeStyle,
+      cardMarginStyle,
       `border-radius: ${borderRadius}px;`,
-      `padding: ${pTop}px ${pRight}px ${pBottom}px ${pLeft}px;`,
-      borderStyle,
-      blurStyle,
+      borderProp,
+      widthStyle,
+      maxWidthStyle,
+      heightStyle,
+      minHeightStyle,
       fillStyle,
       overflowStyle,
-      aspectRatioStyle,
+      blurStyle,
       cardOpacityStyle,
       transitionStyle,
-      cardMarginStyle,
-      textPaddingVar,
-      featPaddingVar,
-      subBtnContainerPaddingVar,
-      `--ag-slider-height: ${this.config.slider_height ?? defaultSliderHeight}px;`,
-      `--ag-slider-radius: ${this.config.slider_border_radius ?? defaultSliderRadius}px;`,
+      `--ag-card-padding: ${pTop}px ${pRight}px ${pBottom}px ${pLeft}px;`,
+      `--ag-text-padding: ${textPaddingVert}px ${textPaddingHoriz}px;`,
+      `--ag-features-padding: ${featuresPaddingVert}px ${featuresPaddingHoriz}px;`,
+      `--ag-sub-button-padding: ${subBtnPadding}px;`,
+      `--ag-sub-button-container-padding: ${subBtnContainerPadding}px;`,
       `--ag-content-spacing: ${this.config.content_spacing ?? 12}px;`,
-      `--ag-text-spacing: ${this.config.text_spacing ?? 0}px;`,
+      `--ag-text-spacing: ${this.config.text_spacing ?? 2}px;`,
       `--ag-features-margin: ${this.config.features_margin ?? 4}px;`,
-      `--ag-slider-spacing: ${this.config.slider_spacing ?? 4}px;`,
-      `--ag-sub-button-spacing: ${this.config.sub_button_spacing ?? 8}px;`,
-      `--ag-sub-button-padding: ${this.config.sub_button_padding ?? 6}px;`,
-      `--ag-content-alignment: ${this.config.content_alignment ?? 'flex-start'};`,
+      `--ag-slider-spacing: ${this.config.slider_spacing ?? 6}px;`,
+      `--ag-sub-button-spacing: ${this.config.sub_button_spacing ?? 6}px;`,
+      `--ag-slider-height: ${sliderHeight}px;`,
+      `--ag-slider-radius: ${sliderRadius}px;`,
       `--ag-text-alignment: ${this.config.text_alignment ?? 'left'};`,
+      `--ag-content-alignment: ${this.config.content_alignment ?? 'flex-start'};`,
       subBtnAlign,
       scrollSpeedVar,
       fullSliderOpacity
@@ -477,6 +512,125 @@ export class AntigravityCard extends LitElement {
       `slider-style-${this.config.slider_style ?? 'circle'}`,
       this.config.text_color_mode === 'inverse' ? 'text-color-mode-inverse' : ''
     ].filter(Boolean).join(' ');
+
+    const textOffsetX = Number(this.config.text_offset_x) || 0;
+    const textOffsetY = Number(this.config.text_offset_y) || 0;
+    this._textOffsetStyle = textOffsetX !== 0 || textOffsetY !== 0 ? `transform: translate(${textOffsetX}px, ${textOffsetY}px);` : '';
+
+    const pStartX = Number(this.config.primary_text_start_offset ?? this.config.primary_text_offset_x) || 0;
+    const pEndX = Number(this.config.primary_text_end_offset) || 0;
+    const pOffsetY = Number(this.config.primary_text_offset_y) || 0;
+    const pTrans = (pStartX !== 0 || pOffsetY !== 0) ? `transform: translate(${pStartX}px, ${pOffsetY}px);` : '';
+    const pMargin = (pStartX !== 0 || pEndX !== 0) ? `margin-left: ${pStartX}px; margin-right: ${pEndX}px;` : '';
+    this._primaryTextOffsetStyle = `${pTrans} ${pMargin}`.trim();
+
+    const sStartX = Number(this.config.secondary_text_start_offset ?? this.config.secondary_text_offset_x) || 0;
+    const sEndX = Number(this.config.secondary_text_end_offset) || 0;
+    const sOffsetY = Number(this.config.secondary_text_offset_y) || 0;
+    const sTrans = (sStartX !== 0 || sOffsetY !== 0) ? `transform: translate(${sStartX}px, ${sOffsetY}px);` : '';
+    const sMargin = (sStartX !== 0 || sEndX !== 0) ? `margin-left: ${sStartX}px; margin-right: ${sEndX}px;` : '';
+    this._secondaryTextOffsetStyle = `${sTrans} ${sMargin}`.trim();
+
+    const featuresOffsetX = Number(this.config.features_offset_x) || 0;
+    const featuresOffsetY = Number(this.config.features_offset_y) || 0;
+    this._featuresOffsetStyle = featuresOffsetX !== 0 || featuresOffsetY !== 0 ? `transform: translate(${featuresOffsetX}px, ${featuresOffsetY}px);` : '';
+
+    const mainStartOffset = Number(this.config.slider_start_offset) || 0;
+    const mainEndOffset = Number(this.config.slider_end_offset) || 0;
+    this._mainSliderMarginOffsets = [
+      mainStartOffset ? `margin-left: ${mainStartOffset}px !important;` : '',
+      mainEndOffset ? `margin-right: ${mainEndOffset}px !important;` : ''
+    ].filter(Boolean).join(' ');
+
+    const ctStartOffset = Number(this.config.color_temp_start_offset) || 0;
+    const ctEndOffset = Number(this.config.color_temp_end_offset) || 0;
+    this._colorTempMarginOffsets = [
+      ctStartOffset ? `margin-left: ${ctStartOffset}px !important;` : '',
+      ctEndOffset ? `margin-right: ${ctEndOffset}px !important;` : ''
+    ].filter(Boolean).join(' ');
+
+    const csStartOffset = Number(this.config.color_slider_start_offset) || 0;
+    const csEndOffset = Number(this.config.color_slider_end_offset) || 0;
+    this._colorHueMarginOffsets = [
+      csStartOffset ? `margin-left: ${csStartOffset}px !important;` : '',
+      csEndOffset ? `margin-right: ${csEndOffset}px !important;` : ''
+    ].filter(Boolean).join(' ');
+
+    this._textBoxWidth = this.config.text_box_width ? `max-width: ${this.config.text_box_width}; width: ${this.config.text_box_width};` : 'width: 100%; max-width: 100%;';
+
+    const txtTransformPrimary = this.config.text_transform_primary && this.config.text_transform_primary !== 'none' ? `text-transform: ${this.config.text_transform_primary};` : '';
+    const txtTransformSecondary = `text-transform: ${this.config.text_transform_secondary ?? 'capitalize'};`;
+    const letterSpacingStyle = this.config.letter_spacing ? `letter-spacing: ${this.config.letter_spacing}px;` : '';
+    const lineHeightStyle = this.config.line_height ? `line-height: ${this.config.line_height};` : '';
+    const primaryWeight = this.config.font_weight_primary ?? '800';
+
+    this._primaryTextStyle = `font-size: ${this.config.font_size_primary ?? 14}px; font-weight: ${primaryWeight}; ${txtTransformPrimary} ${letterSpacingStyle} ${lineHeightStyle}`;
+    this._secondaryTextStyle = `font-size: ${this.config.font_size_secondary ?? 15}px; ${txtTransformSecondary} ${letterSpacingStyle} ${lineHeightStyle}`;
+
+    // Pre-calculate sub-buttons array once
+    const entityId = this.config.entity;
+    const buttons: any[] = [];
+    for (let i = 1; i <= 4; i++) {
+      const e = (this.config as any)[`sub_button_${i}_entity`];
+      const icon = (this.config as any)[`sub_button_${i}_icon`];
+      const name = (this.config as any)[`sub_button_${i}_name`];
+      const tap = (this.config as any)[`sub_button_${i}_tap_action`];
+      const hold = (this.config as any)[`sub_button_${i}_hold_action`];
+      const dbl = (this.config as any)[`sub_button_${i}_double_tap_action`];
+      const type = (this.config as any)[`sub_button_${i}_type`];
+      const color = (this.config as any)[`sub_button_${i}_color`];
+      const bg = (this.config as any)[`sub_button_${i}_show_background`];
+      const showState = (this.config as any)[`sub_button_${i}_show_state`];
+      
+      const isConfigured = !!(e || icon || name || (type && type !== 'button') || showState);
+      if (isConfigured) {
+        const resolvedEntity = e || entityId;
+        buttons.push(Object.freeze({
+          key: `${resolvedEntity || 'sub'}_${i}`,
+          entity: resolvedEntity,
+          type: type || 'button',
+          icon,
+          color,
+          bg,
+          name,
+          showState: showState === true,
+          tapAction: tap,
+          holdAction: hold,
+          doubleTapAction: dbl
+        }));
+      }
+    }
+    this._cachedSubButtons = Object.freeze(buttons) as any[];
+
+    // Pre-calculate Multi-Stage Fade static settings
+    if (this.config.fade_transition_enabled) {
+      const d1 = Number(this.config.fade_stage_1_duration) || 60;
+      const d2 = Number(this.config.fade_stage_2_duration) || 600;
+      const d3 = Number(this.config.fade_stage_3_duration) || 1800;
+      const c1Rgb = parseColorToRgb(this.config.fade_stage_1_color) || [255, 152, 0];
+      const c2Rgb = parseColorToRgb(this.config.fade_stage_2_color) || [205, 220, 57];
+      const c3Rgb = parseColorToRgb(this.config.fade_stage_3_color);
+      this._fadeStaticConfig = {
+        d1,
+        d2,
+        d3,
+        totalDuration: d1 + d2 + d3,
+        c1Rgb,
+        c2Rgb,
+        c3Rgb,
+        restingResult: Object.freeze({
+          enabled: true,
+          activeFade: false,
+          currentColor: c3Rgb ? formatRgb(c3Rgb) : '',
+          progressPct: 100,
+          remainingSeconds: 0,
+          currentStage: 0,
+          stageLabel: 'Resting'
+        })
+      };
+    } else {
+      this._fadeStaticConfig = null;
+    }
   }
 
   // --- PERFORMANCE: Zero-allocation re-render check ---
@@ -508,41 +662,7 @@ export class AntigravityCard extends LitElement {
   private _cachedHasCollapsible = false;
 
   private _getSubButtons(): any[] {
-    if (this._cachedSubButtons) return this._cachedSubButtons;
-    const entityId = this.config.entity;
-    const buttons: any[] = [];
-    for (let i = 1; i <= 4; i++) {
-      const e = (this.config as any)[`sub_button_${i}_entity`];
-      const icon = (this.config as any)[`sub_button_${i}_icon`];
-      const name = (this.config as any)[`sub_button_${i}_name`];
-      const tap = (this.config as any)[`sub_button_${i}_tap_action`];
-      const hold = (this.config as any)[`sub_button_${i}_hold_action`];
-      const dbl = (this.config as any)[`sub_button_${i}_double_tap_action`];
-      const type = (this.config as any)[`sub_button_${i}_type`];
-      const color = (this.config as any)[`sub_button_${i}_color`];
-      const bg = (this.config as any)[`sub_button_${i}_show_background`];
-      const showState = (this.config as any)[`sub_button_${i}_show_state`];
-      
-      const isConfigured = !!(e || icon || name || (type && type !== 'button') || showState);
-      if (isConfigured) {
-        const resolvedEntity = e || entityId;
-        buttons.push({
-          key: `${resolvedEntity || 'sub'}_${i}`,
-          entity: resolvedEntity,
-          type: type || 'button',
-          icon,
-          color,
-          bg,
-          name,
-          showState: showState === true,
-          tapAction: tap,
-          holdAction: hold,
-          doubleTapAction: dbl
-        });
-      }
-    }
-    this._cachedSubButtons = buttons;
-    return this._cachedSubButtons;
+    return this._cachedSubButtons || [];
   }
 
   private _hasCollapsible(): boolean {
@@ -605,8 +725,11 @@ export class AntigravityCard extends LitElement {
     const domain = entity ? entity.split('.')[0] : '';
     const isStateDynamic = (domain === 'binary_sensor' || domain === 'timer') && (p === 'state' || s === 'state');
     const hasFade = this.config?.fade_transition_enabled === true;
+    const stateObj = entity && this.hass ? this.hass.states[entity] : null;
+    const isLightOn = domain === 'light' && stateObj?.state === 'on';
+    const isFading = hasFade && (isLightOn || (stateObj?.last_changed && (Date.now() - new Date(stateObj.last_changed).getTime()) < 3600000));
     const needsTimer = (
-      hasFade ||
+      isFading ||
       isStateDynamic ||
       p === 'last-changed' || p === 'last_changed' || p === 'last-updated' || p === 'last_updated' ||
       p === 'last-triggered' ||
@@ -614,7 +737,7 @@ export class AntigravityCard extends LitElement {
       s === 'last-triggered'
     );
     if (needsTimer && !this._relativeTimer) {
-      const intervalMs = hasFade ? 1000 : 5000;
+      const intervalMs = isFading ? 1000 : 5000;
       this._relativeTimer = setInterval(() => {
         if (!this.hasAttribute('offscreen') && this.style.display !== 'none') {
           this.requestUpdate();
@@ -651,6 +774,7 @@ export class AntigravityCard extends LitElement {
       clearTimeout(this._subHoldTimer);
       this._subHoldTimer = null;
     }
+    this._sliderStateMap.clear();
   }
 
   protected firstUpdated(changedProperties: PropertyValues) {
@@ -729,18 +853,8 @@ export class AntigravityCard extends LitElement {
     defaultActiveStr: string,
     defaultInactiveStr: string
   ): FadeCalculationResult {
-    const disabledResult: FadeCalculationResult = {
-      enabled: false,
-      activeFade: false,
-      currentColor: '',
-      progressPct: 0,
-      remainingSeconds: 0,
-      currentStage: 0,
-      stageLabel: ''
-    };
-
     if (!this.config?.fade_transition_enabled || !stateObj) {
-      return disabledResult;
+      return DISABLED_FADE_RESULT;
     }
 
     const isActive = this._isEntityActive(stateObj);
@@ -752,7 +866,7 @@ export class AntigravityCard extends LitElement {
                        (trigger === 'both');
 
     if (!shouldFade) {
-      return disabledResult;
+      return DISABLED_FADE_RESULT;
     }
 
     // Determine base colors
@@ -767,9 +881,14 @@ export class AntigravityCard extends LitElement {
     const startRgb = parseColorToRgb(startColorStr) || [214, 0, 0];
     const finalRgb = parseColorToRgb(finalColorStr) || [3, 177, 0];
 
-    const d1 = Number(this.config.fade_stage_1_duration) ?? 60;   // default 60s
-    const d2 = Number(this.config.fade_stage_2_duration) ?? 600;  // default 10min (600s)
-    const d3 = Number(this.config.fade_stage_3_duration) ?? 1800; // default 30min (1800s)
+    const cfg = this._fadeStaticConfig;
+    const d1 = cfg?.d1 ?? (Number(this.config.fade_stage_1_duration) || 60);
+    const d2 = cfg?.d2 ?? (Number(this.config.fade_stage_2_duration) || 600);
+    const d3 = cfg?.d3 ?? (Number(this.config.fade_stage_3_duration) || 1800);
+    const totalDuration = cfg?.totalDuration ?? (d1 + d2 + d3);
+    if (totalDuration <= 0) {
+      return DISABLED_FADE_RESULT;
+    }
 
     // Check if state changed to capture live color continuity
     if (this._lastTrackedState !== null && this._lastTrackedState !== stateObj.state) {
@@ -785,22 +904,17 @@ export class AntigravityCard extends LitElement {
       : startRgb;
 
     // Stage targets & continuous pickups
-    const c1Rgb = parseColorToRgb(this.config.fade_stage_1_color) || [255, 152, 0]; // Amber
+    const c1Rgb = cfg?.c1Rgb ?? (parseColorToRgb(this.config.fade_stage_1_color) || [255, 152, 0]);
     const stage2StartRgb = (this.config.fade_stage_2_pickup !== false) ? c1Rgb : startRgb;
 
-    const c2Rgb = parseColorToRgb(this.config.fade_stage_2_color) || [205, 220, 57]; // Lime
+    const c2Rgb = cfg?.c2Rgb ?? (parseColorToRgb(this.config.fade_stage_2_color) || [205, 220, 57]);
     const stage3StartRgb = (this.config.fade_stage_3_pickup !== false) ? c2Rgb : c1Rgb;
 
-    const c3Rgb = parseColorToRgb(this.config.fade_stage_3_color) || finalRgb;
-
-    const totalDuration = d1 + d2 + d3;
-    if (totalDuration <= 0) {
-      return disabledResult;
-    }
+    const c3Rgb = cfg?.c3Rgb ?? (parseColorToRgb(this.config.fade_stage_3_color) || finalRgb);
 
     const lastChangedDate = this._parseDate(stateObj.last_changed || stateObj.last_updated);
     if (!lastChangedDate) {
-      return disabledResult;
+      return DISABLED_FADE_RESULT;
     }
 
     const elapsed = Math.max(0, (Date.now() - lastChangedDate.getTime()) / 1000);
@@ -808,6 +922,9 @@ export class AntigravityCard extends LitElement {
     if (elapsed >= totalDuration) {
       this._currentLiveRgb = c3Rgb;
       this._previousLiveRgb = null;
+      if (cfg?.restingResult) {
+        return cfg.restingResult;
+      }
       return {
         enabled: true,
         activeFade: false,
@@ -878,6 +995,10 @@ export class AntigravityCard extends LitElement {
       return isNaN(d.getTime()) ? null : d;
     }
     if (typeof dateInput === 'string') {
+      const parsedMs = Date.parse(dateInput);
+      if (!isNaN(parsedMs)) {
+        return new Date(parsedMs);
+      }
       let clean = dateInput.trim();
       if (clean.includes(' ') && !clean.includes('T')) {
         clean = clean.replace(' ', 'T');
@@ -1362,7 +1483,7 @@ export class AntigravityCard extends LitElement {
 
   // --- GENERIC SLIDER GESTURE & SCROLL DISAMBIGUATION ---
 
-  private _sliderStateMap = new WeakMap<HTMLInputElement, {
+  private _sliderStateMap = new Map<HTMLInputElement, {
     startX: number;
     startY: number;
     initialVal: number;
@@ -1370,6 +1491,7 @@ export class AntigravityCard extends LitElement {
     initialBadge: string;
     isScrolling: boolean;
     isSliding: boolean;
+    rafPending?: boolean;
   }>();
 
   private _onSliderPointerDown = (e: PointerEvent) => {
@@ -1478,7 +1600,13 @@ export class AntigravityCard extends LitElement {
     const value = isNaN(rawVal) ? 0 : rawVal;
     const pct = pctCalc ? pctCalc(value) : value;
     
+    if (state) {
+      if (state.rafPending) return;
+      state.rafPending = true;
+    }
+
     requestAnimationFrame(() => {
+      if (state) state.rafPending = false;
       if (state?.isScrolling) {
         this._revertSlider(input, state);
         return;
@@ -1534,7 +1662,7 @@ export class AntigravityCard extends LitElement {
   }
 
   private _getLightLiveColor(stateObj: any): string | null {
-    if (!stateObj || !stateObj.attributes) return null;
+    if (!stateObj || !stateObj.attributes || stateObj.state !== 'on') return null;
     const attr = stateObj.attributes;
     const colorMode = attr.color_mode;
 
@@ -1579,25 +1707,22 @@ export class AntigravityCard extends LitElement {
   }
 
   private _getLiveHex(stateObj: any): string {
-    // Delegate to _getLightLiveColor and convert rgb() string to hex
+    if (!stateObj?.attributes || stateObj.state !== 'on') return "#ffffff";
+    const attr = stateObj.attributes;
+    if (Array.isArray(attr.rgb_color) && attr.rgb_color.length >= 3) {
+      return rgbToHex(attr.rgb_color);
+    }
+    if (Array.isArray(attr.hs_color) && attr.hs_color.length >= 2) {
+      return rgbToHex(hsToRgb(attr.hs_color[0], attr.hs_color[1]));
+    }
+    if (attr.color_temp_kelvin !== undefined || attr.color_temp !== undefined) {
+      const kelvin = attr.color_temp_kelvin ?? Math.round(1000000 / attr.color_temp);
+      return rgbToHex(kelvinToRgb(kelvin));
+    }
     const liveColor = this._getLightLiveColor(stateObj);
     if (!liveColor) return "#ffffff";
-    const idx = liveColor.indexOf('rgb(');
-    if (idx !== -1) {
-      const endIdx = liveColor.indexOf(')', idx);
-      if (endIdx !== -1) {
-        const parts = liveColor.slice(idx + 4, endIdx).split(',');
-        if (parts.length >= 3) {
-          return rgbToHex([parseInt(parts[0], 10), parseInt(parts[1], 10), parseInt(parts[2], 10)]);
-        }
-      }
-    }
-    // Fallback: check raw attributes directly
-    if (!stateObj?.attributes) return "#ffffff";
-    if (Array.isArray(stateObj.attributes.rgb_color) && stateObj.attributes.rgb_color.length >= 3) {
-      return rgbToHex(stateObj.attributes.rgb_color);
-    }
-    return "#ffffff";
+    const rgb = parseColorToRgb(liveColor);
+    return rgb ? rgbToHex(rgb) : "#ffffff";
   }
 
   private _getLiveHue(stateObj: any): number {
@@ -1615,14 +1740,12 @@ export class AntigravityCard extends LitElement {
   private _handleColorInput(e: Event, throttle: boolean, entityOverride?: string, throttleKey?: string) {
     e.stopPropagation();
     const hex = (e.target as HTMLInputElement).value;
-    if (!hex || hex.length < 7) return;
-    const r = parseInt(hex.slice(1, 3), 16);
-    const g = parseInt(hex.slice(3, 5), 16);
-    const b = parseInt(hex.slice(5, 7), 16);
-    if (isNaN(r) || isNaN(g) || isNaN(b)) return;
+    if (!hex) return;
+    const rgb = parseColorToRgb(hex);
+    if (!rgb) return;
     const entity = entityOverride || this.config.entity;
     const callService = () => {
-      this.hass.callService('light', 'turn_on', { entity_id: entity, rgb_color: [r, g, b] });
+      this.hass.callService('light', 'turn_on', { entity_id: entity, rgb_color: rgb });
     };
     if (throttle) {
       this._throttledCall(throttleKey || 'color_picker', callService);
@@ -1713,14 +1836,24 @@ export class AntigravityCard extends LitElement {
     const hideColorPickerWhenOff = this.config.hide_color_picker_when_off !== false;
     const hideColorSliderWhenOff = this.config.hide_color_slider_when_off !== false;
 
-    const supportsBrightness = stateObj.attributes?.brightness !== undefined || stateObj.attributes?.supported_color_modes?.some((m: string) => m !== 'onoff');
+    const supportedModes = stateObj.attributes?.supported_color_modes;
+    let supportsBrightness = stateObj.attributes?.brightness !== undefined;
+    let supportsColorTemp = false;
+    let supportsColor = false;
+    if (Array.isArray(supportedModes)) {
+      for (let i = 0; i < supportedModes.length; i++) {
+        const m = supportedModes[i];
+        if (m !== 'onoff') supportsBrightness = true;
+        if (m === 'color_temp') supportsColorTemp = true;
+        if (COLOR_MODES_SET.has(m)) supportsColor = true;
+      }
+    }
+
     const showLightSlider = isLight && hasControls && supportsBrightness && (!hideSliderWhenOff || isActive);
     const colorTempAttr = stateObj.attributes?.color_temp_kelvin ?? stateObj.attributes?.color_temp;
-    const showColorTemp = isLight && this.config.show_color_temp === true && (colorTempAttr !== undefined || stateObj.attributes?.supported_color_modes?.some((m: string) => ['color_temp'].includes(m))) && (!hideColorTempWhenOff || isActive);
+    const showColorTemp = isLight && this.config.show_color_temp === true && (colorTempAttr !== undefined || supportsColorTemp) && (!hideColorTempWhenOff || isActive);
     
     // RGB / Hue / XY Color Mode Support
-    const supportedModes = stateObj.attributes?.supported_color_modes;
-    const supportsColor = Array.isArray(supportedModes) && supportedModes.some((m: string) => ['hs', 'xy', 'rgb', 'rgbw', 'rgbww'].includes(m));
     const isSliderColorPicker = this.config.color_picker_type !== 'wheel';
     const showColorSlider = isLight && (this.config.show_color_slider === true || (this.config.show_color_picker === true && isSliderColorPicker)) && supportsColor && (!hideColorSliderWhenOff || isActive);
     const showColorWheel = isLight && this.config.show_color_picker === true && !isSliderColorPicker && supportsColor && (!hideColorPickerWhenOff || isActive);
@@ -1792,7 +1925,9 @@ export class AntigravityCard extends LitElement {
     // Typography
     const primaryWeight = this.config.font_weight_primary ?? 'bold';
     let overrideTextVars = '';
-    if (this.config.text_color_primary) {
+    if (this.config.text_color_mode === 'active_accent' && isActive) {
+      overrideTextVars += `--primary-text-color: ${activeColor}; `;
+    } else if (this.config.text_color_primary) {
       overrideTextVars += `--primary-text-color: ${this._resolveColor(this.config.text_color_primary)}; `;
     } else if (colorTypeIsCard && isActive) {
       overrideTextVars += `--primary-text-color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.4); `;
@@ -1803,26 +1938,6 @@ export class AntigravityCard extends LitElement {
     } else if (colorTypeIsCard && isActive) {
       overrideTextVars += `--secondary-text-color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.3); `;
     }
-
-    const textOffsetX = Number(this.config.text_offset_x) || 0;
-    const textOffsetY = Number(this.config.text_offset_y) || 0;
-    const textOffsetStyle = textOffsetX !== 0 || textOffsetY !== 0 ? `transform: translate(${textOffsetX}px, ${textOffsetY}px);` : '';
-
-    const featuresOffsetX = Number(this.config.features_offset_x) || 0;
-    const featuresOffsetY = Number(this.config.features_offset_y) || 0;
-    const featuresOffsetStyle = featuresOffsetX !== 0 || featuresOffsetY !== 0 ? `transform: translate(${featuresOffsetX}px, ${featuresOffsetY}px);` : '';
-
-    let textBoxWidth = '';
-    if (this.config.text_box_width) {
-      textBoxWidth = `max-width: ${this.config.text_box_width}; width: ${this.config.text_box_width};`;
-    } else {
-      textBoxWidth = `width: 100%; max-width: 100%;`;
-    }
-
-    const txtTransformPrimary = this.config.text_transform_primary && this.config.text_transform_primary !== 'none' ? `text-transform: ${this.config.text_transform_primary};` : '';
-    const txtTransformSecondary = `text-transform: ${this.config.text_transform_secondary ?? 'capitalize'};`;
-    const letterSpacingStyle = this.config.letter_spacing ? `letter-spacing: ${this.config.letter_spacing}px;` : '';
-    const lineHeightStyle = this.config.line_height ? `line-height: ${this.config.line_height};` : '';
 
     const isInline = this.config.features_position === 'inline';
 
@@ -1849,13 +1964,7 @@ export class AntigravityCard extends LitElement {
 
     const hasMainSlider = showLightSlider || showCoverSlider || showFanSlider || showHumidifierSlider || showMediaSlider || showNumberSlider || showClimateSlider;
     const hasSecondarySliders = showColorTemp || showColorSlider || showColorWheel;
-
-    const mainStartOffset = Number(this.config.slider_start_offset) || 0;
-    const mainEndOffset = Number(this.config.slider_end_offset) || 0;
-    const mainSliderMarginOffsets = [
-      mainStartOffset ? `margin-left: ${mainStartOffset}px !important;` : '',
-      mainEndOffset ? `margin-right: ${mainEndOffset}px !important;` : ''
-    ].filter(Boolean).join(' ');
+    const hasCollapsible = (!isInline && hasSecondarySliders) || subButtons.length > 0;
 
     const decayPos = this.config.decay_slider_position ?? 'bottom';
 
@@ -1878,37 +1987,39 @@ export class AntigravityCard extends LitElement {
           ${decayPos === 'top' ? this._renderDecaySlider(multiStageFade) : nothing}
 
           <div class="info-container">
-            <div class="info" style="${textOffsetStyle} ${textBoxWidth} text-align: var(--ag-text-alignment);">
+            <div class="info" style="${this._textOffsetStyle} ${this._textBoxWidth} text-align: var(--ag-text-alignment);">
               ${primaryText ? html`
-                <div class="text-marquee-container scroll-${scrollPrimary}">
-                  <span class="primary scroll-content" style="font-size: ${this.config.font_size_primary ?? 14}px; font-weight: ${primaryWeight}; ${txtTransformPrimary} ${letterSpacingStyle} ${lineHeightStyle}">${primaryText}</span>
+                <div class="text-marquee-container scroll-${scrollPrimary}" style="${this._primaryTextOffsetStyle}">
+                  <span class="primary scroll-content" style="${this._primaryTextStyle}">${primaryText}</span>
                 </div>` : nothing}
               ${secondaryText ? html`
-                <div class="text-marquee-container scroll-${scrollSecondary}">
-                  <span class="secondary scroll-content" style="font-size: ${this.config.font_size_secondary ?? 12}px; ${txtTransformSecondary} ${letterSpacingStyle} ${lineHeightStyle}">${secondaryText}</span>
+                <div class="text-marquee-container scroll-${scrollSecondary}" style="${this._secondaryTextOffsetStyle}">
+                  <span class="secondary scroll-content" style="${this._secondaryTextStyle}">${secondaryText}</span>
                 </div>` : nothing}
             </div>
             ${decayPos === 'inline' ? html`<div class="inline-sliders">${this._renderDecaySlider(multiStageFade)}</div>` : nothing}
-            ${isInline && hasMainSlider ? html`<div class="inline-sliders" style="${mainSliderMarginOffsets}">${mainSliderBlock}</div>` : nothing}
+            ${isInline && hasMainSlider ? html`<div class="inline-sliders" style="${this._mainSliderMarginOffsets}">${mainSliderBlock}</div>` : nothing}
             ${isInline && hasSecondarySliders ? html`<div class="inline-sliders ${this._collapsed ? 'collapsed' : ''}">${secondarySliderBlock}</div>` : nothing}
           </div>
           
           ${decayPos === 'bottom' ? this._renderDecaySlider(multiStageFade) : nothing}
-          ${!isInline && hasMainSlider ? html`<div class="features-container" style="${featuresOffsetStyle} ${mainSliderMarginOffsets}">${mainSliderBlock}</div>` : nothing}
+          ${!isInline && hasMainSlider ? html`<div class="features-container" style="${this._featuresOffsetStyle} ${this._mainSliderMarginOffsets}">${mainSliderBlock}</div>` : nothing}
 
-          <div class="collapsible-wrapper ${this._collapsed ? 'collapsed' : ''}">
-            ${!isInline && hasSecondarySliders ? html`<div class="features-container" style="${featuresOffsetStyle}">${secondarySliderBlock}</div>` : nothing}
+          ${hasCollapsible ? html`
+            <div class="collapsible-wrapper ${this._collapsed ? 'collapsed' : ''}">
+              ${!isInline && hasSecondarySliders ? html`<div class="features-container" style="${this._featuresOffsetStyle}">${secondarySliderBlock}</div>` : nothing}
 
-            ${subButtons.length > 0 ? html`
-              <div class="sub-buttons-container">
-                ${repeat(
-                  subButtons,
-                  (sb) => sb.key,
-                  (sb) => this._renderSubButton(sb.entity || '', sb.icon, sb.color, sb.bg !== false, sb.name, sb.tapAction, sb.holdAction, sb.type, sb.doubleTapAction, sb.showState)
-                )}
-              </div>
-            ` : nothing}
-          </div>
+              ${subButtons.length > 0 ? html`
+                <div class="sub-buttons-container">
+                  ${repeat(
+                    subButtons,
+                    (sb) => sb.key,
+                    (sb) => this._renderSubButton(sb.entity || '', sb.icon, sb.color, sb.bg !== false, sb.name, sb.tapAction, sb.holdAction, sb.type, sb.doubleTapAction, sb.showState)
+                  )}
+                </div>
+              ` : nothing}
+            </div>
+          ` : nothing}
 
         </div>
       </ha-card>
@@ -1955,8 +2066,9 @@ export class AntigravityCard extends LitElement {
     badgeContent?: TemplateResult | string
   ) {
     const isGoogle = this.config.slider_style === 'google';
-    const showPercent = isGoogle || this.config.show_slider_percent === true;
+    const showPercent = (isGoogle && this.config.show_slider_percent !== false) || this.config.show_slider_percent === true;
     const defaultBadgeText = labelFormatter ? labelFormatter(val, pct) : `${pct}%`;
+    const finalBadge = badgeContent !== undefined ? badgeContent : defaultBadgeText;
 
     const effectiveStep = (this.config.slider_stepped_movement === false) ? 'any' : step;
 
@@ -1964,27 +2076,17 @@ export class AntigravityCard extends LitElement {
     const isFullStyle = this.config.slider_style === 'full';
     const fullClass = (isMainSlider && isFullStyle) ? 'main-slider-full' : '';
 
-    let startOffset = 0;
-    let endOffset = 0;
-    if (key === 'color_temp') {
-      startOffset = Number(this.config.color_temp_start_offset) || 0;
-      endOffset = Number(this.config.color_temp_end_offset) || 0;
-    } else if (key === 'color_hue') {
-      startOffset = Number(this.config.color_slider_start_offset) || 0;
-      endOffset = Number(this.config.color_slider_end_offset) || 0;
-    } else {
-      startOffset = Number(this.config.slider_start_offset) || 0;
-      endOffset = Number(this.config.slider_end_offset) || 0;
-    }
-
     let marginOffsets = '';
     if (isMainSlider && isFullStyle) {
+      const startOffset = Number(this.config.slider_start_offset) || 0;
+      const endOffset = Number(this.config.slider_end_offset) || 0;
       marginOffsets = `left: ${startOffset}px !important; right: ${endOffset}px !important; width: calc(100% - ${(startOffset + endOffset)}px) !important;`;
+    } else if (key === 'color_temp') {
+      marginOffsets = this._colorTempMarginOffsets;
+    } else if (key === 'color_hue') {
+      marginOffsets = this._colorHueMarginOffsets;
     } else {
-      marginOffsets = [
-        startOffset ? `margin-left: ${startOffset}px !important;` : '',
-        endOffset ? `margin-right: ${endOffset}px !important;` : ''
-      ].filter(Boolean).join(' ');
+      marginOffsets = this._mainSliderMarginOffsets;
     }
 
     return html`
@@ -1998,7 +2100,7 @@ export class AntigravityCard extends LitElement {
                @pointercancel=${this._onSliderPointerCancel}
                @input=${(e: Event) => this._sliderInput(e, key, domain, service, dataFn, pctCalc, labelFormatter)}
                @change=${(e: Event) => this._sliderChange(e, domain, service, dataFn)} />
-        ${showPercent ? html`<span class="slider-percent-badge">${badgeContent || defaultBadgeText}</span>` : nothing}
+        ${showPercent && finalBadge ? html`<span class="slider-percent-badge">${finalBadge}</span>` : nothing}
       </div>
     `;
   }
@@ -2006,13 +2108,14 @@ export class AntigravityCard extends LitElement {
   // --- MULTI-DOMAIN SLIDER RENDERERS ---
 
   private _renderLightSlider(stateObj: any) {
+    const isActive = this._isEntityActive(stateObj);
     const val = stateObj.attributes.brightness ?? 0;
     const pct = Math.max(0, Math.min(100, Math.round((val / 255) * 100)));
     const liveColor = this._getLightLiveColor(stateObj);
     const sliderColorStyle = (this.config.use_light_color !== false || !this.config.slider_color) && liveColor ? `--slider-color: ${liveColor};` : '';
     return this._renderGenericSlider(
       'brightness', 'Brightness', 0, 255, 1, val, pct, 'light', 'turn_on',
-      (v) => ({ brightness: v }), (v) => Math.round((v / 255) * 100), (_, p) => (p <= 1 ? 'Off' : `${p}%`),
+      (v) => ({ brightness: v }), (v) => Math.round((v / 255) * 100), (_, p) => (!isActive || p <= 0 ? '' : `${p}%`),
       '', sliderColorStyle
     );
   }
@@ -2704,6 +2807,9 @@ export class AntigravityCard extends LitElement {
         -webkit-user-select: none;
         -webkit-touch-callout: none;
       }
+      :host([hidden]) {
+        display: none !important;
+      }
       input[type="range"] {
         touch-action: pan-y;
         -webkit-appearance: none;
@@ -2713,6 +2819,7 @@ export class AntigravityCard extends LitElement {
         cursor: pointer;
         box-sizing: border-box;
         overflow: hidden;
+        contain: layout style;
         -webkit-tap-highlight-color: transparent;
         -webkit-touch-callout: none;
         user-select: none;
@@ -3543,4 +3650,8 @@ export class AntigravityCard extends LitElement {
 if (!customElements.get('antigravity-no-icon-card')) {
   customElements.define('antigravity-no-icon-card', AntigravityCard);
 }
+if (!customElements.get('antigravity-card')) {
+  customElements.define('antigravity-card', AntigravityCard);
+}
+
 

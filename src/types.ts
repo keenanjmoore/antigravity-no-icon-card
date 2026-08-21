@@ -135,6 +135,14 @@ export interface AntigravityCardConfig extends LovelaceCardConfig {
   content_alignment?: 'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around';
   text_offset_x?: number;
   text_offset_y?: number;
+  primary_text_offset_x?: number;
+  primary_text_offset_y?: number;
+  primary_text_start_offset?: number;
+  primary_text_end_offset?: number;
+  secondary_text_offset_x?: number;
+  secondary_text_offset_y?: number;
+  secondary_text_start_offset?: number;
+  secondary_text_end_offset?: number;
   features_offset_x?: number;
   features_offset_y?: number;
 
@@ -218,13 +226,13 @@ export const DEFAULT_CARD_CONFIG: Record<string, any> = {
   decay_slider_position: "bottom",
   fade_stage_1_duration: 60,
   fade_stage_1_pickup: true,
-  fade_stage_1_color: "#ff9800",
+  fade_stage_1_color: "rgb(255, 152, 0)",
   fade_stage_2_duration: 600,
   fade_stage_2_pickup: true,
-  fade_stage_2_color: "#cddc39",
+  fade_stage_2_color: "rgb(205, 220, 57)",
   fade_stage_3_duration: 1800,
   fade_stage_3_pickup: true,
-  fade_stage_3_color: "#4caf50",
+  fade_stage_3_color: "rgb(76, 175, 80)",
   entity: "",
   name: "",
   // Visual appearance defaults
@@ -259,9 +267,9 @@ export const DEFAULT_CARD_CONFIG: Record<string, any> = {
   haptic_type: "light",
   slider_stepped_movement: false,
   tap_slider_to_toggle: false,
-  slider_style: "full",
+  slider_style: "circle",
   full_slider_opacity: 100,
-  show_slider_percent: true,
+  show_slider_percent: false,
   slider_color: "",
   slider_track_color: "",
   slider_height: 14,
@@ -269,20 +277,20 @@ export const DEFAULT_CARD_CONFIG: Record<string, any> = {
   slider_start_offset: 0,
   slider_end_offset: 0,
   slider_spacing: 8,
-  show_slider: true,
-  hide_slider_when_off: false,
+  show_slider: false,
+  hide_slider_when_off: true,
   // Light color and temperature sliders
   show_color_temp: false,
-  hide_color_temp_when_off: false,
+  hide_color_temp_when_off: true,
   color_temp_type: "gradient",
   color_temp_height: 14,
   color_temp_border_radius: 6,
   color_temp_start_offset: 0,
   color_temp_end_offset: 0,
   show_color_picker: false,
-  hide_color_picker_when_off: false,
+  hide_color_picker_when_off: true,
   show_color_slider: false,
-  hide_color_slider_when_off: false,
+  hide_color_slider_when_off: true,
   color_slider_height: 14,
   color_slider_border_radius: 6,
   color_slider_start_offset: 0,
@@ -301,16 +309,16 @@ export const DEFAULT_CARD_CONFIG: Record<string, any> = {
   layout: "default",
   card_layout: "normal",
   primary_info: "name",
-  secondary_info: "state",
+  secondary_info: "last-updated",
   font_size_primary: 14,
-  font_size_secondary: 12,
-  font_weight_primary: "bold",
-  text_color_primary: "",
-  text_color_secondary: "",
+  font_size_secondary: 15,
+  font_weight_primary: "800",
+  text_color_primary: "rgb(255, 255, 255)",
+  text_color_secondary: "rgb(255, 255, 255)",
   text_scrolling_primary: "none",
   text_scrolling_secondary: "none",
   text_scrolling_speed: 10,
-  text_transform_primary: "none",
+  text_transform_primary: "capitalize",
   text_transform_secondary: "capitalize",
   letter_spacing: -0.5,
   line_height: 1.1,
@@ -321,14 +329,22 @@ export const DEFAULT_CARD_CONFIG: Record<string, any> = {
   sub_button_spacing: -4,
   sub_button_padding: 6,
   sub_button_alignment: "flex-end",
-  text_offset_x: 0,
-  text_offset_y: 0,
+  text_offset_x: -28,
+  text_offset_y: 2,
+  primary_text_offset_x: 0,
+  primary_text_offset_y: 0,
+  primary_text_start_offset: 8,
+  primary_text_end_offset: 250,
+  secondary_text_offset_x: 0,
+  secondary_text_offset_y: 0,
+  secondary_text_start_offset: 8,
+  secondary_text_end_offset: 250,
   features_offset_x: 0,
   features_offset_y: 0,
   // Box shadow and blur
   box_shadow: "none",
   backdrop_blur: 0,
-  transition_duration: 300,
+  transition_duration: 10000,
   // Actions
   tap_action: { action: "toggle" },
   hold_action: { action: "more-info" },
@@ -355,6 +371,7 @@ export const DEFAULT_CARD_CONFIG: Record<string, any> = {
   sub_button_2_tap_action: { action: "toggle" },
   sub_button_2_hold_action: { action: "none" },
   sub_button_2_double_tap_action: { action: "none" },
+  // Sub-button 3 defaults
   sub_button_3_entity: "",
   sub_button_3_type: "button",
   sub_button_3_icon: "",
@@ -365,6 +382,7 @@ export const DEFAULT_CARD_CONFIG: Record<string, any> = {
   sub_button_3_tap_action: { action: "toggle" },
   sub_button_3_hold_action: { action: "none" },
   sub_button_3_double_tap_action: { action: "none" },
+  // Sub-button 4 defaults
   sub_button_4_entity: "",
   sub_button_4_type: "button",
   sub_button_4_icon: "",
@@ -375,6 +393,26 @@ export const DEFAULT_CARD_CONFIG: Record<string, any> = {
   sub_button_4_tap_action: { action: "toggle" },
   sub_button_4_hold_action: { action: "none" },
   sub_button_4_double_tap_action: { action: "none" },
-  // Miscellaneous
+  // Miscellaneous & Icons
+  show_icon: false,
+  icon: "",
+  icon_type: "none",
+  icon_color: "var(--primary-color)",
+  icon_shape: "circle",
+  icon_animation: "none",
+  icon_opacity: 100,
+  icon_rotate: 0,
+  icon_size: 16,
+  icon_margin: -11,
+  icon_container_size: 20,
+  active_pulse: false,
+  text_alignment: "left",
+  content_alignment: "flex-start",
+  icon_offset_x: 0,
+  icon_offset_y: 0,
+  badge_icon: "",
+  badge_color: "",
+  badge_size: 16,
+  badge_offset: -2,
   custom_styles: "",
 };
