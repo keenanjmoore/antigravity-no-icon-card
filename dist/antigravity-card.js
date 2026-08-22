@@ -1,15 +1,15 @@
-const lt = globalThis, At = lt.ShadowRoot && (lt.ShadyCSS === void 0 || lt.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Mt = Symbol(), zt = /* @__PURE__ */ new WeakMap();
-let ai = class {
-  constructor(e, t, i) {
-    if (this._$cssResult$ = !0, i !== Mt) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+const lt = globalThis, Tt = lt.ShadowRoot && (lt.ShadyCSS === void 0 || lt.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Mt = Symbol(), It = /* @__PURE__ */ new WeakMap();
+let nr = class {
+  constructor(e, t, r) {
+    if (this._$cssResult$ = !0, r !== Mt) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = e, this.t = t;
   }
   get styleSheet() {
     let e = this.o;
     const t = this.t;
-    if (At && e === void 0) {
-      const i = t !== void 0 && t.length === 1;
-      i && (e = zt.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), i && zt.set(t, e));
+    if (Tt && e === void 0) {
+      const r = t !== void 0 && t.length === 1;
+      r && (e = It.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), r && It.set(t, e));
     }
     return e;
   }
@@ -17,115 +17,115 @@ let ai = class {
     return this.cssText;
   }
 };
-const si = (s) => new ai(typeof s == "string" ? s : s + "", void 0, Mt), ni = (s, ...e) => {
-  const t = s.length === 1 ? s[0] : e.reduce((i, r, o) => i + ((a) => {
-    if (a._$cssResult$ === !0) return a.cssText;
-    if (typeof a == "number") return a;
-    throw Error("Value passed to 'css' function must be a 'css' function result: " + a + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-  })(r) + s[o + 1], s[0]);
-  return new ai(t, s, Mt);
-}, wi = (s, e) => {
-  if (At) s.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
+const sr = (c) => new nr(typeof c == "string" ? c : c + "", void 0, Mt), lr = (c, ...e) => {
+  const t = c.length === 1 ? c[0] : e.reduce((r, i, a) => r + ((o) => {
+    if (o._$cssResult$ === !0) return o.cssText;
+    if (typeof o == "number") return o;
+    throw Error("Value passed to 'css' function must be a 'css' function result: " + o + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
+  })(i) + c[a + 1], c[0]);
+  return new nr(t, c, Mt);
+}, wr = (c, e) => {
+  if (Tt) c.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
   else for (const t of e) {
-    const i = document.createElement("style"), r = lt.litNonce;
-    r !== void 0 && i.setAttribute("nonce", r), i.textContent = t.cssText, s.appendChild(i);
+    const r = document.createElement("style"), i = lt.litNonce;
+    i !== void 0 && r.setAttribute("nonce", i), r.textContent = t.cssText, c.appendChild(r);
   }
-}, Ft = At ? (s) => s : (s) => s instanceof CSSStyleSheet ? ((e) => {
+}, Ot = Tt ? (c) => c : (c) => c instanceof CSSStyleSheet ? ((e) => {
   let t = "";
-  for (const i of e.cssRules) t += i.cssText;
-  return si(t);
-})(s) : s;
-const { is: Si, defineProperty: $i, getOwnPropertyDescriptor: ki, getOwnPropertyNames: Ci, getOwnPropertySymbols: Ti, getPrototypeOf: Ai } = Object, ht = globalThis, Ut = ht.trustedTypes, Mi = Ut ? Ut.emptyScript : "", Pi = ht.reactiveElementPolyfillSupport, Ze = (s, e) => s, ct = { toAttribute(s, e) {
+  for (const r of e.cssRules) t += r.cssText;
+  return sr(t);
+})(c) : c;
+const { is: Sr, defineProperty: $r, getOwnPropertyDescriptor: Cr, getOwnPropertyNames: kr, getOwnPropertySymbols: Tr, getPrototypeOf: Mr } = Object, pt = globalThis, Ft = pt.trustedTypes, Ar = Ft ? Ft.emptyScript : "", Pr = pt.reactiveElementPolyfillSupport, je = (c, e) => c, ct = { toAttribute(c, e) {
   switch (e) {
     case Boolean:
-      s = s ? Mi : null;
+      c = c ? Ar : null;
       break;
     case Object:
     case Array:
-      s = s == null ? s : JSON.stringify(s);
+      c = c == null ? c : JSON.stringify(c);
   }
-  return s;
-}, fromAttribute(s, e) {
-  let t = s;
+  return c;
+}, fromAttribute(c, e) {
+  let t = c;
   switch (e) {
     case Boolean:
-      t = s !== null;
+      t = c !== null;
       break;
     case Number:
-      t = s === null ? null : Number(s);
+      t = c === null ? null : Number(c);
       break;
     case Object:
     case Array:
       try {
-        t = JSON.parse(s);
+        t = JSON.parse(c);
       } catch {
         t = null;
       }
   }
   return t;
-} }, Pt = (s, e) => !Si(s, e), It = { attribute: !0, type: String, converter: ct, reflect: !1, useDefault: !1, hasChanged: Pt };
-Symbol.metadata ??= Symbol("metadata"), ht.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-let Re = class extends HTMLElement {
+} }, At = (c, e) => !Sr(c, e), Ut = { attribute: !0, type: String, converter: ct, reflect: !1, useDefault: !1, hasChanged: At };
+Symbol.metadata ??= Symbol("metadata"), pt.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+let Ie = class extends HTMLElement {
   static addInitializer(e) {
     this._$Ei(), (this.l ??= []).push(e);
   }
   static get observedAttributes() {
     return this.finalize(), this._$Eh && [...this._$Eh.keys()];
   }
-  static createProperty(e, t = It) {
+  static createProperty(e, t = Ut) {
     if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
-      const i = Symbol(), r = this.getPropertyDescriptor(e, i, t);
-      r !== void 0 && $i(this.prototype, e, r);
+      const r = Symbol(), i = this.getPropertyDescriptor(e, r, t);
+      i !== void 0 && $r(this.prototype, e, i);
     }
   }
-  static getPropertyDescriptor(e, t, i) {
-    const { get: r, set: o } = ki(this.prototype, e) ?? { get() {
+  static getPropertyDescriptor(e, t, r) {
+    const { get: i, set: a } = Cr(this.prototype, e) ?? { get() {
       return this[t];
-    }, set(a) {
-      this[t] = a;
+    }, set(o) {
+      this[t] = o;
     } };
-    return { get: r, set(a) {
-      const l = r?.call(this);
-      o?.call(this, a), this.requestUpdate(e, l, i);
+    return { get: i, set(o) {
+      const n = i?.call(this);
+      a?.call(this, o), this.requestUpdate(e, n, r);
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(e) {
-    return this.elementProperties.get(e) ?? It;
+    return this.elementProperties.get(e) ?? Ut;
   }
   static _$Ei() {
-    if (this.hasOwnProperty(Ze("elementProperties"))) return;
-    const e = Ai(this);
+    if (this.hasOwnProperty(je("elementProperties"))) return;
+    const e = Mr(this);
     e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
   }
   static finalize() {
-    if (this.hasOwnProperty(Ze("finalized"))) return;
-    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(Ze("properties"))) {
-      const t = this.properties, i = [...Ci(t), ...Ti(t)];
-      for (const r of i) this.createProperty(r, t[r]);
+    if (this.hasOwnProperty(je("finalized"))) return;
+    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(je("properties"))) {
+      const t = this.properties, r = [...kr(t), ...Tr(t)];
+      for (const i of r) this.createProperty(i, t[i]);
     }
     const e = this[Symbol.metadata];
     if (e !== null) {
       const t = litPropertyMetadata.get(e);
-      if (t !== void 0) for (const [i, r] of t) this.elementProperties.set(i, r);
+      if (t !== void 0) for (const [r, i] of t) this.elementProperties.set(r, i);
     }
     this._$Eh = /* @__PURE__ */ new Map();
-    for (const [t, i] of this.elementProperties) {
-      const r = this._$Eu(t, i);
-      r !== void 0 && this._$Eh.set(r, t);
+    for (const [t, r] of this.elementProperties) {
+      const i = this._$Eu(t, r);
+      i !== void 0 && this._$Eh.set(i, t);
     }
     this.elementStyles = this.finalizeStyles(this.styles);
   }
   static finalizeStyles(e) {
     const t = [];
     if (Array.isArray(e)) {
-      const i = new Set(e.flat(1 / 0).reverse());
-      for (const r of i) t.unshift(Ft(r));
-    } else e !== void 0 && t.push(Ft(e));
+      const r = new Set(e.flat(1 / 0).reverse());
+      for (const i of r) t.unshift(Ot(i));
+    } else e !== void 0 && t.push(Ot(e));
     return t;
   }
   static _$Eu(e, t) {
-    const i = t.attribute;
-    return i === !1 ? void 0 : typeof i == "string" ? i : typeof e == "string" ? e.toLowerCase() : void 0;
+    const r = t.attribute;
+    return r === !1 ? void 0 : typeof r == "string" ? r : typeof e == "string" ? e.toLowerCase() : void 0;
   }
   constructor() {
     super(), this._$Ep = void 0, this.isUpdatePending = !1, this.hasUpdated = !1, this._$Em = null, this._$Ev();
@@ -141,12 +141,12 @@ let Re = class extends HTMLElement {
   }
   _$E_() {
     const e = /* @__PURE__ */ new Map(), t = this.constructor.elementProperties;
-    for (const i of t.keys()) this.hasOwnProperty(i) && (e.set(i, this[i]), delete this[i]);
+    for (const r of t.keys()) this.hasOwnProperty(r) && (e.set(r, this[r]), delete this[r]);
     e.size > 0 && (this._$Ep = e);
   }
   createRenderRoot() {
     const e = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return wi(e, this.constructor.elementStyles), e;
+    return wr(e, this.constructor.elementStyles), e;
   }
   connectedCallback() {
     this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((e) => e.hostConnected?.());
@@ -156,35 +156,35 @@ let Re = class extends HTMLElement {
   disconnectedCallback() {
     this._$EO?.forEach((e) => e.hostDisconnected?.());
   }
-  attributeChangedCallback(e, t, i) {
-    this._$AK(e, i);
+  attributeChangedCallback(e, t, r) {
+    this._$AK(e, r);
   }
   _$ET(e, t) {
-    const i = this.constructor.elementProperties.get(e), r = this.constructor._$Eu(e, i);
-    if (r !== void 0 && i.reflect === !0) {
-      const o = (i.converter?.toAttribute !== void 0 ? i.converter : ct).toAttribute(t, i.type);
-      this._$Em = e, o == null ? this.removeAttribute(r) : this.setAttribute(r, o), this._$Em = null;
+    const r = this.constructor.elementProperties.get(e), i = this.constructor._$Eu(e, r);
+    if (i !== void 0 && r.reflect === !0) {
+      const a = (r.converter?.toAttribute !== void 0 ? r.converter : ct).toAttribute(t, r.type);
+      this._$Em = e, a == null ? this.removeAttribute(i) : this.setAttribute(i, a), this._$Em = null;
     }
   }
   _$AK(e, t) {
-    const i = this.constructor, r = i._$Eh.get(e);
-    if (r !== void 0 && this._$Em !== r) {
-      const o = i.getPropertyOptions(r), a = typeof o.converter == "function" ? { fromAttribute: o.converter } : o.converter?.fromAttribute !== void 0 ? o.converter : ct;
-      this._$Em = r;
-      const l = a.fromAttribute(t, o.type);
-      this[r] = l ?? this._$Ej?.get(r) ?? l, this._$Em = null;
+    const r = this.constructor, i = r._$Eh.get(e);
+    if (i !== void 0 && this._$Em !== i) {
+      const a = r.getPropertyOptions(i), o = typeof a.converter == "function" ? { fromAttribute: a.converter } : a.converter?.fromAttribute !== void 0 ? a.converter : ct;
+      this._$Em = i;
+      const n = o.fromAttribute(t, a.type);
+      this[i] = n ?? this._$Ej?.get(i) ?? n, this._$Em = null;
     }
   }
-  requestUpdate(e, t, i, r = !1, o) {
+  requestUpdate(e, t, r, i = !1, a) {
     if (e !== void 0) {
-      const a = this.constructor;
-      if (r === !1 && (o = this[e]), i ??= a.getPropertyOptions(e), !((i.hasChanged ?? Pt)(o, t) || i.useDefault && i.reflect && o === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, i)))) return;
-      this.C(e, t, i);
+      const o = this.constructor;
+      if (i === !1 && (a = this[e]), r ??= o.getPropertyOptions(e), !((r.hasChanged ?? At)(a, t) || r.useDefault && r.reflect && a === this._$Ej?.get(e) && !this.hasAttribute(o._$Eu(e, r)))) return;
+      this.C(e, t, r);
     }
     this.isUpdatePending === !1 && (this._$ES = this._$EP());
   }
-  C(e, t, { useDefault: i, reflect: r, wrapped: o }, a) {
-    i && !(this._$Ej ??= /* @__PURE__ */ new Map()).has(e) && (this._$Ej.set(e, a ?? t ?? this[e]), o !== !0 || a !== void 0) || (this._$AL.has(e) || (this.hasUpdated || i || (t = void 0), this._$AL.set(e, t)), r === !0 && this._$Em !== e && (this._$Eq ??= /* @__PURE__ */ new Set()).add(e));
+  C(e, t, { useDefault: r, reflect: i, wrapped: a }, o) {
+    r && !(this._$Ej ??= /* @__PURE__ */ new Map()).has(e) && (this._$Ej.set(e, o ?? t ?? this[e]), a !== !0 || o !== void 0) || (this._$AL.has(e) || (this.hasUpdated || r || (t = void 0), this._$AL.set(e, t)), i === !0 && this._$Em !== e && (this._$Eq ??= /* @__PURE__ */ new Set()).add(e));
   }
   async _$EP() {
     this.isUpdatePending = !0;
@@ -203,21 +203,21 @@ let Re = class extends HTMLElement {
     if (!this.isUpdatePending) return;
     if (!this.hasUpdated) {
       if (this.renderRoot ??= this.createRenderRoot(), this._$Ep) {
-        for (const [r, o] of this._$Ep) this[r] = o;
+        for (const [i, a] of this._$Ep) this[i] = a;
         this._$Ep = void 0;
       }
-      const i = this.constructor.elementProperties;
-      if (i.size > 0) for (const [r, o] of i) {
-        const { wrapped: a } = o, l = this[r];
-        a !== !0 || this._$AL.has(r) || l === void 0 || this.C(r, void 0, o, l);
+      const r = this.constructor.elementProperties;
+      if (r.size > 0) for (const [i, a] of r) {
+        const { wrapped: o } = a, n = this[i];
+        o !== !0 || this._$AL.has(i) || n === void 0 || this.C(i, void 0, a, n);
       }
     }
     let e = !1;
     const t = this._$AL;
     try {
-      e = this.shouldUpdate(t), e ? (this.willUpdate(t), this._$EO?.forEach((i) => i.hostUpdate?.()), this.update(t)) : this._$EM();
-    } catch (i) {
-      throw e = !1, this._$EM(), i;
+      e = this.shouldUpdate(t), e ? (this.willUpdate(t), this._$EO?.forEach((r) => r.hostUpdate?.()), this.update(t)) : this._$EM();
+    } catch (r) {
+      throw e = !1, this._$EM(), r;
     }
     e && this._$AE(t);
   }
@@ -246,70 +246,70 @@ let Re = class extends HTMLElement {
   firstUpdated(e) {
   }
 };
-Re.elementStyles = [], Re.shadowRootOptions = { mode: "open" }, Re[Ze("elementProperties")] = /* @__PURE__ */ new Map(), Re[Ze("finalized")] = /* @__PURE__ */ new Map(), Pi?.({ ReactiveElement: Re }), (ht.reactiveElementVersions ??= []).push("2.1.2");
-const Et = globalThis, Gt = (s) => s, dt = Et.trustedTypes, Vt = dt ? dt.createPolicy("lit-html", { createHTML: (s) => s }) : void 0, li = "$lit$", oe = `lit$${Math.random().toFixed(9).slice(2)}$`, ci = "?" + oe, Ei = `<${ci}>`, fe = document, Qe = () => fe.createComment(""), je = (s) => s === null || typeof s != "object" && typeof s != "function", Lt = Array.isArray, Li = (s) => Lt(s) || typeof s?.[Symbol.iterator] == "function", yt = `[ 	
-\f\r]`, Xe = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Wt = /-->/g, Yt = />/g, ue = RegExp(`>|${yt}(?:([^\\s"'>=/]+)(${yt}*=${yt}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), Xt = /'/g, Kt = /"/g, di = /^(?:script|style|textarea|title)$/i, Ni = (s) => (e, ...t) => ({ _$litType$: s, strings: e, values: t }), C = Ni(1), ge = Symbol.for("lit-noChange"), S = Symbol.for("lit-nothing"), qt = /* @__PURE__ */ new WeakMap(), _e = fe.createTreeWalker(fe, 129);
-function ui(s, e) {
-  if (!Lt(s) || !s.hasOwnProperty("raw")) throw Error("invalid template strings array");
+Ie.elementStyles = [], Ie.shadowRootOptions = { mode: "open" }, Ie[je("elementProperties")] = /* @__PURE__ */ new Map(), Ie[je("finalized")] = /* @__PURE__ */ new Map(), Pr?.({ ReactiveElement: Ie }), (pt.reactiveElementVersions ??= []).push("2.1.2");
+const Pt = globalThis, Gt = (c) => c, dt = Pt.trustedTypes, Vt = dt ? dt.createPolicy("lit-html", { createHTML: (c) => c }) : void 0, cr = "$lit$", se = `lit$${Math.random().toFixed(9).slice(2)}$`, dr = "?" + se, Er = `<${dr}>`, be = document, et = () => be.createComment(""), tt = (c) => c === null || typeof c != "object" && typeof c != "function", Et = Array.isArray, Nr = (c) => Et(c) || typeof c?.[Symbol.iterator] == "function", yt = `[ 	
+\f\r]`, Je = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Wt = /-->/g, Yt = />/g, he = RegExp(`>|${yt}(?:([^\\s"'>=/]+)(${yt}*=${yt}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), Xt = /'/g, Kt = /"/g, ur = /^(?:script|style|textarea|title)$/i, Lr = (c) => (e, ...t) => ({ _$litType$: c, strings: e, values: t }), S = Lr(1), ve = Symbol.for("lit-noChange"), w = Symbol.for("lit-nothing"), qt = /* @__PURE__ */ new WeakMap(), me = be.createTreeWalker(be, 129);
+function pr(c, e) {
+  if (!Et(c) || !c.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return Vt !== void 0 ? Vt.createHTML(e) : e;
 }
-const Di = (s, e) => {
-  const t = s.length - 1, i = [];
-  let r, o = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", a = Xe;
-  for (let l = 0; l < t; l++) {
-    const d = s[l];
-    let p, h, c = -1, v = 0;
-    for (; v < d.length && (a.lastIndex = v, h = a.exec(d), h !== null); ) v = a.lastIndex, a === Xe ? h[1] === "!--" ? a = Wt : h[1] !== void 0 ? a = Yt : h[2] !== void 0 ? (di.test(h[2]) && (r = RegExp("</" + h[2], "g")), a = ue) : h[3] !== void 0 && (a = ue) : a === ue ? h[0] === ">" ? (a = r ?? Xe, c = -1) : h[1] === void 0 ? c = -2 : (c = a.lastIndex - h[2].length, p = h[1], a = h[3] === void 0 ? ue : h[3] === '"' ? Kt : Xt) : a === Kt || a === Xt ? a = ue : a === Wt || a === Yt ? a = Xe : (a = ue, r = void 0);
-    const g = a === ue && s[l + 1].startsWith("/>") ? " " : "";
-    o += a === Xe ? d + Ei : c >= 0 ? (i.push(p), d.slice(0, c) + li + d.slice(c) + oe + g) : d + oe + (c === -2 ? l : g);
+const Dr = (c, e) => {
+  const t = c.length - 1, r = [];
+  let i, a = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", o = Je;
+  for (let n = 0; n < t; n++) {
+    const d = c[n];
+    let h, u, s = -1, f = 0;
+    for (; f < d.length && (o.lastIndex = f, u = o.exec(d), u !== null); ) f = o.lastIndex, o === Je ? u[1] === "!--" ? o = Wt : u[1] !== void 0 ? o = Yt : u[2] !== void 0 ? (ur.test(u[2]) && (i = RegExp("</" + u[2], "g")), o = he) : u[3] !== void 0 && (o = he) : o === he ? u[0] === ">" ? (o = i ?? Je, s = -1) : u[1] === void 0 ? s = -2 : (s = o.lastIndex - u[2].length, h = u[1], o = u[3] === void 0 ? he : u[3] === '"' ? Kt : Xt) : o === Kt || o === Xt ? o = he : o === Wt || o === Yt ? o = Je : (o = he, i = void 0);
+    const p = o === he && c[n + 1].startsWith("/>") ? " " : "";
+    a += o === Je ? d + Er : s >= 0 ? (r.push(h), d.slice(0, s) + cr + d.slice(s) + se + p) : d + se + (s === -2 ? n : p);
   }
-  return [ui(s, o + (s[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), i];
+  return [pr(c, a + (c[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), r];
 };
-class et {
-  constructor({ strings: e, _$litType$: t }, i) {
-    let r;
+class rt {
+  constructor({ strings: e, _$litType$: t }, r) {
+    let i;
     this.parts = [];
-    let o = 0, a = 0;
-    const l = e.length - 1, d = this.parts, [p, h] = Di(e, t);
-    if (this.el = et.createElement(p, i), _e.currentNode = this.el.content, t === 2 || t === 3) {
-      const c = this.el.content.firstChild;
-      c.replaceWith(...c.childNodes);
+    let a = 0, o = 0;
+    const n = e.length - 1, d = this.parts, [h, u] = Dr(e, t);
+    if (this.el = rt.createElement(h, r), me.currentNode = this.el.content, t === 2 || t === 3) {
+      const s = this.el.content.firstChild;
+      s.replaceWith(...s.childNodes);
     }
-    for (; (r = _e.nextNode()) !== null && d.length < l; ) {
-      if (r.nodeType === 1) {
-        if (r.hasAttributes()) for (const c of r.getAttributeNames()) if (c.endsWith(li)) {
-          const v = h[a++], g = r.getAttribute(c).split(oe), x = /([.?@])?(.*)/.exec(v);
-          d.push({ type: 1, index: o, name: x[2], strings: g, ctor: x[1] === "." ? Ri : x[1] === "?" ? Bi : x[1] === "@" ? Oi : _t }), r.removeAttribute(c);
-        } else c.startsWith(oe) && (d.push({ type: 6, index: o }), r.removeAttribute(c));
-        if (di.test(r.tagName)) {
-          const c = r.textContent.split(oe), v = c.length - 1;
-          if (v > 0) {
-            r.textContent = dt ? dt.emptyScript : "";
-            for (let g = 0; g < v; g++) r.append(c[g], Qe()), _e.nextNode(), d.push({ type: 2, index: ++o });
-            r.append(c[v], Qe());
+    for (; (i = me.nextNode()) !== null && d.length < n; ) {
+      if (i.nodeType === 1) {
+        if (i.hasAttributes()) for (const s of i.getAttributeNames()) if (s.endsWith(cr)) {
+          const f = u[o++], p = i.getAttribute(s).split(se), v = /([.?@])?(.*)/.exec(f);
+          d.push({ type: 1, index: a, name: v[2], strings: p, ctor: v[1] === "." ? Rr : v[1] === "?" ? Br : v[1] === "@" ? zr : _t }), i.removeAttribute(s);
+        } else s.startsWith(se) && (d.push({ type: 6, index: a }), i.removeAttribute(s));
+        if (ur.test(i.tagName)) {
+          const s = i.textContent.split(se), f = s.length - 1;
+          if (f > 0) {
+            i.textContent = dt ? dt.emptyScript : "";
+            for (let p = 0; p < f; p++) i.append(s[p], et()), me.nextNode(), d.push({ type: 2, index: ++a });
+            i.append(s[f], et());
           }
         }
-      } else if (r.nodeType === 8) if (r.data === ci) d.push({ type: 2, index: o });
+      } else if (i.nodeType === 8) if (i.data === dr) d.push({ type: 2, index: a });
       else {
-        let c = -1;
-        for (; (c = r.data.indexOf(oe, c + 1)) !== -1; ) d.push({ type: 7, index: o }), c += oe.length - 1;
+        let s = -1;
+        for (; (s = i.data.indexOf(se, s + 1)) !== -1; ) d.push({ type: 7, index: a }), s += se.length - 1;
       }
-      o++;
+      a++;
     }
   }
   static createElement(e, t) {
-    const i = fe.createElement("template");
-    return i.innerHTML = e, i;
+    const r = be.createElement("template");
+    return r.innerHTML = e, r;
   }
 }
-function ze(s, e, t = s, i) {
-  if (e === ge) return e;
-  let r = i !== void 0 ? t._$Co?.[i] : t._$Cl;
-  const o = je(e) ? void 0 : e._$litDirective$;
-  return r?.constructor !== o && (r?._$AO?.(!1), o === void 0 ? r = void 0 : (r = new o(s), r._$AT(s, t, i)), i !== void 0 ? (t._$Co ??= [])[i] = r : t._$Cl = r), r !== void 0 && (e = ze(s, r._$AS(s, e.values), r, i)), e;
+function Ue(c, e, t = c, r) {
+  if (e === ve) return e;
+  let i = r !== void 0 ? t._$Co?.[r] : t._$Cl;
+  const a = tt(e) ? void 0 : e._$litDirective$;
+  return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(c), i._$AT(c, t, r)), r !== void 0 ? (t._$Co ??= [])[r] = i : t._$Cl = i), i !== void 0 && (e = Ue(c, i._$AS(c, e.values), i, r)), e;
 }
-class Hi {
+class Hr {
   constructor(e, t) {
     this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
   }
@@ -320,29 +320,29 @@ class Hi {
     return this._$AM._$AU;
   }
   u(e) {
-    const { el: { content: t }, parts: i } = this._$AD, r = (e?.creationScope ?? fe).importNode(t, !0);
-    _e.currentNode = r;
-    let o = _e.nextNode(), a = 0, l = 0, d = i[0];
+    const { el: { content: t }, parts: r } = this._$AD, i = (e?.creationScope ?? be).importNode(t, !0);
+    me.currentNode = i;
+    let a = me.nextNode(), o = 0, n = 0, d = r[0];
     for (; d !== void 0; ) {
-      if (a === d.index) {
-        let p;
-        d.type === 2 ? p = new Fe(o, o.nextSibling, this, e) : d.type === 1 ? p = new d.ctor(o, d.name, d.strings, this, e) : d.type === 6 && (p = new zi(o, this, e)), this._$AV.push(p), d = i[++l];
+      if (o === d.index) {
+        let h;
+        d.type === 2 ? h = new Ge(a, a.nextSibling, this, e) : d.type === 1 ? h = new d.ctor(a, d.name, d.strings, this, e) : d.type === 6 && (h = new Ir(a, this, e)), this._$AV.push(h), d = r[++n];
       }
-      a !== d?.index && (o = _e.nextNode(), a++);
+      o !== d?.index && (a = me.nextNode(), o++);
     }
-    return _e.currentNode = fe, r;
+    return me.currentNode = be, i;
   }
   p(e) {
     let t = 0;
-    for (const i of this._$AV) i !== void 0 && (i.strings !== void 0 ? (i._$AI(e, i, t), t += i.strings.length - 2) : i._$AI(e[t])), t++;
+    for (const r of this._$AV) r !== void 0 && (r.strings !== void 0 ? (r._$AI(e, r, t), t += r.strings.length - 2) : r._$AI(e[t])), t++;
   }
 }
-class Fe {
+class Ge {
   get _$AU() {
     return this._$AM?._$AU ?? this._$Cv;
   }
-  constructor(e, t, i, r) {
-    this.type = 2, this._$AH = S, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = i, this.options = r, this._$Cv = r?.isConnected ?? !0;
+  constructor(e, t, r, i) {
+    this.type = 2, this._$AH = w, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = r, this.options = i, this._$Cv = i?.isConnected ?? !0;
   }
   get parentNode() {
     let e = this._$AA.parentNode;
@@ -356,7 +356,7 @@ class Fe {
     return this._$AB;
   }
   _$AI(e, t = this) {
-    e = ze(this, e, t), je(e) ? e === S || e == null || e === "" ? (this._$AH !== S && this._$AR(), this._$AH = S) : e !== this._$AH && e !== ge && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : Li(e) ? this.k(e) : this._(e);
+    e = Ue(this, e, t), tt(e) ? e === w || e == null || e === "" ? (this._$AH !== w && this._$AR(), this._$AH = w) : e !== this._$AH && e !== ve && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : Nr(e) ? this.k(e) : this._(e);
   }
   O(e) {
     return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -365,31 +365,31 @@ class Fe {
     this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
   }
   _(e) {
-    this._$AH !== S && je(this._$AH) ? this._$AA.nextSibling.data = e : this.T(fe.createTextNode(e)), this._$AH = e;
+    this._$AH !== w && tt(this._$AH) ? this._$AA.nextSibling.data = e : this.T(be.createTextNode(e)), this._$AH = e;
   }
   $(e) {
-    const { values: t, _$litType$: i } = e, r = typeof i == "number" ? this._$AC(e) : (i.el === void 0 && (i.el = et.createElement(ui(i.h, i.h[0]), this.options)), i);
-    if (this._$AH?._$AD === r) this._$AH.p(t);
+    const { values: t, _$litType$: r } = e, i = typeof r == "number" ? this._$AC(e) : (r.el === void 0 && (r.el = rt.createElement(pr(r.h, r.h[0]), this.options)), r);
+    if (this._$AH?._$AD === i) this._$AH.p(t);
     else {
-      const o = new Hi(r, this), a = o.u(this.options);
-      o.p(t), this.T(a), this._$AH = o;
+      const a = new Hr(i, this), o = a.u(this.options);
+      a.p(t), this.T(o), this._$AH = a;
     }
   }
   _$AC(e) {
     let t = qt.get(e.strings);
-    return t === void 0 && qt.set(e.strings, t = new et(e)), t;
+    return t === void 0 && qt.set(e.strings, t = new rt(e)), t;
   }
   k(e) {
-    Lt(this._$AH) || (this._$AH = [], this._$AR());
+    Et(this._$AH) || (this._$AH = [], this._$AR());
     const t = this._$AH;
-    let i, r = 0;
-    for (const o of e) r === t.length ? t.push(i = new Fe(this.O(Qe()), this.O(Qe()), this, this.options)) : i = t[r], i._$AI(o), r++;
-    r < t.length && (this._$AR(i && i._$AB.nextSibling, r), t.length = r);
+    let r, i = 0;
+    for (const a of e) i === t.length ? t.push(r = new Ge(this.O(et()), this.O(et()), this, this.options)) : r = t[i], r._$AI(a), i++;
+    i < t.length && (this._$AR(r && r._$AB.nextSibling, i), t.length = i);
   }
   _$AR(e = this._$AA.nextSibling, t) {
     for (this._$AP?.(!1, !0, t); e !== this._$AB; ) {
-      const i = Gt(e).nextSibling;
-      Gt(e).remove(), e = i;
+      const r = Gt(e).nextSibling;
+      Gt(e).remove(), e = r;
     }
   }
   setConnected(e) {
@@ -403,77 +403,77 @@ class _t {
   get _$AU() {
     return this._$AM._$AU;
   }
-  constructor(e, t, i, r, o) {
-    this.type = 1, this._$AH = S, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = o, i.length > 2 || i[0] !== "" || i[1] !== "" ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = S;
+  constructor(e, t, r, i, a) {
+    this.type = 1, this._$AH = w, this._$AN = void 0, this.element = e, this.name = t, this._$AM = i, this.options = a, r.length > 2 || r[0] !== "" || r[1] !== "" ? (this._$AH = Array(r.length - 1).fill(new String()), this.strings = r) : this._$AH = w;
   }
-  _$AI(e, t = this, i, r) {
-    const o = this.strings;
-    let a = !1;
-    if (o === void 0) e = ze(this, e, t, 0), a = !je(e) || e !== this._$AH && e !== ge, a && (this._$AH = e);
+  _$AI(e, t = this, r, i) {
+    const a = this.strings;
+    let o = !1;
+    if (a === void 0) e = Ue(this, e, t, 0), o = !tt(e) || e !== this._$AH && e !== ve, o && (this._$AH = e);
     else {
-      const l = e;
-      let d, p;
-      for (e = o[0], d = 0; d < o.length - 1; d++) p = ze(this, l[i + d], t, d), p === ge && (p = this._$AH[d]), a ||= !je(p) || p !== this._$AH[d], p === S ? e = S : e !== S && (e += (p ?? "") + o[d + 1]), this._$AH[d] = p;
+      const n = e;
+      let d, h;
+      for (e = a[0], d = 0; d < a.length - 1; d++) h = Ue(this, n[r + d], t, d), h === ve && (h = this._$AH[d]), o ||= !tt(h) || h !== this._$AH[d], h === w ? e = w : e !== w && (e += (h ?? "") + a[d + 1]), this._$AH[d] = h;
     }
-    a && !r && this.j(e);
+    o && !i && this.j(e);
   }
   j(e) {
-    e === S ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+    e === w ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
   }
 }
-class Ri extends _t {
+class Rr extends _t {
   constructor() {
     super(...arguments), this.type = 3;
   }
   j(e) {
-    this.element[this.name] = e === S ? void 0 : e;
+    this.element[this.name] = e === w ? void 0 : e;
   }
 }
-class Bi extends _t {
+class Br extends _t {
   constructor() {
     super(...arguments), this.type = 4;
   }
   j(e) {
-    this.element.toggleAttribute(this.name, !!e && e !== S);
+    this.element.toggleAttribute(this.name, !!e && e !== w);
   }
 }
-class Oi extends _t {
-  constructor(e, t, i, r, o) {
-    super(e, t, i, r, o), this.type = 5;
+class zr extends _t {
+  constructor(e, t, r, i, a) {
+    super(e, t, r, i, a), this.type = 5;
   }
   _$AI(e, t = this) {
-    if ((e = ze(this, e, t, 0) ?? S) === ge) return;
-    const i = this._$AH, r = e === S && i !== S || e.capture !== i.capture || e.once !== i.once || e.passive !== i.passive, o = e !== S && (i === S || r);
-    r && this.element.removeEventListener(this.name, this, i), o && this.element.addEventListener(this.name, this, e), this._$AH = e;
+    if ((e = Ue(this, e, t, 0) ?? w) === ve) return;
+    const r = this._$AH, i = e === w && r !== w || e.capture !== r.capture || e.once !== r.once || e.passive !== r.passive, a = e !== w && (r === w || i);
+    i && this.element.removeEventListener(this.name, this, r), a && this.element.addEventListener(this.name, this, e), this._$AH = e;
   }
   handleEvent(e) {
     typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
   }
 }
-let zi = class {
-  constructor(e, t, i) {
-    this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = i;
+let Ir = class {
+  constructor(e, t, r) {
+    this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = r;
   }
   get _$AU() {
     return this._$AM._$AU;
   }
   _$AI(e) {
-    ze(this, e);
+    Ue(this, e);
   }
 };
-const Fi = { I: Fe }, Ui = Et.litHtmlPolyfillSupport;
-Ui?.(et, Fe), (Et.litHtmlVersions ??= []).push("3.3.3");
-const Ii = (s, e, t) => {
-  const i = t?.renderBefore ?? e;
-  let r = i._$litPart$;
-  if (r === void 0) {
-    const o = t?.renderBefore ?? null;
-    i._$litPart$ = r = new Fe(e.insertBefore(Qe(), o), o, void 0, t ?? {});
+const Or = { I: Ge }, Fr = Pt.litHtmlPolyfillSupport;
+Fr?.(rt, Ge), (Pt.litHtmlVersions ??= []).push("3.3.3");
+const Ur = (c, e, t) => {
+  const r = t?.renderBefore ?? e;
+  let i = r._$litPart$;
+  if (i === void 0) {
+    const a = t?.renderBefore ?? null;
+    r._$litPart$ = i = new Ge(e.insertBefore(et(), a), a, void 0, t ?? {});
   }
-  return r._$AI(s), r;
+  return i._$AI(c), i;
 };
 const Nt = globalThis;
-let Oe = class extends Re {
+let Fe = class extends Ie {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -483,7 +483,7 @@ let Oe = class extends Re {
   }
   update(e) {
     const t = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Ii(t, this.renderRoot, this.renderOptions);
+    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Ur(t, this.renderRoot, this.renderOptions);
   }
   connectedCallback() {
     super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -492,58 +492,58 @@ let Oe = class extends Re {
     super.disconnectedCallback(), this._$Do?.setConnected(!1);
   }
   render() {
-    return ge;
+    return ve;
   }
 };
-Oe._$litElement$ = !0, Oe.finalized = !0, Nt.litElementHydrateSupport?.({ LitElement: Oe });
-const Gi = Nt.litElementPolyfillSupport;
-Gi?.({ LitElement: Oe });
+Fe._$litElement$ = !0, Fe.finalized = !0, Nt.litElementHydrateSupport?.({ LitElement: Fe });
+const Gr = Nt.litElementPolyfillSupport;
+Gr?.({ LitElement: Fe });
 (Nt.litElementVersions ??= []).push("4.2.2");
-const Vi = { attribute: !0, type: String, converter: ct, reflect: !1, hasChanged: Pt }, Wi = (s = Vi, e, t) => {
-  const { kind: i, metadata: r } = t;
-  let o = globalThis.litPropertyMetadata.get(r);
-  if (o === void 0 && globalThis.litPropertyMetadata.set(r, o = /* @__PURE__ */ new Map()), i === "setter" && ((s = Object.create(s)).wrapped = !0), o.set(t.name, s), i === "accessor") {
-    const { name: a } = t;
-    return { set(l) {
+const Vr = { attribute: !0, type: String, converter: ct, reflect: !1, hasChanged: At }, Wr = (c = Vr, e, t) => {
+  const { kind: r, metadata: i } = t;
+  let a = globalThis.litPropertyMetadata.get(i);
+  if (a === void 0 && globalThis.litPropertyMetadata.set(i, a = /* @__PURE__ */ new Map()), r === "setter" && ((c = Object.create(c)).wrapped = !0), a.set(t.name, c), r === "accessor") {
+    const { name: o } = t;
+    return { set(n) {
       const d = e.get.call(this);
-      e.set.call(this, l), this.requestUpdate(a, d, s, !0, l);
-    }, init(l) {
-      return l !== void 0 && this.C(a, void 0, s, l), l;
+      e.set.call(this, n), this.requestUpdate(o, d, c, !0, n);
+    }, init(n) {
+      return n !== void 0 && this.C(o, void 0, c, n), n;
     } };
   }
-  if (i === "setter") {
-    const { name: a } = t;
-    return function(l) {
-      const d = this[a];
-      e.call(this, l), this.requestUpdate(a, d, s, !0, l);
+  if (r === "setter") {
+    const { name: o } = t;
+    return function(n) {
+      const d = this[o];
+      e.call(this, n), this.requestUpdate(o, d, c, !0, n);
     };
   }
-  throw Error("Unsupported decorator location: " + i);
+  throw Error("Unsupported decorator location: " + r);
 };
-function pt(s) {
-  return (e, t) => typeof t == "object" ? Wi(s, e, t) : ((i, r, o) => {
-    const a = r.hasOwnProperty(o);
-    return r.constructor.createProperty(o, i), a ? Object.getOwnPropertyDescriptor(r, o) : void 0;
-  })(s, e, t);
+function ht(c) {
+  return (e, t) => typeof t == "object" ? Wr(c, e, t) : ((r, i, a) => {
+    const o = i.hasOwnProperty(a);
+    return i.constructor.createProperty(a, r), o ? Object.getOwnPropertyDescriptor(i, a) : void 0;
+  })(c, e, t);
 }
-function ft(s) {
-  return pt({ ...s, state: !0, attribute: !1 });
+function ft(c) {
+  return ht({ ...c, state: !0, attribute: !1 });
 }
-function hi(s) {
+function _r(c) {
   return (e, t) => {
-    const i = typeof e == "function" ? e : e[t];
-    Object.assign(i, s);
+    const r = typeof e == "function" ? e : e[t];
+    Object.assign(r, c);
   };
 }
-const Yi = { CHILD: 2 }, Xi = (s) => (...e) => ({ _$litDirective$: s, values: e });
-let Ki = class {
+const Yr = { CHILD: 2 }, Xr = (c) => (...e) => ({ _$litDirective$: c, values: e });
+let Kr = class {
   constructor(e) {
   }
   get _$AU() {
     return this._$AM._$AU;
   }
-  _$AT(e, t, i) {
-    this._$Ct = e, this._$AM = t, this._$Ci = i;
+  _$AT(e, t, r) {
+    this._$Ct = e, this._$AM = t, this._$Ci = r;
   }
   _$AS(e, t) {
     return this.update(e, t);
@@ -552,142 +552,142 @@ let Ki = class {
     return this.render(...t);
   }
 };
-const { I: qi } = Fi, Jt = (s) => s, Zt = () => document.createComment(""), Ke = (s, e, t) => {
-  const i = s._$AA.parentNode, r = e === void 0 ? s._$AB : e._$AA;
+const { I: qr } = Or, Jt = (c) => c, Zt = () => document.createComment(""), Ze = (c, e, t) => {
+  const r = c._$AA.parentNode, i = e === void 0 ? c._$AB : e._$AA;
   if (t === void 0) {
-    const o = i.insertBefore(Zt(), r), a = i.insertBefore(Zt(), r);
-    t = new qi(o, a, s, s.options);
+    const a = r.insertBefore(Zt(), i), o = r.insertBefore(Zt(), i);
+    t = new qr(a, o, c, c.options);
   } else {
-    const o = t._$AB.nextSibling, a = t._$AM, l = a !== s;
-    if (l) {
+    const a = t._$AB.nextSibling, o = t._$AM, n = o !== c;
+    if (n) {
       let d;
-      t._$AQ?.(s), t._$AM = s, t._$AP !== void 0 && (d = s._$AU) !== a._$AU && t._$AP(d);
+      t._$AQ?.(c), t._$AM = c, t._$AP !== void 0 && (d = c._$AU) !== o._$AU && t._$AP(d);
     }
-    if (o !== r || l) {
+    if (a !== i || n) {
       let d = t._$AA;
-      for (; d !== o; ) {
-        const p = Jt(d).nextSibling;
-        Jt(i).insertBefore(d, r), d = p;
+      for (; d !== a; ) {
+        const h = Jt(d).nextSibling;
+        Jt(r).insertBefore(d, i), d = h;
       }
     }
   }
   return t;
-}, he = (s, e, t = s) => (s._$AI(e, t), s), Ji = {}, Zi = (s, e = Ji) => s._$AH = e, Qi = (s) => s._$AH, xt = (s) => {
-  s._$AR(), s._$AA.remove();
+}, fe = (c, e, t = c) => (c._$AI(e, t), c), Jr = {}, Zr = (c, e = Jr) => c._$AH = e, Qr = (c) => c._$AH, xt = (c) => {
+  c._$AR(), c._$AA.remove();
 };
-const Qt = (s, e, t) => {
-  const i = /* @__PURE__ */ new Map();
-  for (let r = e; r <= t; r++) i.set(s[r], r);
-  return i;
-}, ji = Xi(class extends Ki {
-  constructor(s) {
-    if (super(s), s.type !== Yi.CHILD) throw Error("repeat() can only be used in text expressions");
+const Qt = (c, e, t) => {
+  const r = /* @__PURE__ */ new Map();
+  for (let i = e; i <= t; i++) r.set(c[i], i);
+  return r;
+}, jr = Xr(class extends Kr {
+  constructor(c) {
+    if (super(c), c.type !== Yr.CHILD) throw Error("repeat() can only be used in text expressions");
   }
-  dt(s, e, t) {
-    let i;
-    t === void 0 ? t = e : e !== void 0 && (i = e);
-    const r = [], o = [];
-    let a = 0;
-    for (const l of s) r[a] = i ? i(l, a) : a, o[a] = t(l, a), a++;
-    return { values: o, keys: r };
+  dt(c, e, t) {
+    let r;
+    t === void 0 ? t = e : e !== void 0 && (r = e);
+    const i = [], a = [];
+    let o = 0;
+    for (const n of c) i[o] = r ? r(n, o) : o, a[o] = t(n, o), o++;
+    return { values: a, keys: i };
   }
-  render(s, e, t) {
-    return this.dt(s, e, t).values;
+  render(c, e, t) {
+    return this.dt(c, e, t).values;
   }
-  update(s, [e, t, i]) {
-    const r = Qi(s), { values: o, keys: a } = this.dt(e, t, i);
-    if (!Array.isArray(r)) return this.ut = a, o;
-    const l = this.ut ??= [], d = [];
-    let p, h, c = 0, v = r.length - 1, g = 0, x = o.length - 1;
-    for (; c <= v && g <= x; ) if (r[c] === null) c++;
-    else if (r[v] === null) v--;
-    else if (l[c] === a[g]) d[g] = he(r[c], o[g]), c++, g++;
-    else if (l[v] === a[x]) d[x] = he(r[v], o[x]), v--, x--;
-    else if (l[c] === a[x]) d[x] = he(r[c], o[x]), Ke(s, d[x + 1], r[c]), c++, x--;
-    else if (l[v] === a[g]) d[g] = he(r[v], o[g]), Ke(s, r[c], r[v]), v--, g++;
-    else if (p === void 0 && (p = Qt(a, g, x), h = Qt(l, c, v)), p.has(l[c])) if (p.has(l[v])) {
-      const w = h.get(a[g]), $ = w !== void 0 ? r[w] : null;
-      if ($ === null) {
-        const T = Ke(s, r[c]);
-        he(T, o[g]), d[g] = T;
-      } else d[g] = he($, o[g]), Ke(s, r[c], $), r[w] = null;
-      g++;
-    } else xt(r[v]), v--;
-    else xt(r[c]), c++;
-    for (; g <= x; ) {
-      const w = Ke(s, d[x + 1]);
-      he(w, o[g]), d[g++] = w;
+  update(c, [e, t, r]) {
+    const i = Qr(c), { values: a, keys: o } = this.dt(e, t, r);
+    if (!Array.isArray(i)) return this.ut = o, a;
+    const n = this.ut ??= [], d = [];
+    let h, u, s = 0, f = i.length - 1, p = 0, v = a.length - 1;
+    for (; s <= f && p <= v; ) if (i[s] === null) s++;
+    else if (i[f] === null) f--;
+    else if (n[s] === o[p]) d[p] = fe(i[s], a[p]), s++, p++;
+    else if (n[f] === o[v]) d[v] = fe(i[f], a[v]), f--, v--;
+    else if (n[s] === o[v]) d[v] = fe(i[s], a[v]), Ze(c, d[v + 1], i[s]), s++, v--;
+    else if (n[f] === o[p]) d[p] = fe(i[f], a[p]), Ze(c, i[s], i[f]), f--, p++;
+    else if (h === void 0 && (h = Qt(o, p, v), u = Qt(n, s, f)), h.has(n[s])) if (h.has(n[f])) {
+      const m = u.get(o[p]), b = m !== void 0 ? i[m] : null;
+      if (b === null) {
+        const l = Ze(c, i[s]);
+        fe(l, a[p]), d[p] = l;
+      } else d[p] = fe(b, a[p]), Ze(c, i[s], b), i[m] = null;
+      p++;
+    } else xt(i[f]), f--;
+    else xt(i[s]), s++;
+    for (; p <= v; ) {
+      const m = Ze(c, d[v + 1]);
+      fe(m, a[p]), d[p++] = m;
     }
-    for (; c <= v; ) {
-      const w = r[c++];
-      w !== null && xt(w);
+    for (; s <= f; ) {
+      const m = i[s++];
+      m !== null && xt(m);
     }
-    return this.ut = a, Zi(s, d), ge;
+    return this.ut = o, Zr(c, d), ve;
   }
 });
-var jt, ei;
-(function(s) {
-  s.language = "language", s.system = "system", s.comma_decimal = "comma_decimal", s.decimal_comma = "decimal_comma", s.space_comma = "space_comma", s.none = "none";
-})(jt || (jt = {})), function(s) {
-  s.language = "language", s.system = "system", s.am_pm = "12", s.twenty_four = "24";
-}(ei || (ei = {}));
-function er(s) {
-  return s.substr(0, s.indexOf("."));
+var jt, er;
+(function(c) {
+  c.language = "language", c.system = "system", c.comma_decimal = "comma_decimal", c.decimal_comma = "decimal_comma", c.space_comma = "space_comma", c.none = "none";
+})(jt || (jt = {})), function(c) {
+  c.language = "language", c.system = "system", c.am_pm = "12", c.twenty_four = "24";
+}(er || (er = {}));
+function ei(c) {
+  return c.substr(0, c.indexOf("."));
 }
-var tr = ["closed", "locked", "off"], tt = function(s, e, t, i) {
-  i = i || {}, t = t ?? {};
-  var r = new Event(e, { bubbles: i.bubbles === void 0 || i.bubbles, cancelable: !!i.cancelable, composed: i.composed === void 0 || i.composed });
-  return r.detail = t, s.dispatchEvent(r), r;
-}, Je = function(s) {
-  tt(window, "haptic", s);
-}, ir = function(s, e, t) {
-  t === void 0 && (t = !1), t ? history.replaceState(null, "", e) : history.pushState(null, "", e), tt(window, "location-changed", { replace: t });
-}, rr = function(s, e, t) {
+var ti = ["closed", "locked", "off"], it = function(c, e, t, r) {
+  r = r || {}, t = t ?? {};
+  var i = new Event(e, { bubbles: r.bubbles === void 0 || r.bubbles, cancelable: !!r.cancelable, composed: r.composed === void 0 || r.composed });
+  return i.detail = t, c.dispatchEvent(i), i;
+}, Qe = function(c) {
+  it(window, "haptic", c);
+}, ri = function(c, e, t) {
+  t === void 0 && (t = !1), t ? history.replaceState(null, "", e) : history.pushState(null, "", e), it(window, "location-changed", { replace: t });
+}, ii = function(c, e, t) {
   t === void 0 && (t = !0);
-  var i, r = er(e), o = r === "group" ? "homeassistant" : r;
-  switch (r) {
+  var r, i = ei(e), a = i === "group" ? "homeassistant" : i;
+  switch (i) {
     case "lock":
-      i = t ? "unlock" : "lock";
+      r = t ? "unlock" : "lock";
       break;
     case "cover":
-      i = t ? "open_cover" : "close_cover";
+      r = t ? "open_cover" : "close_cover";
       break;
     default:
-      i = t ? "turn_on" : "turn_off";
+      r = t ? "turn_on" : "turn_off";
   }
-  return s.callService(o, i, { entity_id: e });
-}, or = function(s, e) {
-  var t = tr.includes(s.states[e].state);
-  return rr(s, e, t);
-}, ar = function(s, e, t, i) {
-  if (i || (i = { action: "more-info" }), !i.confirmation || i.confirmation.exemptions && i.confirmation.exemptions.some(function(o) {
-    return o.user === e.user.id;
-  }) || (Je("warning"), confirm(i.confirmation.text || "Are you sure you want to " + i.action + "?"))) switch (i.action) {
+  return c.callService(a, r, { entity_id: e });
+}, oi = function(c, e) {
+  var t = ti.includes(c.states[e].state);
+  return ii(c, e, t);
+}, ai = function(c, e, t, r) {
+  if (r || (r = { action: "more-info" }), !r.confirmation || r.confirmation.exemptions && r.confirmation.exemptions.some(function(a) {
+    return a.user === e.user.id;
+  }) || (Qe("warning"), confirm(r.confirmation.text || "Are you sure you want to " + r.action + "?"))) switch (r.action) {
     case "more-info":
-      (t.entity || t.camera_image) && tt(s, "hass-more-info", { entityId: t.entity ? t.entity : t.camera_image });
+      (t.entity || t.camera_image) && it(c, "hass-more-info", { entityId: t.entity ? t.entity : t.camera_image });
       break;
     case "navigate":
-      i.navigation_path && ir(0, i.navigation_path);
+      r.navigation_path && ri(0, r.navigation_path);
       break;
     case "url":
-      i.url_path && window.open(i.url_path);
+      r.url_path && window.open(r.url_path);
       break;
     case "toggle":
-      t.entity && (or(e, t.entity), Je("success"));
+      t.entity && (oi(e, t.entity), Qe("success"));
       break;
     case "call-service":
-      if (!i.service) return void Je("failure");
-      var r = i.service.split(".", 2);
-      e.callService(r[0], r[1], i.service_data, i.target), Je("success");
+      if (!r.service) return void Qe("failure");
+      var i = r.service.split(".", 2);
+      e.callService(i[0], i[1], r.service_data, r.target), Qe("success");
       break;
     case "fire-dom-event":
-      tt(s, "ll-custom", i);
+      it(c, "ll-custom", r);
   }
-}, sr = function(s, e, t, i) {
-  var r;
-  i === "double_tap" && t.double_tap_action ? r = t.double_tap_action : i === "hold" && t.hold_action ? r = t.hold_action : i === "tap" && t.tap_action && (r = t.tap_action), ar(s, e, t, r);
+}, ni = function(c, e, t, r) {
+  var i;
+  r === "double_tap" && t.double_tap_action ? i = t.double_tap_action : r === "hold" && t.hold_action ? i = t.hold_action : r === "tap" && t.tap_action && (i = t.tap_action), ai(c, e, t, i);
 };
-const kt = {
+const $t = {
   // Multi-Stage Fade & Decay defaults
   fade_transition_enabled: !1,
   fade_trigger: "on_inactive",
@@ -820,7 +820,7 @@ const kt = {
   // Actions
   tap_action: { action: "toggle" },
   hold_action: { action: "more-info" }
-}, ti = {
+}, tr = {
   default: {
     name: "default",
     label: "Default (Card Colors)",
@@ -831,8 +831,8 @@ const kt = {
     name: "glassmorphism",
     label: "Frosted Glassmorphism",
     cssClass: "theme-glassmorphism",
-    generateStyles: (s) => {
-      const e = s.glassmorphism_blur ?? 16, t = s.glassmorphism_opacity ?? 0.25;
+    generateStyles: (c) => {
+      const e = c.glassmorphism_blur ?? 16, t = c.glassmorphism_opacity ?? 0.25;
       return `
         --theme-backdrop-filter: blur(${e}px);
         --theme-background: rgba(255, 255, 255, ${t});
@@ -845,8 +845,8 @@ const kt = {
     name: "neumorphism",
     label: "Soft Neumorphism",
     cssClass: "theme-neumorphism",
-    generateStyles: (s) => {
-      const e = s.neumorphism_depth ?? 6;
+    generateStyles: (c) => {
+      const e = c.neumorphism_depth ?? 6;
       return `
         --theme-background: var(--card-background-color, #e0e5ec);
         --theme-box-shadow: ${e}px ${e}px ${e * 2}px rgba(163, 177, 198, 0.6),
@@ -859,8 +859,8 @@ const kt = {
     name: "cyberpunk",
     label: "Cyberpunk Neon",
     cssClass: "theme-cyberpunk",
-    generateStyles: (s) => {
-      const e = s.cyberpunk_glow ?? "#00f0ff";
+    generateStyles: (c) => {
+      const e = c.cyberpunk_glow ?? "#00f0ff";
       return `
         --theme-background: #0d0f18;
         --theme-border: 2px solid ${e};
@@ -955,7 +955,7 @@ const kt = {
     cssClass: "theme-custom",
     generateStyles: () => ""
   }
-}, Ht = class Ht {
+}, Dt = class Dt {
   /**
    * Sanitize custom styles string to reject tag breakouts and script tags.
    */
@@ -1015,77 +1015,77 @@ const kt = {
     ].join("|");
     if (this._computedStylesCache.has(t))
       return this._computedStylesCache.get(t);
-    const i = e.card_padding_vertical ?? e.card_padding ?? 0, r = e.card_padding_horizontal ?? e.card_padding ?? 15, o = e.card_padding_top ?? i, a = e.card_padding_bottom ?? i, l = e.card_padding_left ?? r, d = e.card_padding_right ?? r, p = e.card_margin ?? -1, h = e.card_margin_vertical ?? p, c = e.card_margin_horizontal ?? p, v = e.card_margin_top ?? h, g = e.card_margin_bottom ?? h, x = e.card_margin_left ?? c, w = e.card_margin_right ?? c;
-    let $ = "";
-    (v !== void 0 || g !== void 0 || x !== void 0 || w !== void 0) && ($ = `margin: ${v ?? 0}px ${w ?? 0}px ${g ?? 0}px ${x ?? 0}px;`);
-    const T = e.border_radius ?? 12, u = e.slider_style === "google", f = e.slider_style === "full", k = u ? 42 : f ? 40 : 12, A = e.slider_height !== void 0 ? e.slider_height : k, m = u ? 21 : f ? 0 : A / 2, b = e.slider_border_radius !== void 0 ? e.slider_border_radius : m, M = e.card_border_width ?? (e.card_border_color ? 1 : 0), n = e.card_border_style ?? "solid", _ = M > 0 ? `border: ${M}px ${n} ${e.card_border_color || "var(--divider-color, rgba(150, 150, 150, 0.2))"};` : "", y = e.card_width ? `width: ${e.card_width};` : "", L = e.card_max_width ? `max-width: ${e.card_max_width};` : "", N = e.card_height ? `height: ${e.card_height};` : "", K = e.card_min_height !== void 0 ? `min-height: ${e.card_min_height}px;` : "", se = e.fill_container === !0 ? "height: 100%; width: 100%;" : "", me = e.overflow_hidden !== !1 ? "overflow: hidden;" : "overflow: visible;", be = e.backdrop_blur !== void 0 ? `backdrop-filter: blur(${e.backdrop_blur}px); -webkit-backdrop-filter: blur(${e.backdrop_blur}px);` : "", ve = e.card_opacity !== void 0 ? `opacity: ${e.card_opacity / 100};` : "", V = e.transition_duration !== void 0 ? `transition: all ${e.transition_duration}ms ease;` : "", ye = e.card_padding_vertical ?? 0, xe = e.card_padding_horizontal ?? 0, we = 0, Se = 0, $e = e.sub_button_padding ?? 6, ke = e.sub_button_container_padding ?? 0, Ie = e.sub_button_alignment ? `--ag-sub-button-alignment: ${e.sub_button_alignment};` : "--ag-sub-button-alignment: flex-end;", Ce = e.text_scrolling_speed ? `--ag-scroll-speed: ${e.text_scrolling_speed}s;` : "", Te = e.full_slider_opacity !== void 0 ? `--ag-full-slider-opacity: ${e.full_slider_opacity / 100};` : "", D = e.theme_preset || "default", q = ti[D] || ti.default, ne = q.generateStyles(e), F = [
-      $,
-      `border-radius: ${T}px;`,
-      _,
-      y,
-      L,
+    const r = e.card_padding_vertical ?? e.card_padding ?? 0, i = e.card_padding_horizontal ?? e.card_padding ?? 15, a = e.card_padding_top ?? r, o = e.card_padding_bottom ?? r, n = e.card_padding_left ?? i, d = e.card_padding_right ?? i, h = e.card_margin ?? -1, u = e.card_margin_vertical ?? h, s = e.card_margin_horizontal ?? h, f = e.card_margin_top ?? u, p = e.card_margin_bottom ?? u, v = e.card_margin_left ?? s, m = e.card_margin_right ?? s;
+    let b = "";
+    (f !== void 0 || p !== void 0 || v !== void 0 || m !== void 0) && (b = `margin: ${f ?? 0}px ${m ?? 0}px ${p ?? 0}px ${v ?? 0}px;`);
+    const l = e.border_radius ?? 12, _ = e.slider_style === "google", g = e.slider_style === "full", y = _ ? 42 : g ? 40 : 12, $ = e.slider_height !== void 0 ? e.slider_height : y, x = _ ? 21 : g ? 0 : $ / 2, k = e.slider_border_radius !== void 0 ? e.slider_border_radius : x, T = e.card_border_width ?? (e.card_border_color ? 1 : 0), M = e.card_border_style ?? "solid", C = T > 0 ? `border: ${T}px ${M} ${e.card_border_color || "var(--divider-color, rgba(150, 150, 150, 0.2))"};` : "", N = e.card_width ? `width: ${e.card_width};` : "", P = e.card_max_width ? `max-width: ${e.card_max_width};` : "", F = e.card_height ? `height: ${e.card_height};` : "", q = e.card_min_height !== void 0 ? `min-height: ${e.card_min_height}px;` : "", ce = e.fill_container === !0 ? "height: 100%; width: 100%;" : "", ye = e.overflow_hidden !== !1 ? "overflow: hidden;" : "overflow: visible;", xe = e.backdrop_blur !== void 0 ? `backdrop-filter: blur(${e.backdrop_blur}px); -webkit-backdrop-filter: blur(${e.backdrop_blur}px);` : "", we = e.card_opacity !== void 0 ? `opacity: ${e.card_opacity / 100};` : "", Y = e.transition_duration !== void 0 ? `transition: all ${e.transition_duration}ms ease;` : "", Se = e.card_padding_vertical ?? 0, $e = e.card_padding_horizontal ?? 0, Ce = 0, ke = 0, Te = e.sub_button_padding ?? 6, Me = e.sub_button_container_padding ?? 0, We = e.sub_button_alignment ? `--ag-sub-button-alignment: ${e.sub_button_alignment};` : "--ag-sub-button-alignment: flex-end;", Ae = e.text_scrolling_speed ? `--ag-scroll-speed: ${e.text_scrolling_speed}s;` : "", Pe = e.full_slider_opacity !== void 0 ? `--ag-full-slider-opacity: ${e.full_slider_opacity / 100};` : "", L = e.theme_preset || "default", J = tr[L] || tr.default, de = J.generateStyles(e), U = [
+      b,
+      `border-radius: ${l}px;`,
+      C,
       N,
-      K,
-      se,
-      me,
-      be,
-      ve,
-      V,
-      `--ag-card-padding: ${o}px ${d}px ${a}px ${l}px;`,
-      `--ag-text-padding: ${ye}px ${xe}px;`,
-      `--ag-features-padding: ${we}px ${Se}px;`,
-      `--ag-sub-button-padding: ${$e}px;`,
-      `--ag-sub-button-container-padding: ${ke}px;`,
+      P,
+      F,
+      q,
+      ce,
+      ye,
+      xe,
+      we,
+      Y,
+      `--ag-card-padding: ${a}px ${d}px ${o}px ${n}px;`,
+      `--ag-text-padding: ${Se}px ${$e}px;`,
+      `--ag-features-padding: ${Ce}px ${ke}px;`,
+      `--ag-sub-button-padding: ${Te}px;`,
+      `--ag-sub-button-container-padding: ${Me}px;`,
       `--ag-content-spacing: ${e.content_spacing ?? 6}px;`,
       `--ag-text-spacing: ${e.text_spacing ?? -1}px;`,
       `--ag-features-margin: ${e.features_margin ?? -3}px;`,
       `--ag-slider-spacing: ${e.slider_spacing ?? 6}px;`,
       `--ag-sub-button-spacing: ${e.sub_button_spacing ?? -4}px;`,
-      `--ag-slider-height: ${A}px;`,
-      `--ag-slider-radius: ${b}px;`,
+      `--ag-slider-height: ${$}px;`,
+      `--ag-slider-radius: ${k}px;`,
       `--ag-text-alignment: ${e.text_alignment ?? "left"};`,
       `--ag-content-alignment: ${e.content_alignment ?? "flex-start"};`,
-      Ie,
-      Ce,
-      Te,
-      ne
-    ].filter(Boolean).join(" ").trim(), le = [
+      We,
+      Ae,
+      Pe,
+      de
+    ].filter(Boolean).join(" ").trim(), ue = [
       "ha-card",
-      q.cssClass,
+      J.cssClass,
       `layout-${e.layout || "default"}`,
       e.card_layout === "large" ? "card-large" : "",
       `hover-${e.hover_effect ?? "glow"}`,
       `slider-style-${e.slider_style ?? "circle"}`,
       e.text_color_mode === "inverse" ? "text-color-mode-inverse" : ""
-    ].filter(Boolean).join(" "), U = Number(e.text_offset_x) || -28, Ae = Number(e.text_offset_y) || 2, O = `transform: translate(${U}px, ${Ae}px);`, j = Number(e.primary_text_start_offset ?? e.primary_text_offset_x) || 8, Me = Number(e.primary_text_end_offset) || 250, ce = Number(e.primary_text_offset_y) || 0, Pe = j !== 0 || ce !== 0 ? `transform: translate(${j}px, ${ce}px);` : "", Ee = j !== 0 || Me !== 0 ? `margin-left: ${j}px; margin-right: ${Me}px;` : "", Le = `${Pe} ${Ee}`.trim(), J = Number(e.secondary_text_start_offset ?? e.secondary_text_offset_x) || 8, Z = Number(e.secondary_text_end_offset) || 250, z = Number(e.secondary_text_offset_y) || 0, I = J !== 0 || z !== 0 ? `transform: translate(${J}px, ${z}px);` : "", Ge = J !== 0 || Z !== 0 ? `margin-left: ${J}px; margin-right: ${Z}px;` : "", Ve = `${I} ${Ge}`.trim(), ee = Number(e.features_offset_x) || 0, te = Number(e.features_offset_y) || 0, Ne = ee !== 0 || te !== 0 ? `transform: translate(${ee}px, ${te}px);` : "", ie = Number(e.slider_start_offset) || 0, de = Number(e.slider_end_offset) || 0, E = [
-      ie ? `margin-left: ${ie}px !important;` : "",
-      de ? `margin-right: ${de}px !important;` : ""
-    ].filter(Boolean).join(" "), G = Number(e.color_temp_start_offset) || 0, P = Number(e.color_temp_end_offset) || 0, W = [
-      G ? `margin-left: ${G}px !important;` : "",
-      P ? `margin-right: ${P}px !important;` : ""
-    ].filter(Boolean).join(" "), De = Number(e.color_slider_start_offset) || 0, re = Number(e.color_slider_end_offset) || 0, mt = [
-      De ? `margin-left: ${De}px !important;` : "",
-      re ? `margin-right: ${re}px !important;` : ""
-    ].filter(Boolean).join(" "), We = e.text_box_width ? `max-width: ${e.text_box_width}; width: ${e.text_box_width};` : "width: 100%; max-width: 100%;", bt = e.font_family_primary ? `font-family: ${e.font_family_primary};` : "", vt = `font-size: ${e.font_size_primary ?? 14}px;`, rt = `font-weight: ${e.font_weight_primary ?? "800"};`, Rt = `text-transform: ${e.text_transform_primary ?? "capitalize"};`, Ye = `letter-spacing: ${e.letter_spacing ?? -0.5}px;`, Bt = `line-height: ${e.line_height ?? 1.1};`, gi = `${bt} ${vt} ${rt} ${Rt} ${Ye} ${Bt}`.trim(), mi = e.font_family_secondary ? `font-family: ${e.font_family_secondary};` : "", bi = `font-size: ${e.font_size_secondary ?? 15}px;`, vi = e.font_weight_secondary ? `font-weight: ${e.font_weight_secondary};` : "", yi = `text-transform: ${e.text_transform_secondary ?? "capitalize"};`, xi = `${mi} ${bi} ${vi} ${yi} ${Ye} ${Bt}`.trim(), Ot = {
-      staticCardStyles: F,
-      staticCardClasses: le,
-      textOffsetStyle: O,
-      primaryTextOffsetStyle: Le,
-      secondaryTextOffsetStyle: Ve,
-      featuresOffsetStyle: Ne,
+    ].filter(Boolean).join(" "), G = Number(e.text_offset_x) || -28, Ee = Number(e.text_offset_y) || 2, z = `transform: translate(${G}px, ${Ee}px);`, re = Number(e.primary_text_start_offset ?? e.primary_text_offset_x) || 8, Ne = Number(e.primary_text_end_offset) || 250, pe = Number(e.primary_text_offset_y) || 0, Le = re !== 0 || pe !== 0 ? `transform: translate(${re}px, ${pe}px);` : "", De = re !== 0 || Ne !== 0 ? `margin-left: ${re}px; margin-right: ${Ne}px;` : "", He = `${Le} ${De}`.trim(), Z = Number(e.secondary_text_start_offset ?? e.secondary_text_offset_x) || 8, Q = Number(e.secondary_text_end_offset) || 250, I = Number(e.secondary_text_offset_y) || 0, V = Z !== 0 || I !== 0 ? `transform: translate(${Z}px, ${I}px);` : "", Ye = Z !== 0 || Q !== 0 ? `margin-left: ${Z}px; margin-right: ${Q}px;` : "", Xe = `${V} ${Ye}`.trim(), ie = Number(e.features_offset_x) || 0, oe = Number(e.features_offset_y) || 0, Re = ie !== 0 || oe !== 0 ? `transform: translate(${ie}px, ${oe}px);` : "", ae = Number(e.slider_start_offset) || 0, _e = Number(e.slider_end_offset) || 0, E = [
+      ae ? `margin-left: ${ae}px !important;` : "",
+      _e ? `margin-right: ${_e}px !important;` : ""
+    ].filter(Boolean).join(" "), W = Number(e.color_temp_start_offset) || 0, A = Number(e.color_temp_end_offset) || 0, X = [
+      W ? `margin-left: ${W}px !important;` : "",
+      A ? `margin-right: ${A}px !important;` : ""
+    ].filter(Boolean).join(" "), Be = Number(e.color_slider_start_offset) || 0, ne = Number(e.color_slider_end_offset) || 0, gt = [
+      Be ? `margin-left: ${Be}px !important;` : "",
+      ne ? `margin-right: ${ne}px !important;` : ""
+    ].filter(Boolean).join(" "), Ke = e.text_box_width ? `max-width: ${e.text_box_width}; width: ${e.text_box_width};` : "width: 100%; max-width: 100%;", bt = e.font_family_primary ? `font-family: ${e.font_family_primary};` : "", vt = `font-size: ${e.font_size_primary ?? 14}px;`, at = `font-weight: ${e.font_weight_primary ?? "800"};`, Rt = `text-transform: ${e.text_transform_primary ?? "capitalize"};`, qe = `letter-spacing: ${e.letter_spacing ?? -0.5}px;`, Bt = `line-height: ${e.line_height ?? 1.1};`, mr = `${bt} ${vt} ${at} ${Rt} ${qe} ${Bt}`.trim(), gr = e.font_family_secondary ? `font-family: ${e.font_family_secondary};` : "", br = `font-size: ${e.font_size_secondary ?? 15}px;`, vr = e.font_weight_secondary ? `font-weight: ${e.font_weight_secondary};` : "", yr = `text-transform: ${e.text_transform_secondary ?? "capitalize"};`, xr = `${gr} ${br} ${vr} ${yr} ${qe} ${Bt}`.trim(), zt = {
+      staticCardStyles: U,
+      staticCardClasses: ue,
+      textOffsetStyle: z,
+      primaryTextOffsetStyle: He,
+      secondaryTextOffsetStyle: Xe,
+      featuresOffsetStyle: Re,
       mainSliderMarginOffsets: E,
-      colorTempMarginOffsets: W,
-      colorHueMarginOffsets: mt,
-      textBoxWidth: We,
-      primaryTextStyle: gi,
-      secondaryTextStyle: xi
+      colorTempMarginOffsets: X,
+      colorHueMarginOffsets: gt,
+      textBoxWidth: Ke,
+      primaryTextStyle: mr,
+      secondaryTextStyle: xr
     };
-    return this._computedStylesCache.set(t, Ot), Ot;
+    return this._computedStylesCache.set(t, zt), zt;
   }
 };
-Ht._computedStylesCache = /* @__PURE__ */ new Map();
-let Ct = Ht;
-class nr {
+Dt._computedStylesCache = /* @__PURE__ */ new Map();
+let Ct = Dt;
+class si {
   constructor() {
     this._activeCardInstances = /* @__PURE__ */ new Set(), this._peakMemoryMB = 0, this._isLogging = !1;
   }
@@ -1127,8 +1127,8 @@ class nr {
     );
   }
 }
-const ut = new nr();
-class lr {
+const ut = new si();
+class li {
   constructor() {
     this._battery = null, this._isLowPower = !1, this._listeners = /* @__PURE__ */ new Set(), this._onChargingChange = null, this._onLevelChange = null, this._onConnectionChange = null, this._initBattery(), this._initSaveDataListener();
   }
@@ -1200,7 +1200,7 @@ class lr {
     this._battery && (this._onChargingChange && this._battery.removeEventListener("chargingchange", this._onChargingChange), this._onLevelChange && this._battery.removeEventListener("levelchange", this._onLevelChange)), typeof navigator < "u" && navigator.connection && this._onConnectionChange && navigator.connection.removeEventListener?.("change", this._onConnectionChange), this._listeners.clear();
   }
 }
-const pe = new lr(), cr = {
+const ge = new li(), ci = {
   preserveDrawingBuffer: !1,
   powerPreference: "low-power",
   alpha: !0,
@@ -1208,75 +1208,2570 @@ const pe = new lr(), cr = {
   depth: !1,
   stencil: !1
 };
-function dr(s, e = cr) {
+function di(c, e = ci) {
   try {
-    const t = s.getContext("webgl2", e) || s.getContext("webgl", e) || s.getContext("experimental-webgl", e);
-    return t ? (t.getExtension("ANGLE_instanced_arrays"), t.getExtension("EXT_color_buffer_half_float"), t.getExtension("OES_texture_half_float"), s.addEventListener("webglcontextlost", (i) => {
-      i.preventDefault(), console.warn("Antigravity WebGL context lost");
-    }, { passive: !1 }), s.addEventListener("webglcontextrestored", () => {
+    const t = c.getContext("webgl2", e) || c.getContext("webgl", e) || c.getContext("experimental-webgl", e);
+    return t ? (t.getExtension("ANGLE_instanced_arrays"), t.getExtension("EXT_color_buffer_half_float"), t.getExtension("OES_texture_half_float"), c.addEventListener("webglcontextlost", (r) => {
+      r.preventDefault(), console.warn("Antigravity WebGL context lost");
+    }, { passive: !1 }), c.addEventListener("webglcontextrestored", () => {
       console.info("Antigravity WebGL context restored");
     }, { passive: !0 }), t) : null;
   } catch (t) {
     return console.warn("WebGL init failed:", t), null;
   }
 }
-function _i(s) {
-  if (s)
+function hr(c) {
+  if (c)
     try {
-      const e = s.getParameter(s.MAX_VERTEX_ATTRIBS) || 16;
+      const e = c.getParameter(c.MAX_VERTEX_ATTRIBS) || 16;
       for (let t = 0; t < e; ++t)
-        s.disableVertexAttribArray(t);
-      s.bindBuffer(s.ARRAY_BUFFER, null), s.bindBuffer(s.ELEMENT_ARRAY_BUFFER, null), s.bindRenderbuffer(s.RENDERBUFFER, null), s.bindFramebuffer(s.FRAMEBUFFER, null);
+        c.disableVertexAttribArray(t);
+      c.bindBuffer(c.ARRAY_BUFFER, null), c.bindBuffer(c.ELEMENT_ARRAY_BUFFER, null), c.bindRenderbuffer(c.RENDERBUFFER, null), c.bindFramebuffer(c.FRAMEBUFFER, null);
     } catch (e) {
       console.warn("WebGL cleanup warning:", e);
     }
 }
-async function pi() {
-  const s = performance.now();
+async function fr() {
+  const c = performance.now();
   let e = 0, t = 0;
-  const i = (x, w) => {
-    t++, x ? e++ : console.error(`❌ Assertion failed: ${w}`);
-  }, r = ut.getMemorySnapshot();
-  i(r.activeCardsCount >= 0, "Memory tracker active card count is non-negative");
-  let o = !1;
+  const r = (v, m) => {
+    t++, v ? e++ : console.error(`❌ Assertion failed: ${m}`);
+  }, i = ut.getMemorySnapshot();
+  r(i.activeCardsCount >= 0, "Memory tracker active card count is non-negative");
+  let a = !1;
   if (typeof document < "u") {
-    const x = document.createElement("canvas"), w = dr(x);
-    w && (o = !0, i(w.getParameter(w.MAX_VERTEX_ATTRIBS) > 0, "WebGL attributes available"), _i(w));
+    const v = document.createElement("canvas"), m = di(v);
+    m && (a = !0, r(m.getParameter(m.MAX_VERTEX_ATTRIBS) > 0, "WebGL attributes available"), hr(m));
   }
-  const a = 1e3;
-  let l = 0;
-  for (let x = 0; x < a; x++) {
-    const w = performance.now();
-    l += performance.now() - w;
+  const o = 1e3;
+  let n = 0;
+  for (let v = 0; v < o; v++) {
+    const m = performance.now();
+    n += performance.now() - m;
   }
-  const d = Number((l / a).toFixed(4));
-  i(d < 0.1, "Benchmark iteration takes under 0.1ms");
-  const p = pe.isPowerSaveActive(), h = pe.getTargetFrameIntervalMs();
-  i(h === 16 || h === 33, "Frame target is either 16ms or 33ms");
-  const c = performance.now() - s, v = e === t, g = {
+  const d = Number((n / o).toFixed(4));
+  r(d < 0.1, "Benchmark iteration takes under 0.1ms");
+  const h = ge.isPowerSaveActive(), u = ge.getTargetFrameIntervalMs();
+  r(u === 16 || u === 33, "Frame target is either 16ms or 33ms");
+  const s = performance.now() - c, f = e === t, p = {
     timestamp: (/* @__PURE__ */ new Date()).toISOString(),
     environment: typeof navigator < "u" ? navigator.userAgent : "Node/Test",
     renderBenchmarkMs: d,
-    memoryUsageMB: r.usedJSHeapSizeMB || 0,
-    powerSaveModeActive: p,
-    webglSupported: o,
+    memoryUsageMB: i.usedJSHeapSizeMB || 0,
+    powerSaveModeActive: h,
+    webglSupported: a,
     assertionsPassed: e,
     totalAssertions: t,
-    passed: v
+    passed: f
   };
   return console.info(
-    `%c 🧪 ANTIGRAVITY CI RUNNER %c Passed ${e}/${t} | Benchmark: ${d}ms/op | Duration: ${c.toFixed(2)}ms `,
+    `%c 🧪 ANTIGRAVITY CI RUNNER %c Passed ${e}/${t} | Benchmark: ${d}ms/op | Duration: ${s.toFixed(2)}ms `,
     "color: white; background: #2e7d32; font-weight: 700; padding: 2px 6px; border-radius: 4px 0 0 4px;",
     "color: #2e7d32; background: #e8f5e9; font-weight: 700; padding: 2px 6px; border-radius: 0 4px 4px 0;"
-  ), g;
+  ), p;
 }
-typeof window < "u" && window.__RUN_CI__ && pi();
-var ur = Object.defineProperty, Dt = (s, e, t, i) => {
-  for (var r = void 0, o = s.length - 1, a; o >= 0; o--)
-    (a = s[o]) && (r = a(e, t, r) || r);
-  return r && ur(e, t, r), r;
+typeof window < "u" && window.__RUN_CI__ && fr();
+const ui = lr`
+  :host {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+  :host([hidden]),
+  :host([offscreen]) *,
+  :host([offscreen]) .anim-spin,
+  :host([offscreen]) .anim-bounce,
+  :host([offscreen]) .pulse,
+  :host([offscreen]) .scroll-content {
+    animation-play-state: paused !important;
+  }
+  :host([power-save]) {
+    --ag-transition-speed: 0.1s;
+  }
+  :host([power-save]) .pulse,
+  :host([power-save]) .anim-spin,
+  :host([power-save]) .anim-bounce {
+    animation: none !important;
+  }
+  :host([power-save]) .theme-glassmorphism,
+  :host([power-save]) .theme-aurora {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--card-background-color, rgba(30, 30, 30, 0.9)) !important;
+  }
+  :host([hidden]) {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  :host {
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  :host([hidden]) {
+    display: none !important;
+  }
+  input[type="range"] {
+    touch-action: pan-y;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  ha-card {
+    cursor: pointer;
+    box-sizing: border-box;
+    overflow: hidden;
+    contain: layout paint style;
+    content-visibility: auto;
+    contain-intrinsic-size: 64px;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    --ha-card-border-width: 0;
+    position: relative;
+    outline: none;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+  }
+  ha-card:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+  .sub-button {
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+  }
+  .sub-button ha-icon,
+  .sub-button ha-svg-icon {
+    pointer-events: none;
+  }
+  .sub-button:hover {
+    will-change: transform, background, color;
+  }
+  .sub-button:active {
+    transform: scale(0.93) translate3d(0, 0, 0) !important;
+    will-change: transform, background, color;
+  }
+  .color-temp-chips,
+  .color-swatch-chips,
+  .sub-buttons-container {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    contain: layout style;
+  }
+  .color-temp-chips::-webkit-scrollbar,
+  .color-swatch-chips::-webkit-scrollbar,
+  .sub-buttons-container::-webkit-scrollbar {
+    display: none;
+  }
+  .active-border-gradient {
+    border: 2px solid transparent !important;
+    background-image: linear-gradient(var(--card-background-color, #1e1e1e), var(--card-background-color, #1e1e1e)), linear-gradient(135deg, #6200ea, #00e5ff, #76ff03) !important;
+    background-origin: border-box !important;
+    background-clip: padding-box, border-box !important;
+  }
+  .glass-specular-edge {
+    box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.28), 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+  }
+  .card-chip .card-content {
+    min-height: 32px !important;
+    padding: 4px 8px !important;
+  }
+  .color-swatch-chip[active] {
+    outline: 2px solid #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+  }
+  .alarm-pending {
+    animation: ag-alarm-pulse 1.5s infinite alternate;
+  }
+  @keyframes ag-alarm-pulse {
+    from { box-shadow: 0 0 4px #ff9800; }
+    to { box-shadow: 0 0 16px #ff9800, inset 0 0 8px rgba(255, 152, 0, 0.3); }
+  }
+  .warning-card {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--warning-color, #ff9800);
+    background: rgba(255, 152, 0, 0.08);
+    border: 1px solid rgba(255, 152, 0, 0.2);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .warning-card code {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ag-features-margin, 12px);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .card-content.features-inline .info-container { flex-wrap: wrap; }
+
+  /* --- THEME PRESETS --- */
+  .theme-glassmorphism {
+    background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25) !important;
+  }
+  .theme-neumorphism {
+    background: var(--card-background-color, #1e1e1e) !important;
+    box-shadow: 6px 6px 14px rgba(0,0,0,0.4), -6px -6px 14px rgba(255,255,255,0.05) !important;
+    border: none !important;
+  }
+  .theme-cyberpunk {
+    background: rgba(10, 10, 20, 0.95) !important;
+    border: 1px solid #00ffcc !important;
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.35), inset 0 0 15px rgba(255, 0, 128, 0.2) !important;
+  }
+  .theme-minimal_flat {
+    background: var(--card-background-color, rgba(150, 150, 150, 0.05)) !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .theme-sunset_gradient {
+    background: linear-gradient(135deg, rgba(255, 94, 98, 0.85), rgba(255, 153, 102, 0.85)) !important;
+    color: white !important;
+  }
+  .theme-oled_black {
+    background: #000000 !important;
+    border: 1px solid #222222 !important;
+    box-shadow: none !important;
+  }
+  .theme-aurora {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(99, 102, 241, 0.3), rgba(236, 72, 153, 0.25)) !important;
+    backdrop-filter: blur(20px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+  }
+  .theme-material_you {
+    background: var(--ha-card-background, var(--card-background-color, rgba(150, 150, 150, 0.08))) !important;
+    border: 1px solid var(--divider-color, rgba(150, 150, 150, 0.25)) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+  }
+  .theme-retro_synth {
+    background: linear-gradient(135deg, #18002e 0%, #0d001a 100%) !important;
+    border: 1px solid #ff007f !important;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.35), inset 0 0 15px rgba(0, 255, 255, 0.15) !important;
+  }
+
+  /* --- HOVER EFFECTS --- */
+  .hover-lift:hover {
+    will-change: transform, box-shadow;
+    transform: translateY(-3px) translateZ(0);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+  .hover-glow:hover {
+    box-shadow: 0 0 24px var(--ag-glow-color, var(--ag-active-color, var(--primary-color))) !important;
+  }
+  ha-card[active].card-active-glow {
+    box-shadow: 0 0 22px var(--ag-glow-color, var(--ag-active-color, var(--primary-color))), 0 0 45px rgba(255, 255, 255, 0.18) !important;
+  }
+  .hover-scale:hover {
+    will-change: transform;
+    transform: scale(1.02) translateZ(0);
+  }
+
+  /* --- CARD LAYOUT: LARGE --- */
+  .card-large .card-content {
+    min-height: 64px;
+    justify-content: center;
+  }
+  .card-large .info-container {
+    gap: 16px !important;
+  }
+
+  /* --- CONTENT LAYOUT --- */
+  .layout-default .info-container, .layout-horizontal .info-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--ag-content-spacing, 12px);
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  .layout-default .info, .layout-horizontal .info { align-items: flex-start; }
+  .layout-vertical .info-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ag-content-spacing, 8px);
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  .layout-vertical .info { align-items: center; }
+
+  /* --- COLLAPSIBLE CONTROLS ACCORDION --- */
+  .collapsible-wrapper {
+    display: grid;
+    grid-template-rows: 1fr;
+    gap: var(--ag-features-margin, 4px);
+    opacity: 1;
+    overflow: hidden;
+    transform: translateZ(0);
+    transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, margin 0.35s ease;
+  }
+  .collapsible-wrapper.collapsed {
+    grid-template-rows: 0fr !important;
+    opacity: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+  }
+  .collapsible-wrapper > div {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .inline-sliders.collapsed {
+    display: none !important;
+  }
+
+  /* --- INVERSE TEXT COLOR MODE --- */
+  .text-color-mode-inverse .primary,
+  .text-color-mode-inverse .secondary {
+    mix-blend-mode: difference !important;
+    color: #ffffff !important;
+  }
+
+  /* --- INLINE FEATURES POSITION --- */
+  .features-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ag-slider-spacing, 4px);
+    width: 100%;
+    padding: var(--ag-features-padding, 0px);
+  }
+  .inline-sliders {
+    flex: 1;
+    min-width: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ag-slider-spacing, 4px);
+  }
+
+  .door-open {
+    border-color: rgba(255, 152, 0, 0.5) !important;
+  }
+
+  /* --- TEXT & MARQUEE SCROLLING --- */
+  .info {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0%;
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    overflow: hidden;
+    gap: var(--ag-text-spacing, 0px);
+    padding: var(--ag-text-padding, 0px);
+    box-sizing: border-box;
+  }
+  .text-marquee-container {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+    white-space: nowrap;
+  }
+  .primary {
+    color: var(--primary-text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    font-size: clamp(12px, 2.8vw, var(--ag-primary-font-size, 14px));
+    pointer-events: none;
+  }
+  .secondary {
+    font-weight: 500;
+    opacity: 0.7;
+    color: var(--secondary-text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    font-size: clamp(11px, 2.5vw, var(--ag-secondary-font-size, 15px));
+    pointer-events: none;
+  }
+  .hvac-heating {
+    box-shadow: 0 0 16px rgba(255, 112, 67, 0.45) !important;
+  }
+  .hvac-cooling {
+    box-shadow: 0 0 16px rgba(41, 182, 246, 0.45) !important;
+  }
+  .hvac-drying {
+    box-shadow: 0 0 16px rgba(171, 71, 188, 0.45) !important;
+  }
+  .cover-opening ha-icon {
+    animation: ag-bounce-up 1s infinite alternate ease-in-out;
+  }
+  .cover-closing ha-icon {
+    animation: ag-bounce-down 1s infinite alternate ease-in-out;
+  }
+  @keyframes ag-bounce-up {
+    from { transform: translateY(0); }
+    to { transform: translateY(-3px); }
+  }
+  @keyframes ag-bounce-down {
+    from { transform: translateY(0); }
+    to { transform: translateY(3px); }
+  }
+
+  /* Bounce / Ping-Pong Marquee Animation */
+  .text-marquee-container.scroll-marquee .scroll-content {
+    overflow: visible;
+    text-overflow: clip;
+    width: auto;
+    display: inline-block;
+    will-change: transform;
+    animation: text-marquee-bounce var(--ag-marquee-speed, 10s) ease-in-out infinite alternate;
+  }
+
+  /* Continuous Ticker Loop Animation */
+  .text-marquee-container.scroll-continuous .scroll-content {
+    overflow: visible;
+    text-overflow: clip;
+    width: auto;
+    display: inline-block;
+    will-change: transform;
+    animation: text-marquee-continuous var(--ag-marquee-speed, 10s) linear infinite;
+  }
+
+  /* Scroll on Hover Animation */
+  .text-marquee-container.scroll-hover:hover .scroll-content,
+  ha-card:hover .text-marquee-container.scroll-hover .scroll-content {
+    overflow: visible;
+    text-overflow: clip;
+    width: auto;
+    display: inline-block;
+    will-change: transform;
+    animation: text-marquee-bounce var(--ag-marquee-speed, 6s) ease-in-out infinite alternate;
+  }
+
+  @keyframes text-marquee-bounce {
+    0%, 20% {
+      transform: translateX(0%);
+    }
+    80%, 100% {
+      transform: translateX(-40%);
+    }
+  }
+
+  @keyframes text-marquee-continuous {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* --- DECAY / COOLDOWN SLIDER --- */
+  .decay-slider-container {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 2px 0;
+  }
+  .decay-slider-track {
+    width: 100%;
+    background: var(--slider-track-color, rgba(150, 150, 150, 0.2));
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .decay-slider-fill {
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    transition: width 1s linear, background-color 1s ease-out;
+  }
+  .decay-slider-badge {
+    position: relative;
+    z-index: 2;
+    margin-left: auto;
+    margin-right: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary-text-color, #ffffff);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    pointer-events: none;
+  }
+
+  /* --- FULL CARD SLIDER --- */
+  .slider-style-full {
+    position: relative;
+    overflow: hidden !important;
+  }
+  .slider-style-full .card-content {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .slider-style-full .collapsible-wrapper {
+    position: relative !important;
+    z-index: 2 !important;
+    pointer-events: auto !important;
+  }
+  .slider-style-full .info {
+    position: relative !important;
+    z-index: 2 !important;
+    pointer-events: none !important;
+  }
+  .slider-style-full .info .primary,
+  .slider-style-full .info .secondary {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  }
+  .slider-style-full .main-slider-full {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100% !important;
+    padding: 0 !important;
+    z-index: 1 !important;
+    pointer-events: auto !important;
+    border-radius: var(--ag-slider-radius, var(--ha-card-border-radius, 12px)) !important;
+    overflow: hidden !important;
+    opacity: var(--ag-full-slider-opacity, 1) !important;
+  }
+  .slider-style-full .main-slider-full input[type=range] {
+    height: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: grab !important;
+    border-radius: var(--ag-slider-radius, var(--ha-card-border-radius, 12px)) !important;
+    overflow: hidden !important;
+  }
+  .slider-style-full .main-slider-full input[type=range]::-webkit-slider-runnable-track {
+    height: 100% !important;
+    border-radius: var(--ag-slider-radius, var(--ha-card-border-radius, 12px)) !important;
+    border: none !important;
+    background: linear-gradient(
+      to right,
+      var(--slider-color, var(--primary-color)) 0%,
+      var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
+      var(--slider-track-color, transparent) var(--slider-pct, 100%),
+      var(--slider-track-color, transparent) 100%
+    ) !important;
+  }
+  .slider-style-full .main-slider-full input[type=range]::-moz-range-track {
+    height: 100% !important;
+    border-radius: var(--ag-slider-radius, var(--ha-card-border-radius, 12px)) !important;
+    border: none !important;
+    background: linear-gradient(
+      to right,
+      var(--slider-color, var(--primary-color)) 0%,
+      var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
+      var(--slider-track-color, transparent) var(--slider-pct, 100%),
+      var(--slider-track-color, transparent) 100%
+    ) !important;
+  }
+  .slider-style-full .main-slider-full input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  .slider-style-full .main-slider-full input[type=range]::-moz-range-thumb {
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  .slider-style-full .card-content > .features-container {
+    height: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+  .slider-style-full .info-container > .inline-sliders {
+    height: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* --- CAPSULE SLIDERS (BUBBLE & MUSHROOM SIGNATURE) --- */
+  .slider-container { padding: 0 2px; }
+  .slider-container input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%; margin: 0; cursor: grab;
+    background: transparent;
+    height: calc(var(--ag-slider-height, 12px) + 12px);
+    touch-action: pan-y;
+  }
+  .slider-container input[type=range]::-webkit-slider-runnable-track {
+    background: linear-gradient(
+      to right,
+      var(--slider-color, var(--primary-color)) 0%,
+      var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
+      var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) var(--slider-pct, 100%),
+      var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) 100%
+    );
+    height: var(--ag-slider-height, 12px);
+    border-radius: var(--ag-slider-radius, 6px);
+    transition: background 0.05s ease;
+  }
+  /* --- SLIDER STYLE 1: CIRCLE KNOB (DEFAULT) --- */
+  .slider-style-circle .slider-container input[type=range]::-webkit-slider-thumb,
+  .slider-container input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--slider-color, var(--primary-color));
+    border: 2px solid var(--card-background-color, #fff);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    margin-top: calc((var(--ag-slider-height, 12px) - 22px) / 2);
+    cursor: grab;
+    transition: transform 0.15s ease;
+  }
+  .slider-style-circle .slider-container input[type=range]::-webkit-slider-thumb:hover,
+  .slider-container input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+  .slider-style-circle .slider-container input[type=range]:active::-webkit-slider-thumb,
+  .slider-container input[type=range]:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    transform: scale(1.25);
+  }
+  /* Firefox */
+  .slider-container input[type=range]::-moz-range-track {
+    background: linear-gradient(
+      to right,
+      var(--slider-color, var(--primary-color)) 0%,
+      var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
+      var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) var(--slider-pct, 100%),
+      var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) 100%
+    );
+    height: var(--ag-slider-height, 12px); border-radius: var(--ag-slider-radius, 6px); border: none;
+  }
+  .slider-container input[type=range]::-moz-range-thumb {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--slider-color, var(--primary-color));
+    border: 2px solid var(--card-background-color, #fff);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    cursor: grab;
+  }
+  .slider-container.color-temp.kelvin input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #ff9b2b 0%, #ffffff 50%, #b5d5ff 100%); }
+  .slider-container.color-temp.kelvin input[type=range]::-moz-range-track { background: linear-gradient(90deg, #ff9b2b 0%, #ffffff 50%, #b5d5ff 100%); }
+  .slider-container.color-temp.mireds input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #b5d5ff 0%, #ffffff 50%, #ff9b2b 100%); }
+  .slider-container.color-temp.mireds input[type=range]::-moz-range-track { background: linear-gradient(90deg, #b5d5ff 0%, #ffffff 50%, #ff9b2b 100%); }
+  .slider-container.climate-temp input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #42a5f5 0%, #ffca28 50%, #ff7043 100%) !important; }
+  .slider-container.climate-temp input[type=range]::-moz-range-track { background: linear-gradient(90deg, #42a5f5 0%, #ffca28 50%, #ff7043 100%) !important; }
+
+  /* --- COLOR HUE SPECTRUM SLIDER --- */
+  .slider-container.color-hue input[type=range]::-webkit-slider-runnable-track {
+    background: linear-gradient(90deg, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%) !important;
+  }
+  .slider-container.color-hue input[type=range]::-moz-range-track {
+    background: linear-gradient(90deg, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%) !important;
+  }
+  .slider-container.color-hue input[type=range]::-webkit-slider-thumb {
+    background: var(--color-hue-val, #ffffff);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+  }
+  .slider-container.color-hue input[type=range]::-moz-range-thumb {
+    background: var(--color-hue-val, #ffffff);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+  }
+  .slider-container.color-hue.slider-google-wrap input[type=range]::-webkit-slider-thumb,
+  .slider-container.color-hue.slider-google-wrap input[type=range]::-moz-range-thumb {
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+  }
+
+  /* --- SLIDER STYLE 2: FILLED HUE CAPSULE (FLUID PILL / NO KNOB) --- */
+  .slider-style-filled .slider-container input[type=range]::-webkit-slider-runnable-track {
+    height: var(--ag-slider-height, 18px);
+    border-radius: var(--ag-slider-radius, 9px);
+    overflow: hidden;
+  }
+  .slider-style-filled .slider-container input[type=range]::-webkit-slider-thumb {
+    width: 0px; height: var(--ag-slider-height, 18px);
+    opacity: 0;
+    cursor: grab;
+  }
+  .slider-style-filled .slider-container input[type=range]::-moz-range-track {
+    height: var(--ag-slider-height, 18px);
+    border-radius: var(--ag-slider-radius, 9px);
+    overflow: hidden;
+  }
+  .slider-style-filled .slider-container input[type=range]::-moz-range-thumb {
+    width: 0px; height: var(--ag-slider-height, 18px);
+    opacity: 0;
+    cursor: grab;
+  }
+
+  /* --- SLIDER STYLE 3: THIN MINIMALIST LINE --- */
+  .slider-style-thin .slider-container input[type=range]::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+  }
+  .slider-style-thin .slider-container input[type=range]::-webkit-slider-thumb {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    margin-top: calc((4px - 14px) / 2);
+  }
+  .slider-style-thin .slider-container input[type=range]::-moz-range-track {
+    height: 4px; border-radius: 2px;
+  }
+  .slider-style-thin .slider-container input[type=range]::-moz-range-thumb {
+    width: 12px; height: 12px;
+  }
+
+  /* --- SLIDER STYLE 4: NEON GLOW LASER LINE --- */
+  .slider-style-glow .slider-container input[type=range]::-webkit-slider-runnable-track {
+    height: var(--ag-slider-height, 8px);
+    border-radius: var(--ag-slider-radius, 4px);
+    box-shadow: 0 0 12px var(--slider-color, var(--primary-color));
+  }
+  .slider-style-glow .slider-container input[type=range]::-webkit-slider-thumb {
+    width: 18px; height: 18px;
+    background: #ffffff;
+    border: 2px solid var(--slider-color, var(--primary-color));
+    box-shadow: 0 0 12px var(--slider-color, var(--primary-color));
+    margin-top: calc((var(--ag-slider-height, 8px) - 18px) / 2);
+  }
+
+  /* --- SLIDER STYLE 5: SEGMENTED STEPPED BAR --- */
+  .slider-style-segmented .slider-container input[type=range]::-webkit-slider-runnable-track {
+    height: var(--ag-slider-height, 14px);
+    border-radius: var(--ag-slider-radius, 4px);
+    background-image: repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(0,0,0,0.3) 8px, rgba(0,0,0,0.3) 10px),
+      linear-gradient(
+        to right,
+        var(--slider-color, var(--primary-color)) 0%,
+        var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
+        var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) var(--slider-pct, 100%),
+        var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) 100%
+      );
+  }
+
+  /* --- COLOR PICKER --- */
+  .color-picker { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: bold; color: var(--secondary-text-color); padding: 0 4px; }
+  .color-picker input[type="color"] { border: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; cursor: pointer; padding: 0; background: transparent; }
+  .color-picker input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+  .color-picker input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
+
+  /* --- SUB-BUTTONS (1-4) --- */
+  .sub-buttons-container { display: flex; gap: var(--ag-sub-button-spacing, 8px); padding-top: var(--ag-sub-btn-container-padding, 8px); border-top: 1px solid var(--divider-color, rgba(150, 150, 150, 0.2)); justify-content: var(--ag-sub-btn-align, flex-end); align-items: center; flex-wrap: wrap; }
+  .sub-button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 36px; height: auto; padding: var(--ag-sub-button-padding, 6px); border-radius: 50%; background: var(--secondary-background-color, rgba(150,150,150,0.2)); transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; gap: 2px; outline: none; }
+  .sub-button:hover { filter: brightness(1.15); transform: scale(1.08); }
+  .sub-button:active { transform: scale(0.95); }
+  .sub-button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; }
+  .sub-button.no-bg { background: transparent !important; }
+  .sub-button[active] { background: var(--primary-color); color: var(--text-primary-color); }
+  .sub-button.no-bg[active] { background: transparent !important; color: var(--primary-color) !important; }
+  .sub-button.missing { background: var(--error-color, red); color: var(--text-primary-color, white); font-weight: bold; }
+  .sub-button-label { font-size: 9px; font-weight: 500; opacity: 0.8; white-space: nowrap; max-width: 48px; overflow: hidden; text-overflow: ellipsis; }
+  .sub-button-state { font-size: 8.5px; font-weight: 700; opacity: 0.85; letter-spacing: 0.2px; white-space: nowrap; max-width: 54px; overflow: hidden; text-overflow: ellipsis; }
+
+  .sub-color-picker {
+    position: relative;
+    overflow: hidden;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .sub-color-picker input[type="color"] {
+    position: absolute;
+    width: 140%;
+    height: 140%;
+    top: -20%;
+    left: -20%;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    background: transparent;
+  }
+  .sub-color-picker input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+  .sub-color-picker input[type="color"]::-webkit-color-swatch { border: 2px solid rgba(255,255,255,0.4); border-radius: 50%; }
+
+  .sub-button-slider-container {
+    min-width: 70px;
+    max-width: 110px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+  }
+  .sub-button-slider-container input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 16px;
+    border-radius: 8px;
+    background: transparent;
+    cursor: grab;
+  }
+  .sub-button-slider-container input[type="range"]::-webkit-slider-runnable-track {
+    height: 14px;
+    border-radius: 7px;
+    background: linear-gradient(
+      to right,
+      var(--slider-color, var(--primary-color)) 0%,
+      var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
+      var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) var(--slider-pct, 100%),
+      var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) 100%
+    );
+  }
+  .sub-button-slider-container input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 0px;
+    height: 14px;
+    opacity: 0;
+  }
+  /* --- SLIDER STYLE 6: GOOGLE HOME / MATERIAL 3 PILL --- */
+  .slider-style-google .slider-container,
+  .slider-container.slider-google-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: var(--ag-slider-height, 42px);
+    border-radius: var(--ag-slider-radius, 21px);
+    background: var(--slider-track-color, rgba(140, 140, 140, 0.16));
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: height 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .slider-style-google .slider-container:focus-within,
+  .slider-style-google .slider-container:hover,
+  .slider-container.slider-google-wrap:focus-within,
+  .slider-container.slider-google-wrap:hover {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+  .slider-style-google .slider-container input[type=range],
+  .slider-container.slider-google-wrap input[type=range] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: grab;
+    z-index: 2;
+  }
+  .slider-style-google .slider-container input[type=range]::-webkit-slider-runnable-track,
+  .slider-container.slider-google-wrap input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+      to right,
+      var(--slider-color, var(--primary-color)) 0%,
+      var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
+      transparent var(--slider-pct, 100%),
+      transparent 100%
+    );
+    transition: background 0.05s ease;
+  }
+  .slider-style-google .slider-container input[type=range]::-webkit-slider-thumb,
+  .slider-container.slider-google-wrap input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 4px;
+    height: 24px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    margin-top: calc((var(--ag-slider-height, 42px) - 24px) / 2);
+    cursor: grab;
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), background 0.15s ease;
+  }
+  .slider-style-google .slider-container input[type=range]:active::-webkit-slider-thumb,
+  .slider-container.slider-google-wrap input[type=range]:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    transform: scaleY(1.25);
+    background: #ffffff;
+  }
+  /* Firefox */
+  .slider-style-google .slider-container input[type=range]::-moz-range-track,
+  .slider-container.slider-google-wrap input[type=range]::-moz-range-track {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+      to right,
+      var(--slider-color, var(--primary-color)) 0%,
+      var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
+      transparent var(--slider-pct, 100%),
+      transparent 100%
+    );
+    border: none;
+  }
+  .slider-style-google .slider-container input[type=range]::-moz-range-thumb,
+  .slider-container.slider-google-wrap input[type=range]::-moz-range-thumb {
+    width: 4px;
+    height: 24px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    border: none;
+    cursor: grab;
+  }
+  /* Live Percentage / Value Badge Inside Google Slider */
+  .slider-percent-badge {
+    position: absolute;
+    right: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--primary-text-color, #ffffff);
+    pointer-events: none;
+    z-index: 3;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    user-select: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .sub-button-google-slider {
+    position: relative;
+    min-width: 85px;
+    max-width: 120px;
+    height: 28px;
+    border-radius: 14px;
+    background: var(--slider-track-color, rgba(140, 140, 140, 0.18));
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  .sub-button-google-slider input[type="range"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: grab;
+    z-index: 2;
+  }
+  .sub-button-google-slider input[type="range"]::-webkit-slider-runnable-track {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+      to right,
+      var(--slider-color, var(--primary-color)) 0%,
+      var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
+      transparent var(--slider-pct, 100%),
+      transparent 100%
+    );
+  }
+  .sub-button-google-slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 3px;
+    height: 16px;
+    border-radius: 1.5px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    margin-top: calc((28px - 16px) / 2);
+  }
+  .sub-button-google-slider .sub-slider-pct {
+    position: absolute;
+    right: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--primary-text-color, #ffffff);
+    pointer-events: none;
+    z-index: 3;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  }
+
+  /* --- DECAY / COOLDOWN SLIDER --- */
+  .decay-slider-container {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+  .decay-slider-track {
+    width: 100%;
+    position: relative;
+    background: rgba(140, 140, 140, 0.15);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .decay-slider-fill {
+    height: 100%;
+    width: var(--decay-pct, 0%);
+    transition: width 0.3s linear;
+  }
+  .decay-slider-badge {
+    position: absolute;
+    right: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    pointer-events: none;
+  }
+
+  /* --- COLOR TEMP & SWATCH CHIP PRESS ANIMATIONS --- */
+  .color-temp-chips, .color-swatch-chips {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .temp-chip, .color-swatch-chip {
+    cursor: pointer;
+    outline: none;
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), filter 0.15s ease;
+  }
+  .temp-chip {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .temp-chip:hover, .color-swatch-chip:hover {
+    filter: brightness(1.2);
+  }
+  .temp-chip:active, .color-swatch-chip:active {
+    transform: scale(0.9) translate3d(0, 0, 0) !important;
+  }
+  .color-swatch-chip {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  /* --- LOCK JAMMED SHAKE ANIMATION --- */
+  .lock-jammed {
+    animation: ag-shake 0.5s ease-in-out infinite;
+  }
+  @keyframes ag-shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-3px); }
+    40%, 80% { transform: translateX(3px); }
+  }
+`;
+class pi {
+  /**
+   * Resolves display properties and default service execution for a sub-button action type.
+   */
+  static resolve(e, t, r, i, a, o, n, d, h) {
+    if (h && h.action && h.action !== "none" && h.action !== "default")
+      return {
+        icon: a || i?.attributes?.icon || "mdi:checkbox-blank-circle",
+        title: o || (i?.attributes?.friendly_name ?? ""),
+        label: o,
+        isActive: n ?? !1,
+        animClass: "",
+        defaultAction: void 0
+      };
+    const u = t || r || "";
+    let s = a, f = "", p = n ?? !1, v = "", m = o, b;
+    switch (e) {
+      case "play_pause": {
+        const l = i?.state === "playing";
+        p = l, s || (s = l ? "mdi:pause" : "mdi:play"), f = l ? "Pause" : "Play", b = (_) => {
+          _?.callService("media_player", "media_play_pause", { entity_id: u });
+        };
+        break;
+      }
+      case "next": {
+        s || (s = "mdi:skip-next"), f = "Next Track", b = (l) => {
+          l?.callService("media_player", "media_next_track", { entity_id: u });
+        };
+        break;
+      }
+      case "previous": {
+        s || (s = "mdi:skip-previous"), f = "Previous Track", b = (l) => {
+          l?.callService("media_player", "media_previous_track", { entity_id: u });
+        };
+        break;
+      }
+      case "vol_up": {
+        s || (s = "mdi:volume-plus"), f = "Volume +5%", m || (m = "+5%"), b = (l) => {
+          l?.callService("media_player", "volume_up", { entity_id: u });
+        };
+        break;
+      }
+      case "vol_down": {
+        s || (s = "mdi:volume-minus"), f = "Volume -5%", m || (m = "-5%"), b = (l) => {
+          l?.callService("media_player", "volume_down", { entity_id: u });
+        };
+        break;
+      }
+      case "mute": {
+        const l = i?.attributes?.is_volume_muted === !0;
+        p = l, s || (s = l ? "mdi:volume-off" : "mdi:volume-high"), f = l ? "Unmute" : "Mute", b = (_) => {
+          _?.callService("media_player", "volume_mute", { entity_id: u, is_volume_muted: !l });
+        };
+        break;
+      }
+      case "source": {
+        const l = i?.attributes?.source || "", _ = i?.attributes?.source_list || [], g = _.length > 0 ? _[(_.indexOf(l) + 1) % _.length] || _[0] : l;
+        s || (s = "mdi:import"), f = `Source: ${l} -> ${g}`, m || (m = l || "Source"), b = (y) => {
+          g && y?.callService("media_player", "select_source", { entity_id: u, source: g });
+        };
+        break;
+      }
+      case "sound_mode": {
+        const l = i?.attributes?.sound_mode || "", _ = i?.attributes?.sound_mode_list || [], g = _.length > 0 ? _[(_.indexOf(l) + 1) % _.length] || _[0] : l;
+        s || (s = "mdi:surround-sound"), f = `Sound: ${l} -> ${g}`, m || (m = l || "Sound"), b = (y) => {
+          g && y?.callService("media_player", "select_sound_mode", { entity_id: u, sound_mode: g });
+        };
+        break;
+      }
+      case "shuffle": {
+        const l = i?.attributes?.shuffle === !0;
+        p = l, s || (s = l ? "mdi:shuffle" : "mdi:shuffle-disabled"), f = l ? "Shuffle: On" : "Shuffle: Off", b = (_) => {
+          _?.callService("media_player", "shuffle_set", { entity_id: u, shuffle: !l });
+        };
+        break;
+      }
+      case "repeat": {
+        const l = i?.attributes?.repeat || "off", _ = ["off", "all", "one"], g = _[(_.indexOf(l) + 1) % _.length] || "off";
+        p = l !== "off", s || (s = l === "one" ? "mdi:repeat-once" : l === "all" ? "mdi:repeat" : "mdi:repeat-off"), f = `Repeat: ${l} -> ${g}`, m || (m = l), b = (y) => {
+          y?.callService("media_player", "repeat_set", { entity_id: u, repeat: g });
+        };
+        break;
+      }
+      case "chime": {
+        s || (s = "mdi:bell-ring-outline"), f = "Play Chime", b = (l) => {
+          l?.callService("chime_tts", "say", { entity_id: u, message: "ding-dong" }).catch(() => {
+            l?.callService("media_player", "media_play", { entity_id: u });
+          });
+        };
+        break;
+      }
+      case "tts_announce": {
+        s || (s = "mdi:bullhorn-variant-outline"), f = "Voice Announcement", b = (l) => {
+          l?.callService("tts", "speak", { media_player_entity_id: u, message: "Attention: Test announcement" }).catch(() => {
+            l?.callService("tts", "google_translate_say", { entity_id: u, message: "Attention: Test announcement" });
+          });
+        };
+        break;
+      }
+      case "media_zone": {
+        s || (s = "mdi:speaker-multiple"), f = "Group Speakers / Zone", b = (l) => {
+          l?.callService("media_player", "join", { entity_id: u });
+        };
+        break;
+      }
+      case "media_preset": {
+        s || (s = "mdi:radio-tower"), f = "Play Radio Stream / Preset", b = (l) => {
+          l?.callService("media_player", "play_media", {
+            entity_id: u,
+            media_content_id: "http://stream.live.vc.bbcmedia.co.uk/bbc_radio_one",
+            media_content_type: "music"
+          });
+        };
+        break;
+      }
+      case "door_hold": {
+        s || (s = "mdi:door-open"), f = "Hold Gate / Door Open", b = (l) => {
+          l?.callService("cover", "open_cover", { entity_id: u });
+        };
+        break;
+      }
+      case "aux_heat": {
+        const l = i?.attributes?.aux_heat === "on" || i?.attributes?.aux_heat === !0;
+        p = l, s || (s = l ? "mdi:radiator" : "mdi:radiator-disabled"), f = l ? "Disable Aux Heat" : "Enable Aux Heat", b = (_) => {
+          _?.callService("climate", "set_aux_heat", { entity_id: u, aux_heat: !l });
+        };
+        break;
+      }
+      case "cover_preset": {
+        s || (s = "mdi:window-shutter"), f = "Go to Shading Position (50%)", b = (l) => {
+          l?.callService("cover", "set_cover_position", { entity_id: u, position: 50 });
+        };
+        break;
+      }
+      case "temp_up": {
+        const _ = d === "°F" || d === "F" ? 1 : 0.5, g = Number(i?.attributes?.temperature ?? i?.attributes?.target_temp_high ?? 20), y = Number(i?.attributes?.max_temp ?? 35), $ = Math.min(y, g + _);
+        s || (s = "mdi:thermometer-chevron-up"), f = `Temperature +${_}°`, m || (m = `+${_}°`), b = (x) => {
+          x?.callService("climate", "set_temperature", { entity_id: u, temperature: $ });
+        };
+        break;
+      }
+      case "temp_down": {
+        const _ = d === "°F" || d === "F" ? 1 : 0.5, g = Number(i?.attributes?.temperature ?? i?.attributes?.target_temp_low ?? 20), y = Number(i?.attributes?.min_temp ?? 10), $ = Math.max(y, g - _);
+        s || (s = "mdi:thermometer-chevron-down"), f = `Temperature -${_}°`, m || (m = `-${_}°`), b = (x) => {
+          x?.callService("climate", "set_temperature", { entity_id: u, temperature: $ });
+        };
+        break;
+      }
+      case "fan_oscillate": {
+        const l = i?.attributes?.oscillating === !0;
+        p = l, s || (s = l ? "mdi:arrow-oscillating" : "mdi:fan-off"), f = l ? "Stop Oscillation" : "Start Oscillation", b = (_) => {
+          _?.callService("fan", "oscillate", { entity_id: u, oscillating: !l });
+        };
+        break;
+      }
+      case "fan_direction": {
+        const l = i?.attributes?.direction || "forward", _ = l === "forward" ? "reverse" : "forward";
+        p = l === "reverse", s || (s = l === "reverse" ? "mdi:rotate-left" : "mdi:rotate-right"), f = `Direction: ${l} -> ${_}`, m || (m = l), b = (g) => {
+          g?.callService("fan", "set_direction", { entity_id: u, direction: _ });
+        };
+        break;
+      }
+      case "humidifier_mode": {
+        const l = i?.attributes?.mode || i?.state || "auto", _ = i?.attributes?.available_modes || ["auto", "eco", "boost", "sleep"], g = _[(_.indexOf(l) + 1) % _.length] || "auto";
+        s || (s = "mdi:water-sync"), f = `Humidifier Mode: ${l} -> ${g}`, m || (m = l), b = (y) => {
+          y?.callService("humidifier", "set_mode", { entity_id: u, mode: g });
+        };
+        break;
+      }
+      case "siren_toggle": {
+        const l = i?.state === "on";
+        p = l, s || (s = l ? "mdi:bullhorn" : "mdi:bullhorn-outline"), f = l ? "Turn Off Siren" : "Trigger Siren", b = (_) => {
+          _?.callService("siren", "toggle", { entity_id: u });
+        };
+        break;
+      }
+      case "open_close": {
+        const l = i?.state === "open" || i?.state === "on" || i?.attributes?.current_position !== void 0 && i.attributes.current_position > 0;
+        p = l;
+        const _ = i?.attributes?.device_class;
+        s || (_ === "garage" || _ === "garage_door" ? s = l ? "mdi:garage-open" : "mdi:garage" : _ === "blind" || _ === "shade" ? s = l ? "mdi:blinds-open" : "mdi:blinds" : _ === "curtain" ? s = l ? "mdi:curtains-open" : "mdi:curtains" : _ === "damper" ? s = l ? "mdi:circle-slice-8" : "mdi:circle-outline" : s = l ? "mdi:window-shutter-open" : "mdi:window-shutter"), f = l ? "Close" : "Open", b = (g) => {
+          g?.callService("cover", "toggle", { entity_id: u });
+        };
+        break;
+      }
+      case "stop": {
+        s || (s = "mdi:stop"), f = "Stop", b = (l) => {
+          l?.callService("cover", "stop_cover", { entity_id: u });
+        };
+        break;
+      }
+      case "open_tilt": {
+        s || (s = "mdi:arrow-top-right-bottom-left"), f = "Open Tilt", b = (l) => {
+          l?.callService("cover", "open_cover_tilt", { entity_id: u });
+        };
+        break;
+      }
+      case "close_tilt": {
+        s || (s = "mdi:arrow-bottom-left-top-right"), f = "Close Tilt", b = (l) => {
+          l?.callService("cover", "close_cover_tilt", { entity_id: u });
+        };
+        break;
+      }
+      case "stop_tilt": {
+        s || (s = "mdi:stop"), f = "Stop Tilt", b = (l) => {
+          l?.callService("cover", "stop_cover_tilt", { entity_id: u });
+        };
+        break;
+      }
+      case "lock_unlock": {
+        const l = i?.state === "locked", _ = i?.state === "jammed";
+        p = !l, _ && (v = "lock-jammed"), s || (s = _ ? "mdi:lock-alert" : l ? "mdi:lock" : "mdi:lock-open-variant"), f = _ ? "Jammed (Alert!)" : l ? "Unlock" : "Lock", b = (g) => {
+          g?.callService("lock", l ? "unlock" : "lock", { entity_id: u });
+        };
+        break;
+      }
+      case "fan_speed": {
+        const l = i?.attributes?.percentage ?? 0;
+        s || (s = "mdi:fan"), n && (v = "anim-spin"), f = `Speed: ${l}%`, m || (m = l > 0 ? `${l}%` : "Off"), b = (_) => {
+          let g = 33;
+          l >= 90 ? g = 0 : l >= 60 ? g = 100 : l >= 30 && (g = 66), _?.callService("fan", "set_percentage", { entity_id: u, percentage: g });
+        };
+        break;
+      }
+      case "fan_mode": {
+        const l = i?.attributes?.fan_mode || "auto", _ = i?.attributes?.fan_modes || ["auto", "low", "medium", "high"], g = _[(_.indexOf(l) + 1) % _.length] || "auto";
+        s || (s = "mdi:fan"), f = `Fan Mode: ${l} -> ${g}`, m || (m = l), b = (y) => {
+          y?.callService("climate", "set_fan_mode", { entity_id: u, fan_mode: g });
+        };
+        break;
+      }
+      case "swing_mode": {
+        const l = i?.attributes?.swing_mode || "off", _ = i?.attributes?.swing_modes || ["off", "vertical", "horizontal", "both"], g = _[(_.indexOf(l) + 1) % _.length] || "off";
+        s || (s = "mdi:arrow-split-horizontal"), f = `Swing: ${l} -> ${g}`, m || (m = l), b = (y) => {
+          y?.callService("climate", "set_swing_mode", { entity_id: u, swing_mode: g });
+        };
+        break;
+      }
+      case "climate_preset": {
+        const l = i?.attributes?.preset_mode || "none", _ = i?.attributes?.preset_modes || ["eco", "comfort", "boost", "away", "sleep", "none"], g = _[(_.indexOf(l) + 1) % _.length] || "none";
+        s || (l === "eco" ? s = "mdi:leaf" : l === "boost" ? s = "mdi:rocket-launch" : l === "away" ? s = "mdi:home-export-outline" : l === "sleep" ? s = "mdi:bed" : s = "mdi:thermostat"), f = `Preset: ${l} -> ${g}`, m || (m = l), b = (y) => {
+          y?.callService("climate", "set_preset_mode", { entity_id: u, preset_mode: g });
+        };
+        break;
+      }
+      case "clean": {
+        const l = i?.state === "cleaning";
+        p = l, s || (s = l ? "mdi:pause" : "mdi:robot-vacuum"), f = l ? "Pause Vacuum" : "Start Vacuum", b = (_) => {
+          _?.callService("vacuum", l ? "pause" : "start", { entity_id: u });
+        };
+        break;
+      }
+      case "dock": {
+        s || (s = "mdi:home-import-outline"), f = "Return to Dock", b = (l) => {
+          l?.callService("vacuum", "return_to_base", { entity_id: u });
+        };
+        break;
+      }
+      case "locate": {
+        s || (s = "mdi:map-marker-question-outline"), f = "Locate", b = (l) => {
+          l?.callService("vacuum", "locate", { entity_id: u });
+        };
+        break;
+      }
+      case "clean_zone":
+      case "spot_clean": {
+        s || (s = e === "clean_zone" ? "mdi:map-marker-radius-outline" : "mdi:target-variant"), f = e === "clean_zone" ? "Zone / Room Clean" : "Spot Clean Mode", b = (l) => {
+          l?.callService("vacuum", "clean_spot", { entity_id: u });
+        };
+        break;
+      }
+      case "alarm_keypad": {
+        s || (s = "mdi:dialpad"), f = "Open PIN Keypad";
+        break;
+      }
+      case "valve_close": {
+        const l = i?.state === "closed" || i?.state === "off";
+        p = !l, s || (s = l ? "mdi:valve-closed" : "mdi:valve-open"), f = l ? "Valve is Closed" : "Emergency Close Valve", b = (_) => {
+          u.split(".")[0] === "valve" ? _?.callService("valve", "close_valve", { entity_id: u }) : _?.callService("switch", "turn_off", { entity_id: u });
+        };
+        break;
+      }
+      case "pool_speed": {
+        const l = i?.attributes?.percentage ?? 50, _ = l > 50 ? 30 : 100;
+        s || (s = "mdi:pool"), f = `Pool Speed: ${l}% -> ${_}%`, m || (m = `${l}%`), b = (g) => {
+          g?.callService("fan", "set_percentage", { entity_id: u, percentage: _ });
+        };
+        break;
+      }
+      case "vacuum_fan_speed": {
+        const l = i?.attributes?.fan_speed || "standard", _ = i?.attributes?.fan_speed_list || ["quiet", "standard", "strong", "turbo"], g = _[(_.indexOf(l) + 1) % _.length] || "standard";
+        s || (s = "mdi:fan"), f = `Suction: ${l} -> ${g}`, m || (m = l), b = (y) => {
+          y?.callService("vacuum", "set_fan_speed", { entity_id: u, fan_speed: g });
+        };
+        break;
+      }
+      case "counter_inc": {
+        s || (s = "mdi:plus-box"), f = "Increment Counter (+1)", m || (m = "+1"), b = (l) => {
+          l?.callService("counter", "increment", { entity_id: u });
+        };
+        break;
+      }
+      case "counter_dec": {
+        s || (s = "mdi:minus-box"), f = "Decrement Counter (-1)", m || (m = "-1"), b = (l) => {
+          l?.callService("counter", "decrement", { entity_id: u });
+        };
+        break;
+      }
+      case "hvac_mode": {
+        const l = i?.state || "off", _ = i?.attributes?.hvac_modes || ["off", "heat", "cool", "auto"], g = _[(_.indexOf(l) + 1) % _.length] || "auto";
+        p = l !== "off", s || (l === "heat" ? s = "mdi:fire" : l === "cool" ? s = "mdi:snowflake" : l === "dry" ? s = "mdi:water-percent" : l === "fan_only" ? s = "mdi:fan" : l === "auto" ? s = "mdi:thermostat-auto" : s = "mdi:power"), f = `Mode: ${l} -> Next: ${g}`, m || (m = l), b = (y) => {
+          y?.callService("climate", "set_hvac_mode", { entity_id: u, hvac_mode: g });
+        };
+        break;
+      }
+      case "light_effect":
+      case "effect_next": {
+        const l = i?.attributes?.effect_list || [], _ = i?.attributes?.effect || "None", g = l.length > 0 ? l[(l.indexOf(_) + 1) % l.length] || l[0] : "None";
+        s || (s = e === "light_effect" ? "mdi:creation" : "mdi:arrow-right-bold-circle-outline"), p = _ !== "None" && _ !== "off" && (n ?? !1), f = e === "light_effect" ? `Effect: ${_} -> Next: ${g}` : `Next Effect: ${g}`, m || (m = _ !== "None" ? _ : "Effect"), b = (y) => {
+          l.length > 0 && y?.callService("light", "turn_on", { entity_id: u, effect: g });
+        };
+        break;
+      }
+      case "effect_prev": {
+        const l = i?.attributes?.effect_list || [], _ = i?.attributes?.effect || "None", g = l.indexOf(_), y = g <= 0 ? l.length - 1 : g - 1, $ = l.length > 0 ? l[y] : "None";
+        s || (s = "mdi:arrow-left-bold-circle-outline"), f = `Previous Effect: ${$}`, m || (m = $), b = (x) => {
+          l.length > 0 && x?.callService("light", "turn_on", { entity_id: u, effect: $ });
+        };
+        break;
+      }
+      case "white_mode": {
+        s || (s = "mdi:white-balance-sunny"), f = "Set Neutral White (4000K)", b = (l) => {
+          l?.callService("light", "turn_on", { entity_id: u, color_temp: 250 });
+        };
+        break;
+      }
+      case "brightness": {
+        const l = i?.attributes?.brightness, _ = l !== void 0 ? Math.round(l / 255 * 100) : 0;
+        s || (s = "mdi:brightness-6"), f = `Brightness: ${_}%`, m || (m = `${_}%`), b = (g) => {
+          let y = 25;
+          _ >= 85 ? y = 0 : _ >= 60 ? y = 100 : _ >= 35 ? y = 75 : _ >= 10 && (y = 50), y === 0 ? g?.callService("light", "turn_off", { entity_id: u }) : g?.callService("light", "turn_on", { entity_id: u, brightness_pct: y });
+        };
+        break;
+      }
+      case "garage_toggle": {
+        const l = i?.state === "open" || i?.state === "opening";
+        p = l, s || (s = l ? "mdi:garage-open" : "mdi:garage"), f = l ? "Close Garage" : "Open Garage", b = (_) => {
+          _?.callService("cover", "toggle", { entity_id: u });
+        };
+        break;
+      }
+      case "dim_up": {
+        const l = u.split(".")[0];
+        if (l === "number" || l === "input_number") {
+          const _ = Number(i?.state) || 0, g = Number(i?.attributes?.step) || 1, y = Number(i?.attributes?.max) || 100, $ = Math.min(y, _ + g);
+          s || (s = "mdi:plus-circle-outline"), f = `Value +${g}`, m || (m = `+${g}`), b = (x) => {
+            x?.callService(l, "set_value", { entity_id: u, value: $ });
+          };
+        } else {
+          const _ = i?.attributes?.brightness ?? 0, g = Math.min(255, _ + 26);
+          s || (s = "mdi:brightness-5"), f = "Brightness +10%", m || (m = "+10%"), b = (y) => {
+            y?.callService("light", "turn_on", { entity_id: u, brightness: g });
+          };
+        }
+        break;
+      }
+      case "dim_down": {
+        const l = u.split(".")[0];
+        if (l === "number" || l === "input_number") {
+          const _ = Number(i?.state) || 0, g = Number(i?.attributes?.step) || 1, y = Number(i?.attributes?.min) || 0, $ = Math.max(y, _ - g);
+          s || (s = "mdi:minus-circle-outline"), f = `Value -${g}`, m || (m = `-${g}`), b = (x) => {
+            x?.callService(l, "set_value", { entity_id: u, value: $ });
+          };
+        } else {
+          const _ = i?.attributes?.brightness ?? 0, g = Math.max(1, _ - 26);
+          s || (s = "mdi:brightness-4"), f = "Brightness -10%", m || (m = "-10%"), b = (y) => {
+            y?.callService("light", "turn_on", { entity_id: u, brightness: g });
+          };
+        }
+        break;
+      }
+      case "humidity_up": {
+        const l = Number(i?.attributes?.humidity ?? i?.attributes?.target_humidity ?? 50), _ = Math.min(100, l + 5);
+        s || (s = "mdi:water-plus"), f = `Humidity +5% (${_}%)`, m || (m = "+5%"), b = (g) => {
+          g?.callService("humidifier", "set_humidity", { entity_id: u, humidity: _ });
+        };
+        break;
+      }
+      case "humidity_down": {
+        const l = Number(i?.attributes?.humidity ?? i?.attributes?.target_humidity ?? 50), _ = Math.max(0, l - 5);
+        s || (s = "mdi:water-minus"), f = `Humidity -5% (${_}%)`, m || (m = "-5%"), b = (g) => {
+          g?.callService("humidifier", "set_humidity", { entity_id: u, humidity: _ });
+        };
+        break;
+      }
+      case "humidity_step_up": {
+        const l = Number(i?.attributes?.humidity ?? i?.attributes?.target_humidity ?? 50), _ = Math.min(100, l + 1);
+        s || (s = "mdi:water-plus"), f = `Humidity +1% (${_}%)`, m || (m = "+1%"), b = (g) => {
+          g?.callService("humidifier", "set_humidity", { entity_id: u, humidity: _ });
+        };
+        break;
+      }
+      case "humidity_step_down": {
+        const l = Number(i?.attributes?.humidity ?? i?.attributes?.target_humidity ?? 50), _ = Math.max(0, l - 1);
+        s || (s = "mdi:water-minus"), f = `Humidity -1% (${_}%)`, m || (m = "-1%"), b = (g) => {
+          g?.callService("humidifier", "set_humidity", { entity_id: u, humidity: _ });
+        };
+        break;
+      }
+      case "input_select": {
+        const l = i?.state || "", _ = i?.attributes?.options || [], g = _.length > 0 ? _[(_.indexOf(l) + 1) % _.length] || _[0] : l;
+        s || (s = "mdi:form-dropdown"), f = `Option: ${l} -> Next: ${g}`, m || (m = l), b = (y) => {
+          const $ = u.split(".")[0] === "select" ? "select" : "input_select";
+          y?.callService($, "select_next", { entity_id: u });
+        };
+        break;
+      }
+      case "temp_warm": {
+        s || (s = "mdi:weather-sunny"), f = "Warm White (2700K)", m || (m = "2700K"), b = (l) => {
+          l?.callService("light", "turn_on", { entity_id: u, color_temp_kelvin: 2700 });
+        };
+        break;
+      }
+      case "temp_cool": {
+        s || (s = "mdi:weather-sunset-up"), f = "Cool Daylight (6000K)", m || (m = "6000K"), b = (l) => {
+          l?.callService("light", "turn_on", { entity_id: u, color_temp_kelvin: 6e3 });
+        };
+        break;
+      }
+      case "color_temp": {
+        s || (s = "mdi:palette-swatch-outline"), f = "Color Temperature", m || (m = "Temp"), b = (l) => {
+          const _ = i?.attributes?.color_temp_kelvin || 3e3;
+          let g = 2700;
+          _ < 3300 ? g = 4e3 : _ < 5e3 ? g = 6e3 : g = 2700, l?.callService("light", "turn_on", { entity_id: u, color_temp_kelvin: g });
+        };
+        break;
+      }
+      case "button":
+      default: {
+        s || (s = i?.attributes?.icon || "mdi:checkbox-blank-circle"), f = o || (i?.attributes?.friendly_name ?? "");
+        break;
+      }
+    }
+    return {
+      icon: s,
+      title: f,
+      label: m,
+      isActive: p,
+      animClass: v,
+      defaultAction: b
+    };
+  }
+}
+const j = /* @__PURE__ */ new Map(), rr = 200;
+class ir {
+  /**
+   * Parse date strings, numbers, or Date instances safely with LRU caching.
+   */
+  static parseDate(e) {
+    if (!e) return null;
+    if (e instanceof Date) return isNaN(e.getTime()) ? null : e;
+    if (typeof e == "number") {
+      const t = new Date(e > 1e11 ? e : e * 1e3);
+      return isNaN(t.getTime()) ? null : t;
+    }
+    if (typeof e == "string") {
+      const t = j.get(e);
+      if (t) return t;
+      const r = Date.parse(e);
+      if (!isNaN(r)) {
+        const d = new Date(r);
+        if (j.size >= rr) {
+          const h = j.keys().next().value;
+          h !== void 0 && j.delete(h);
+        }
+        return j.set(e, d), d;
+      }
+      let i = e.trim();
+      i.includes(" ") && !i.includes("T") && (i = i.replace(" ", "T")), i.includes("T") && !i.endsWith("Z") && !/[+-]\d{2}:\d{2}$/.test(i) && !/[+-]\d{4}$/.test(i) && (i += "Z");
+      const a = Number(i);
+      let o;
+      !isNaN(a) && i !== "" && !i.includes("T") ? o = new Date(a > 1e11 ? a : a * 1e3) : o = new Date(i);
+      const n = isNaN(o.getTime()) ? null : o;
+      if (n) {
+        if (j.size >= rr) {
+          const d = j.keys().next().value;
+          d !== void 0 && j.delete(d);
+        }
+        j.set(e, n);
+      }
+      return n;
+    }
+    return null;
+  }
+  /**
+   * Format a past timestamp to relative time string (compact or human-friendly).
+   */
+  static formatTimeAgo(e, t = !1, r) {
+    const i = this.parseDate(e);
+    if (!i) return "";
+    const a = Math.max(0, ((r ?? Date.now()) - i.getTime()) / 1e3 | 0);
+    if (a < 5) return t ? "< 5s" : "just now";
+    if (a < 60) return t ? `${a}s` : `${a} seconds ago`;
+    const o = a / 60 | 0;
+    if (o < 60) return t ? `${o}m` : `${o} ${o === 1 ? "minute" : "minutes"} ago`;
+    const n = o / 60 | 0;
+    if (n < 24) return `${n}h${t ? "" : " ago"}`;
+    const d = n / 24 | 0;
+    if (d < 7) return `${d}d${t ? "" : " ago"}`;
+    const h = d / 7 | 0;
+    if (h < 4) return `${h}w${t ? "" : " ago"}`;
+    const u = d / 30 | 0;
+    return u < 12 ? `${u}mo${t ? "" : " ago"}` : `${d / 365 | 0}y${t ? "" : " ago"}`;
+  }
+  static formatRelativeTime(e, t) {
+    return this.formatTimeAgo(e, !1, t);
+  }
+  static formatForDuration(e, t) {
+    return this.formatTimeAgo(e, !0, t);
+  }
+  /**
+   * Compute primary/secondary content string or TemplateResult for a given info type and stateObj.
+   */
+  static getInfoContent(e, t, r, i) {
+    if (!t) return "";
+    switch ((e || "").toLowerCase().replace(/_/g, "-")) {
+      case "name":
+        return r?.name || t.attributes?.friendly_name || r?.entity || "";
+      case "state": {
+        const o = (t.entity_id || "").split(".")[0];
+        if (o === "timer") {
+          if (t.state === "paused")
+            return `${t.attributes?.remaining || "Paused"} (Paused)`;
+          if (t.state === "active" && t.attributes?.finishes_at) {
+            const n = Date.parse(t.attributes.finishes_at);
+            if (!isNaN(n)) {
+              const d = Math.max(0, Math.round((n - Date.now()) / 1e3)), h = Math.floor(d / 60), u = d % 60, s = Math.floor(h / 60), f = (h % 60).toString().padStart(2, "0"), p = u.toString().padStart(2, "0");
+              return s > 0 ? `${s}:${f}:${p}` : `${f}:${p}`;
+            }
+          }
+        }
+        if (o === "binary_sensor") {
+          const n = t.attributes?.device_class;
+          return n === "tamper" && t.state === "on" ? "⚠️ Tamper Detected" : n === "problem" && t.state === "on" ? "⚠️ Problem Detected" : n === "smoke" && t.state === "on" ? "🔥 Smoke Detected!" : n === "gas" && t.state === "on" ? "⚠️ Gas Detected!" : n === "moisture" && t.state === "on" ? "💧 Moisture Detected!" : this.formatForDuration(t.last_changed);
+        }
+        if (o === "vacuum") {
+          const n = t.state;
+          let d = n;
+          n === "cleaning" ? d = "🧹 Cleaning" : n === "docked" ? d = "🏠 Docked" : n === "returning" ? d = "🔄 Returning" : n === "paused" ? d = "⏸️ Paused" : n === "error" && (d = "⚠️ Error");
+          const h = t.attributes?.battery_level;
+          return h !== void 0 ? `${d} • 🔋${h}%` : d;
+        }
+        if (o === "weather") {
+          const n = t.attributes?.temperature, d = i?.config?.unit_system?.temperature || "°F", h = (t.state || "").replace(/-/g, " ");
+          return n !== void 0 ? `${n}${d} • ${h}` : h;
+        }
+        if (o === "climate") {
+          const n = t.state || "", d = t.attributes?.current_temperature, h = t.attributes?.temperature ?? t.attributes?.target_temp_high, u = t.attributes?.unit_of_measurement || i?.config?.unit_system?.temperature || "°", s = t.attributes?.preset_mode, f = t.attributes?.hvac_action, v = [d !== void 0 && h !== void 0 ? `${d}${u} → ${h}${u}` : h !== void 0 ? `${h}${u}` : "", f, s].filter(Boolean).join(" • ");
+          return v ? `${n} (${v})` : n;
+        }
+        if (o === "fan") {
+          const n = t.attributes?.percentage, d = t.attributes?.oscillating ? "∿ Oscillating" : "", h = t.attributes?.direction === "reverse" ? "⟲ Reverse" : "";
+          return [n !== void 0 ? `${n}%` : t.state, d, h].filter(Boolean).join(" • ");
+        }
+        if (o === "alarm_control_panel") {
+          const n = t.state;
+          if (n === "armed_home") return "🛡️ Armed Home";
+          if (n === "armed_away") return "🛡️ Armed Away";
+          if (n === "disarmed") return "Disarmed";
+          if (n === "triggered") return "⚠️ TRIGGERED";
+          if (n === "pending") return "⏳ Arming Pending...";
+          if (n === "arming") return "⏳ Arming...";
+        }
+        if (o === "lock") {
+          if (t.state === "locked") return "Locked";
+          if (t.state === "unlocked") return "Unlocked";
+          if (t.state === "jammed") return "Jammed (Alert!)";
+          if (t.state === "locking") return "Locking...";
+          if (t.state === "unlocking") return "Unlocking...";
+        }
+        if (o === "button" || o === "input_button")
+          return "Press to run";
+        if (o === "light" && t.state === "on") {
+          const n = t.attributes?.brightness, d = n !== void 0 ? Math.round(n / 255 * 100) : 100;
+          if (t.attributes?.color_temp_kelvin)
+            return `${d}% • ${t.attributes.color_temp_kelvin}K`;
+        }
+        if (t.attributes?.device_class === "timestamp" || t.attributes?.device_class === "date" || typeof t.state == "string" && (t.state.includes("T") || t.state.match(/^\d{4}-\d{2}-\d{2}/)) && !isNaN(Date.parse(t.state))) {
+          const n = this.formatRelativeTime(t.state);
+          if (n) return n;
+        }
+        if (t.attributes?.display_precision !== void 0 && !isNaN(Number(t.state))) {
+          const n = Number(t.attributes.display_precision), d = Number(t.state).toFixed(n), h = t.attributes?.unit_of_measurement ? ` ${t.attributes.unit_of_measurement}` : "";
+          return `${d}${h}`;
+        }
+        if (typeof i?.formatEntityState == "function")
+          try {
+            return i.formatEntityState(t);
+          } catch {
+          }
+        return `${t.state} ${t.attributes?.unit_of_measurement || ""}`.trim();
+      }
+      case "last-changed":
+      case "last-changed-relative":
+      case "relative-time": {
+        const o = t.attributes?.last_triggered || t.last_changed;
+        return this.formatForDuration(o);
+      }
+      case "last-updated":
+      case "last-updated-relative":
+        return this.formatForDuration(t.last_updated);
+      case "last-triggered": {
+        const o = t.attributes?.last_triggered || t.last_changed;
+        return this.formatForDuration(o);
+      }
+      case "brightness": {
+        const o = t.attributes?.brightness;
+        return o !== void 0 ? `${Math.round(o / 255 * 100)}%` : "";
+      }
+      case "temperature": {
+        const o = t.attributes?.temperature ?? t.attributes?.current_temperature, n = t.attributes?.unit_of_measurement || i?.config?.unit_system?.temperature || "°C";
+        return o !== void 0 ? `${o} ${n}` : "";
+      }
+      case "humidity": {
+        const o = t.attributes?.humidity ?? t.attributes?.current_humidity, n = t.attributes?.unit_of_measurement || "%";
+        return o !== void 0 ? `${o}${n.startsWith("%") ? n : ` ${n}`}` : "";
+      }
+      case "battery": {
+        const o = t.attributes?.battery_level ?? t.attributes?.battery ?? (t.attributes?.device_class === "battery" ? t.state : void 0);
+        if (o !== void 0) {
+          const n = Number(o);
+          if (!isNaN(n)) {
+            let d = "#4caf50";
+            return n <= 20 ? d = "#f44336" : n <= 50 && (d = "#ff9800"), S`<span style="color: ${d}; font-weight: bold;">${n}%</span>`;
+          }
+          return `${o}%`;
+        }
+        return "";
+      }
+      case "none":
+      default:
+        return "";
+    }
+  }
+}
+const _i = 256, hi = Object.freeze(
+  /* @__PURE__ */ new Set([
+    "on",
+    "open",
+    "opening",
+    "closing",
+    "unlocked",
+    "unlocking",
+    "locking",
+    "playing",
+    "buffering",
+    "active",
+    "running",
+    "cool",
+    "heat",
+    "auto",
+    "heat_cool",
+    "fan_only",
+    "dry",
+    "home",
+    "occupied",
+    "motion",
+    "cleaning",
+    "returning"
+  ])
+);
+Object.freeze(
+  /* @__PURE__ */ new Set([
+    "binary_sensor",
+    "sensor",
+    "weather",
+    "sun",
+    "device_tracker",
+    "person",
+    "zone",
+    "camera",
+    "image"
+  ])
+);
+Object.freeze(
+  /* @__PURE__ */ new Set(["hs", "xy", "rgb", "rgbw", "rgbww", "color_temp"])
+);
+Object.freeze(
+  /* @__PURE__ */ new Set([
+    "primary",
+    "accent",
+    "red",
+    "pink",
+    "purple",
+    "deep-purple",
+    "indigo",
+    "blue",
+    "light-blue",
+    "cyan",
+    "teal",
+    "green",
+    "light-green",
+    "lime",
+    "yellow",
+    "amber",
+    "orange",
+    "deep-orange",
+    "brown",
+    "grey",
+    "blue-grey",
+    "black",
+    "white",
+    "disabled"
+  ])
+);
+const fi = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/i, mi = /^\[\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\]$/;
+class gi {
+  constructor() {
+    this._cache = /* @__PURE__ */ new Map(), this._cacheAccessTimes = /* @__PURE__ */ new Map();
+  }
+  /**
+   * Parse any CSS color string into an [r, g, b] integer tuple.
+   * Uses a true LRU cache with access timestamp tracking.
+   */
+  parseColorToRgb(e) {
+    if (!e || typeof e != "string") return null;
+    const t = e.trim();
+    if (!t) return null;
+    if (this._cache.has(t))
+      return this._cacheAccessTimes.set(t, Date.now()), this._cache.get(t);
+    let r = null;
+    if (t.charCodeAt(0) === 35) {
+      const a = t.substring(1), o = a.length;
+      if (o === 3 || o === 4) {
+        const n = parseInt(a[0] + a[0], 16), d = parseInt(a[1] + a[1], 16), h = parseInt(a[2] + a[2], 16);
+        !isNaN(n) && !isNaN(d) && !isNaN(h) && (r = [n, d, h]);
+      } else if (o >= 6) {
+        const n = parseInt(a.substring(0, 2), 16), d = parseInt(a.substring(2, 4), 16), h = parseInt(a.substring(4, 6), 16);
+        !isNaN(n) && !isNaN(d) && !isNaN(h) && (r = [n, d, h]);
+      }
+    } else if (t.startsWith("rgb")) {
+      const a = t.match(fi);
+      if (a) {
+        const o = parseInt(a[1], 10), n = parseInt(a[2], 10), d = parseInt(a[3], 10);
+        !isNaN(o) && !isNaN(n) && !isNaN(d) && (r = [
+          Math.max(0, Math.min(255, o)),
+          Math.max(0, Math.min(255, n)),
+          Math.max(0, Math.min(255, d))
+        ]);
+      }
+    } else if (t.charCodeAt(0) === 91 && t.charCodeAt(t.length - 1) === 93) {
+      const a = t.match(mi);
+      a && (r = [
+        Math.max(0, Math.min(255, parseInt(a[1], 10))),
+        Math.max(0, Math.min(255, parseInt(a[2], 10))),
+        Math.max(0, Math.min(255, parseInt(a[3], 10)))
+      ]);
+    }
+    if (this._cache.size >= _i) {
+      let a = null, o = 1 / 0;
+      for (const [n, d] of this._cacheAccessTimes)
+        d < o && (o = d, a = n);
+      a !== null && (this._cache.delete(a), this._cacheAccessTimes.delete(a));
+    }
+    const i = Date.now();
+    return this._cache.set(t, r), this._cacheAccessTimes.set(t, i), r;
+  }
+  /**
+   * Convert an [r, g, b] tuple to a 6-character hex string (#rrggbb).
+   */
+  rgbToHex(e) {
+    if (!e || isNaN(e[0]) || isNaN(e[1]) || isNaN(e[2])) return "#000000";
+    const t = Math.max(0, Math.min(255, e[0] | 0)).toString(16).padStart(2, "0"), r = Math.max(0, Math.min(255, e[1] | 0)).toString(16).padStart(2, "0"), i = Math.max(0, Math.min(255, e[2] | 0)).toString(16).padStart(2, "0");
+    return `#${t}${r}${i}`;
+  }
+  /**
+   * Extract Hue angle (0-360) from an RGB tuple with strict NaN and bounds guards.
+   */
+  rgbToHue(e, t, r) {
+    if (isNaN(e) || isNaN(t) || isNaN(r)) return 0;
+    e = Math.max(0, Math.min(255, e)) / 255, t = Math.max(0, Math.min(255, t)) / 255, r = Math.max(0, Math.min(255, r)) / 255;
+    const i = Math.max(e, t, r), a = Math.min(e, t, r), o = i - a;
+    let n = 0;
+    return o === 0 ? 0 : (i === e ? n = (t - r) / o + (t < r ? 6 : 0) : i === t ? n = (r - e) / o + 2 : i === r && (n = (e - t) / o + 4), Math.round(n / 6 * 360) % 360);
+  }
+  /**
+   * Convert HSV values (h: 0-360, s: 0-1, v: 0-1) to an RGB tuple.
+   */
+  hsvToRgb(e, t, r) {
+    e = isNaN(e) ? 0 : Math.max(0, Math.min(360, e)), t = isNaN(t) ? 0 : Math.max(0, Math.min(1, t)), r = isNaN(r) ? 0 : Math.max(0, Math.min(1, r));
+    const i = r * t, a = i * (1 - Math.abs(e / 60 % 2 - 1)), o = r - i;
+    let n = 0, d = 0, h = 0;
+    return e >= 0 && e < 60 ? (n = i, d = a) : e >= 60 && e < 120 ? (n = a, d = i) : e >= 120 && e < 180 ? (d = i, h = a) : e >= 180 && e < 240 ? (d = a, h = i) : e >= 240 && e < 300 ? (n = a, h = i) : e >= 300 && e <= 360 && (n = i, h = a), [
+      Math.round((n + o) * 255),
+      Math.round((d + o) * 255),
+      Math.round((h + o) * 255)
+    ];
+  }
+  /**
+   * Convert Kelvin temperature to an approximation RGB tuple.
+   */
+  kelvinToRgb(e) {
+    if (isNaN(e)) return [255, 255, 255];
+    const t = Math.max(1e3, Math.min(4e4, e)) / 100;
+    let r = 0, i = 0, a = 0;
+    return t <= 66 ? r = 255 : r = Math.min(255, Math.max(0, 329.698727446 * Math.pow(t - 60, -0.1332047592))), t <= 66 ? i = Math.min(255, Math.max(0, 99.4708025861 * Math.log(t) - 161.1195681661)) : i = Math.min(255, Math.max(0, 288.1221695283 * Math.pow(t - 60, -0.0755148492))), t >= 66 ? a = 255 : t <= 19 ? a = 0 : a = Math.min(255, Math.max(0, 138.5177312231 * Math.log(t - 10) - 305.0447927307)), [Math.round(r), Math.round(i), Math.round(a)];
+  }
+  /**
+   * Linear interpolation between two RGB tuples.
+   */
+  lerpRgb(e, t, r) {
+    if (!e || !t) return [0, 0, 0];
+    const i = isNaN(r) ? 0 : Math.max(0, Math.min(1, r));
+    return [
+      Math.round(e[0] + (t[0] - e[0]) * i),
+      Math.round(e[1] + (t[1] - e[1]) * i),
+      Math.round(e[2] + (t[2] - e[2]) * i)
+    ];
+  }
+  /**
+   * Convert HS values (h: 0-360, s: 0-100) to an RGB tuple.
+   */
+  hsToRgb(e, t) {
+    e = (e % 360 + 360) % 360 / 360, t = Math.max(0, Math.min(100, t)) / 100;
+    const r = 1, i = Math.floor(e * 6), a = e * 6 - i, o = r * (1 - t), n = r * (1 - a * t), d = r * (1 - (1 - a) * t);
+    let h = 0, u = 0, s = 0;
+    switch (i % 6) {
+      case 0:
+        h = r, u = d, s = o;
+        break;
+      case 1:
+        h = n, u = r, s = o;
+        break;
+      case 2:
+        h = o, u = r, s = d;
+        break;
+      case 3:
+        h = o, u = n, s = r;
+        break;
+      case 4:
+        h = d, u = o, s = r;
+        break;
+      case 5:
+        h = r, u = o, s = n;
+        break;
+    }
+    return [Math.round(h * 255), Math.round(u * 255), Math.round(s * 255)];
+  }
+}
+const H = new gi(), K = H.parseColorToRgb.bind(H), nt = H.rgbToHex.bind(H), bi = H.rgbToHue.bind(H);
+H.hsvToRgb.bind(H);
+const kt = H.hsToRgb.bind(H), ee = H.kelvinToRgb.bind(H), wt = H.lerpRgb.bind(H), vi = [
+  { hex: "#f44336", label: "Red", rgb: [244, 67, 54] },
+  { hex: "#ff9800", label: "Orange", rgb: [255, 152, 0] },
+  { hex: "#ffeb3b", label: "Yellow", rgb: [255, 235, 59] },
+  { hex: "#4caf50", label: "Green", rgb: [76, 175, 80] },
+  { hex: "#00bcd4", label: "Cyan", rgb: [0, 188, 212] },
+  { hex: "#2196f3", label: "Blue", rgb: [33, 150, 243] },
+  { hex: "#9c27b0", label: "Purple", rgb: [156, 39, 176] },
+  { hex: "#e91e63", label: "Pink", rgb: [233, 30, 99] },
+  { hex: "#ffffff", label: "White", rgb: [255, 255, 255] },
+  { hex: "#ffe0b2", label: "Warm", rgb: [255, 224, 178] }
+], yi = [
+  { k: 2200, label: "2200K", rgb: ee(2200) },
+  { k: 2700, label: "2700K", rgb: ee(2700) },
+  { k: 3e3, label: "3000K", rgb: ee(3e3) },
+  { k: 4e3, label: "4000K", rgb: ee(4e3) },
+  { k: 5e3, label: "5000K", rgb: ee(5e3) },
+  { k: 6500, label: "6500K", rgb: ee(6500) }
+], xi = /* @__PURE__ */ new Set(["hs", "xy", "rgb", "rgbw", "rgbww"]), Ht = class Ht {
+  /**
+   * Determine whether an entity is currently in an active state.
+   */
+  static isEntityActive(e) {
+    return e ? hi.has(e.state) : !1;
+  }
+  /**
+   * Extract clean domain from entity ID.
+   */
+  static getDomain(e) {
+    return !e || typeof e != "string" ? "" : e.split(".")[0] || "";
+  }
+  /**
+   * Clean redundant domain words from friendly names (e.g. "Living Room Motion" -> "Living Room").
+   */
+  static getCleanName(e, t, r) {
+    if (r && r.trim())
+      return r.trim();
+    const i = t?.attributes?.friendly_name;
+    if (!i)
+      return e ? e.split(".")[1]?.replace(/_/g, " ") || e : "";
+    if (this._nameCache.has(i))
+      return this._nameCache.get(i);
+    let a = i.replace(/\b(Motion Sensor|Motion Detector|Motion|Opening|Contact Sensor|Contact|Door Sensor|Door Lock|Lock|Smart Plug Dimmer|Smart Plug|Dimmer|Light Switch|Switch)\b/gi, "").replace(/\s+/g, " ").trim();
+    return a || (a = i), this._nameCache.set(i, a), a;
+  }
+  /**
+   * Resolve live light color from state attributes (prioritizing RGB / HS over color temp).
+   */
+  static getLightLiveColor(e) {
+    if (!e || !e.attributes || e.state !== void 0 && e.state !== "on") return null;
+    const t = e.attributes;
+    if (t.color_mode === "color_temp") {
+      const i = t.color_temp_kelvin ?? (t.color_temp ? Math.round(1e6 / t.color_temp) : 3e3), [a, o, n] = ee(i);
+      return `rgb(${a}, ${o}, ${n})`;
+    }
+    if (Array.isArray(t.rgb_color) && t.rgb_color.length >= 3)
+      return `rgb(${t.rgb_color[0]}, ${t.rgb_color[1]}, ${t.rgb_color[2]})`;
+    if (Array.isArray(t.hs_color) && t.hs_color.length >= 2) {
+      const [i, a, o] = kt(t.hs_color[0], t.hs_color[1]);
+      return `rgb(${i}, ${a}, ${o})`;
+    }
+    if (Array.isArray(t.rgbw_color) && t.rgbw_color.length >= 3)
+      return `rgb(${t.rgbw_color[0]}, ${t.rgbw_color[1]}, ${t.rgbw_color[2]})`;
+    if (Array.isArray(t.rgbww_color) && t.rgbww_color.length >= 3)
+      return `rgb(${t.rgbww_color[0]}, ${t.rgbww_color[1]}, ${t.rgbww_color[2]})`;
+    if (t.color_temp_kelvin !== void 0 || t.color_temp !== void 0) {
+      const i = t.color_temp_kelvin ?? Math.round(1e6 / t.color_temp), [a, o, n] = ee(i);
+      return `rgb(${a}, ${o}, ${n})`;
+    }
+    return e.state === "on" ? "var(--state-light-active-color, rgb(255, 205, 120))" : null;
+  }
+  /**
+   * Alias for getLightLiveColor
+   */
+  static getLiveLightColor(e) {
+    return this.getLightLiveColor(e);
+  }
+  /**
+   * Get hex color code for the live state.
+   */
+  static getLiveHex(e) {
+    if (!e?.attributes || e.state !== "on") return "#ffffff";
+    const t = e.attributes;
+    if (Array.isArray(t.rgb_color) && t.rgb_color.length >= 3)
+      return nt(t.rgb_color);
+    if (Array.isArray(t.hs_color) && t.hs_color.length >= 2)
+      return nt(kt(t.hs_color[0], t.hs_color[1]));
+    if (t.color_temp_kelvin !== void 0 || t.color_temp !== void 0) {
+      const a = t.color_temp_kelvin ?? Math.round(1e6 / t.color_temp);
+      return nt(ee(a));
+    }
+    const r = this.getLightLiveColor(e);
+    if (!r) return "#ffffff";
+    const i = K(r);
+    return i ? nt(i) : "#ffffff";
+  }
+  /**
+   * Get live hue (0-360) for color wheel or hue slider.
+   */
+  static getLiveHue(e) {
+    if (!e) return 0;
+    if (Array.isArray(e.attributes?.hs_color) && e.attributes.hs_color.length >= 1)
+      return Math.round(e.attributes.hs_color[0]) % 360;
+    if (Array.isArray(e.attributes?.rgb_color) && e.attributes.rgb_color.length >= 3) {
+      const [t, r, i] = e.attributes.rgb_color;
+      return bi(t, r, i);
+    }
+    return 0;
+  }
+  /**
+   * Detect supported color and brightness modes for light entities.
+   */
+  static detectLightFeatures(e) {
+    const t = e?.attributes?.supported_color_modes;
+    let r = e?.attributes?.brightness !== void 0, i = !1, a = !1;
+    if (Array.isArray(t))
+      for (let o = 0; o < t.length; o++) {
+        const n = t[o];
+        n !== "onoff" && (r = !0), n === "color_temp" && (i = !0), xi.has(n) && (a = !0);
+      }
+    return { supportsBrightness: r, supportsColorTemp: i, supportsColor: a };
+  }
+  /**
+   * Determine the default active color for an entity based on its domain and state.
+   */
+  static getDefaultActiveColor(e, t, r = null) {
+    if (e === "climate") {
+      if (t?.state === "heat") return "var(--state-climate-heat-color, #ff7043)";
+      if (t?.state === "cool") return "var(--state-climate-cool-color, #42a5f5)";
+      if (t?.state === "dry") return "var(--state-climate-dry-color, #ab47bc)";
+      if (t?.state === "fan_only") return "var(--state-climate-fan_only-color, #26a69a)";
+    } else if (e === "light") {
+      if (r) return r;
+    } else if (e === "binary_sensor" || e === "lock" || e === "switch")
+      return "#d60000";
+    return "var(--primary-color)";
+  }
+  /**
+   * Determine the default inactive color for an entity based on its domain.
+   */
+  static getDefaultInactiveColor(e) {
+    return e === "light" ? "#000000" : e === "binary_sensor" || e === "lock" || e === "switch" ? "#03b500" : "var(--secondary-background-color, rgba(150, 150, 150, 0.2))";
+  }
 };
-const hr = [
+Ht._nameCache = /* @__PURE__ */ new Map();
+let te = Ht;
+class O {
+  /**
+   * Render a generic slider container with support for Google, Full, and Compact themes.
+   */
+  static renderGenericSlider(e, t, r, i, a, o, n, d, h, u, s, f, p, v, m = "", b = "", l, _ = "") {
+    const g = e.slider_style === "google", y = g && e.show_slider_percent !== !1 || e.show_slider_percent === !0, $ = v ? v(n, d) : `${d}%`, x = l !== void 0 ? l : $, k = e.slider_stepped_movement === !1 ? "any" : o, T = t !== "color_temp" && t !== "color_hue", M = e.slider_style === "full", C = T && M ? "main-slider-full" : "";
+    let N = _;
+    if (T && M) {
+      const P = Number(e.slider_start_offset) || 0, F = Number(e.slider_end_offset) || 0;
+      N = `left: ${P}px !important; right: ${F}px !important; width: calc(100% - ${P + F}px) !important;`;
+    }
+    return S`
+      <div class="slider-container ${m} ${C} ${g ? "slider-google-wrap" : ""}" style="${N} ${b}">
+        <input type="range" min=${i} max=${a} step=${k} .value=${n}
+               aria-label="${r}"
+               style="--slider-pct: ${d}%;"
+               @pointerdown=${f.onPointerDown}
+               @pointermove=${f.onPointerMove}
+               @pointerup=${f.onPointerUp}
+               @pointercancel=${f.onPointerCancel}
+               @input=${(P) => f.onSliderInput(P, t, h, u, s, p, v)}
+               @change=${(P) => f.onSliderChange(P, h, u, s)} />
+        ${y && x ? S`<span class="slider-percent-badge">${x}</span>` : w}
+      </div>
+    `;
+  }
+  /**
+   * Render decay / cooldown progress bar slider.
+   */
+  static renderDecaySlider(e, t = "") {
+    return !e.enabled || !e.activeFade ? S`` : S`
+      <div class="slider-container decay-slider-container" style="${t}">
+        <div class="decay-slider-track" style="--decay-pct: ${e.progressPct}%; --decay-color: ${e.currentColor};">
+          <div class="decay-slider-fill"></div>
+        </div>
+        <span class="decay-slider-badge">${e.stageLabel}</span>
+      </div>
+    `;
+  }
+  /**
+   * Render light brightness slider.
+   */
+  static renderLightSlider(e, t, r, i = "") {
+    const a = te.isEntityActive(t), o = t.attributes.brightness ?? 0, n = Math.max(0, Math.min(100, Math.round(o / 255 * 100))), d = te.getLightLiveColor(t), h = (e.use_light_color !== !1 || !e.slider_color) && d ? `--slider-color: ${d};` : "";
+    return this.renderGenericSlider(
+      e,
+      "brightness",
+      "Brightness",
+      0,
+      255,
+      1,
+      o,
+      n,
+      "light",
+      "turn_on",
+      (u) => ({ brightness: u }),
+      r,
+      (u) => Math.round(u / 255 * 100),
+      (u, s) => !a || s <= 0 ? "" : `${s}%`,
+      "",
+      h,
+      void 0,
+      i
+    );
+  }
+  /**
+   * Render color temperature slider or chip presets.
+   */
+  static renderColorTempSlider(e, t, r, i = "") {
+    const a = e.color_temp_type || "gradient", o = t.attributes.color_temp_kelvin !== void 0 || t.attributes.min_color_temp_kelvin !== void 0 || t.attributes.max_color_temp_kelvin !== void 0, n = o ? t.attributes.min_color_temp_kelvin || 2e3 : t.attributes.min_mireds || 153, d = o ? t.attributes.max_color_temp_kelvin || 6500 : t.attributes.max_mireds || 500, h = o ? t.attributes.color_temp_kelvin || 3e3 : t.attributes.color_temp || 300, u = d - n, s = u > 0 ? Math.max(0, Math.min(100, Math.round((h - n) / u * 100))) : 0, f = o ? "color_temp_kelvin" : "color_temp", p = a === "google" || a === "gradient" && e.slider_style === "google", v = p ? 42 : a === "thin" ? 6 : 12, m = p ? 21 : a === "thin" ? 3 : 6, b = e.color_temp_height !== void 0 ? e.color_temp_height : e.slider_height ?? v, l = e.color_temp_border_radius !== void 0 ? e.color_temp_border_radius : e.slider_border_radius ?? m, _ = o ? `${h} K` : `${h} mireds`;
+    if (a === "presets") {
+      const g = Number(e.color_temp_start_offset) || 0, y = Number(e.color_temp_end_offset) || 0, $ = [
+        g ? `margin-left: ${g}px;` : "",
+        y ? `margin-right: ${y}px;` : ""
+      ].filter(Boolean).join(" ");
+      return S`
+        <div class="presets-row" style="display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; ${$}">
+          ${yi.map((x) => {
+        const [k, T, M] = x.rgb, C = Math.abs(h - x.k) < 200, N = () => {
+          r.forwardHaptic && r.forwardHaptic("light"), r.callService("light", "turn_on", { entity_id: e.entity, [f]: x.k });
+        };
+        return S`
+              <button 
+                type="button"
+                role="button"
+                aria-label="Color temperature preset: ${x.label}"
+                tabindex="0"
+                class="temp-preset-chip"
+                style="flex: 1; min-width: 48px; height: ${b}px; border-radius: ${l}px; border: ${C ? "2px solid #ffffff" : "1px solid rgba(150, 150, 150, 0.3)"}; background: rgba(${k}, ${T}, ${M}, 0.2); color: var(--primary-text-color); font-size: 11px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; box-shadow: ${C ? "0 0 8px rgba(" + k + "," + T + "," + M + ", 0.8)" : "none"};"
+                @keydown=${(P) => {
+          (P.key === "Enter" || P.key === " ") && (P.preventDefault(), P.stopPropagation(), N());
+        }}
+                @click=${(P) => {
+          P.stopPropagation(), N();
+        }}>
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: rgb(${k}, ${T}, ${M}); display: inline-block;"></span>
+                ${x.label}
+              </button>
+            `;
+      })}
+        </div>
+      `;
+    }
+    return this.renderGenericSlider(
+      e,
+      "color_temp",
+      "Color Temperature",
+      n,
+      d,
+      1,
+      h,
+      s,
+      "light",
+      "turn_on",
+      (g) => ({ [f]: g }),
+      r,
+      (g) => u > 0 ? Math.round((g - n) / u * 100) : 0,
+      (g) => o ? `${g} K` : `${g} mireds`,
+      `color-temp ${o ? "kelvin" : "mireds"} ${p ? "slider-google-wrap" : ""}`,
+      `--ag-slider-height: ${b}px; --ag-slider-radius: ${l}px;`,
+      _,
+      i
+    );
+  }
+  /**
+   * Render color hue slider, preset palette swatches, or wheel picker.
+   */
+  static renderColorSlider(e, t, r, i = "") {
+    const a = e.color_picker_type || "slider";
+    if (a === "wheel")
+      return this.renderColorPicker(e, t, r);
+    if (a === "swatches") {
+      const p = te.getLiveHex(t).toLowerCase(), v = e.color_slider_height !== void 0 ? e.color_slider_height : 32, m = e.color_slider_border_radius !== void 0 ? e.color_slider_border_radius : 8, b = Number(e.color_slider_start_offset) || 0, l = Number(e.color_slider_end_offset) || 0, _ = [
+        b ? `margin-left: ${b}px;` : "",
+        l ? `margin-right: ${l}px;` : ""
+      ].filter(Boolean).join(" ");
+      return S`
+        <div class="swatches-palette-row" style="display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; ${_}">
+          ${vi.map((g) => {
+        const y = p === g.hex.toLowerCase(), $ = () => {
+          r.forwardHaptic && r.forwardHaptic("light"), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: g.rgb });
+        };
+        return S`
+              <button 
+                type="button"
+                role="button"
+                aria-label="Color preset: ${g.label}"
+                tabindex="0"
+                class="color-swatch-chip"
+                title="${g.label}"
+                style="flex: 1; min-width: 28px; height: ${v}px; border-radius: ${m}px; background: ${g.hex}; border: ${y ? "2px solid #ffffff" : "1px solid rgba(0,0,0,0.2)"}; cursor: pointer; box-shadow: ${y ? "0 0 10px " + g.hex : "0 1px 3px rgba(0,0,0,0.3)"}; transition: transform 0.15s ease;"
+                @keydown=${(x) => {
+          (x.key === "Enter" || x.key === " ") && (x.preventDefault(), x.stopPropagation(), $());
+        }}
+                @click=${(x) => {
+          x.stopPropagation(), $();
+        }}>
+              </button>
+            `;
+      })}
+        </div>
+      `;
+    }
+    const o = e.slider_style === "google", n = e.color_slider_height !== void 0 ? e.color_slider_height : e.slider_height ?? (o ? 42 : 36), d = e.color_slider_border_radius !== void 0 ? e.color_slider_border_radius : e.slider_border_radius ?? (o ? 21 : 8), h = te.getLiveHue(t), u = `hsl(${h}, 100%, 50%)`, s = Math.round(h / 360 * 100);
+    let f;
+    return e.color_swatch_presets !== !1 && (f = S`
+        <div class="color-swatch-chips">
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Red Color" style="background: #f44336;" @click=${(p) => {
+      p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [244, 67, 54] });
+    }} @keydown=${(p) => {
+      (p.key === "Enter" || p.key === " ") && (p.preventDefault(), p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [244, 67, 54] }));
+    }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Orange Color" style="background: #ff9800;" @click=${(p) => {
+      p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [255, 152, 0] });
+    }} @keydown=${(p) => {
+      (p.key === "Enter" || p.key === " ") && (p.preventDefault(), p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [255, 152, 0] }));
+    }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Yellow Color" style="background: #ffeb3b;" @click=${(p) => {
+      p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [255, 235, 59] });
+    }} @keydown=${(p) => {
+      (p.key === "Enter" || p.key === " ") && (p.preventDefault(), p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [255, 235, 59] }));
+    }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Green Color" style="background: #4caf50;" @click=${(p) => {
+      p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [76, 175, 80] });
+    }} @keydown=${(p) => {
+      (p.key === "Enter" || p.key === " ") && (p.preventDefault(), p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [76, 175, 80] }));
+    }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Cyan Color" style="background: #00bcd4;" @click=${(p) => {
+      p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [0, 188, 212] });
+    }} @keydown=${(p) => {
+      (p.key === "Enter" || p.key === " ") && (p.preventDefault(), p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [0, 188, 212] }));
+    }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Blue Color" style="background: #2196f3;" @click=${(p) => {
+      p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [33, 150, 243] });
+    }} @keydown=${(p) => {
+      (p.key === "Enter" || p.key === " ") && (p.preventDefault(), p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [33, 150, 243] }));
+    }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Purple Color" style="background: #9c27b0;" @click=${(p) => {
+      p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [156, 39, 176] });
+    }} @keydown=${(p) => {
+      (p.key === "Enter" || p.key === " ") && (p.preventDefault(), p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [156, 39, 176] }));
+    }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Pink Color" style="background: #e91e63;" @click=${(p) => {
+      p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [233, 30, 99] });
+    }} @keydown=${(p) => {
+      (p.key === "Enter" || p.key === " ") && (p.preventDefault(), p.stopPropagation(), r.callService("light", "turn_on", { entity_id: e.entity, rgb_color: [233, 30, 99] }));
+    }}></span>
+        </div>
+      `), this.renderGenericSlider(
+      e,
+      "color_hue",
+      "Light Color Hue",
+      0,
+      360,
+      1,
+      h,
+      s,
+      "light",
+      "turn_on",
+      (p) => {
+        const [v, m, b] = kt(p, 100);
+        return { rgb_color: [v, m, b] };
+      },
+      r,
+      (p) => Math.round(p / 360 * 100),
+      (p) => `${p}°`,
+      `color-hue ${o ? "slider-google-wrap" : ""}`,
+      `--ag-slider-height: ${n}px; --ag-slider-radius: ${d}px; --color-hue-val: ${u};`,
+      f,
+      i
+    );
+  }
+  /**
+   * Render HTML color picker.
+   */
+  static renderColorPicker(e, t, r) {
+    const i = te.getLiveHex(t), a = e.color_slider_height !== void 0 ? e.color_slider_height : e.slider_height ?? 36, o = e.color_slider_border_radius !== void 0 ? e.color_slider_border_radius : e.slider_border_radius ?? 8;
+    return S`
+      <div class="color-picker" title="Adjust Light Color" style="height: ${a}px; border-radius: ${o}px;">
+        <input type="color" 
+               .value=${i} 
+               @input=${(n) => r.onColorInput(n, !0)}
+               @change=${(n) => r.onColorInput(n, !1)} />
+        <span class="color-label">Color (${i})</span>
+      </div>
+    `;
+  }
+  /**
+   * Render cover position slider.
+   */
+  static renderCoverSlider(e, t, r, i = "") {
+    const a = t.attributes.current_position ?? (t.state === "open" || t.state === "opening" ? 100 : 0);
+    return this.renderGenericSlider(
+      e,
+      "cover",
+      "Cover Position",
+      0,
+      100,
+      1,
+      a,
+      a,
+      "cover",
+      "set_cover_position",
+      (o) => ({ position: o }),
+      r,
+      (o) => o,
+      (o, n) => `${n}%`,
+      "",
+      "",
+      void 0,
+      i
+    );
+  }
+  /**
+   * Render fan speed percentage slider.
+   */
+  static renderFanSlider(e, t, r, i = "") {
+    const a = t.attributes.percentage ?? 0, o = t.attributes.percentage_step ?? 1;
+    return this.renderGenericSlider(
+      e,
+      "fan",
+      "Fan Speed",
+      0,
+      100,
+      o,
+      a,
+      a,
+      "fan",
+      "set_percentage",
+      (n) => {
+        const d = o > 1 ? Math.round(n / o) * o : n;
+        return { percentage: Math.min(100, Math.max(0, d)) };
+      },
+      r,
+      (n) => n,
+      (n, d) => `${d}%`,
+      "",
+      "",
+      void 0,
+      i
+    );
+  }
+  /**
+   * Render media volume slider.
+   */
+  static renderMediaSlider(e, t, r, i = "") {
+    const a = t.attributes.is_volume_muted === !0, o = a ? 0 : Math.round((t.attributes.volume_level ?? 0) * 100), n = a ? "Muted (0%)" : void 0;
+    return this.renderGenericSlider(
+      e,
+      "media",
+      "Volume",
+      0,
+      100,
+      1,
+      o,
+      o,
+      "media_player",
+      "volume_set",
+      (d) => ({ volume_level: d / 100 }),
+      r,
+      (d) => d,
+      (d, h) => a ? "Muted" : `${h}%`,
+      "media",
+      "",
+      n,
+      i
+    );
+  }
+  /**
+   * Render number domain slider.
+   */
+  static renderNumberSlider(e, t, r, i = "") {
+    const a = Number(t.attributes.min ?? 0);
+    let o = Number(t.attributes.max ?? 100);
+    a >= o && (o = a + 100);
+    const n = Number(t.attributes.step ?? 1), d = Number(t.state), h = isNaN(d) ? a : d, u = o - a, s = u > 0 ? Math.max(0, Math.min(100, Math.round((h - a) / u * 100))) : 0, f = (e.entity || "number").split(".")[0], p = t.attributes.unit_of_measurement ? ` ${t.attributes.unit_of_measurement}` : "", v = n.toString(), m = v.includes(".") ? v.split(".")[1].length : 0;
+    return this.renderGenericSlider(
+      e,
+      "number",
+      "Value",
+      a,
+      o,
+      n,
+      h,
+      s,
+      f,
+      "set_value",
+      (b) => ({ value: m > 0 ? Number(b.toFixed(m)) : Math.round(b) }),
+      r,
+      (b) => u > 0 ? Math.round((b - a) / u * 100) : 0,
+      (b) => `${m > 0 ? Number(b).toFixed(m) : Math.round(Number(b))}${p}`,
+      "",
+      "",
+      void 0,
+      i
+    );
+  }
+  /**
+   * Render climate temperature slider.
+   */
+  static renderClimateSlider(e, t, r, i, a = "") {
+    const o = r?.config?.unit_system?.temperature === "°F" || r?.config?.unit_system?.temperature === "F", n = o ? "°F" : "°C", d = o ? 60 : 16, h = o ? 85 : 30, u = t.attributes.min_temp ?? d, s = t.attributes.max_temp ?? h, f = t.attributes.target_temp_step ?? t.attributes.target_temperature_step ?? (o ? 1 : 0.5), p = t.attributes.target_temp_low !== void 0 && t.attributes.target_temp_high !== void 0, v = t.attributes.temperature ?? t.attributes.target_temp_low ?? t.attributes.target_temp_high ?? u, m = s - u, b = m > 0 ? Math.max(0, Math.min(100, Math.round((v - u) / m * 100))) : 0;
+    return this.renderGenericSlider(
+      e,
+      "climate",
+      "Temperature",
+      u,
+      s,
+      f,
+      v,
+      b,
+      "climate",
+      "set_temperature",
+      (l) => p ? { target_temp_low: l, target_temp_high: Math.min(s, l + (o ? 4 : 2)) } : { temperature: l },
+      i,
+      (l) => m > 0 ? Math.round((l - u) / m * 100) : 0,
+      (l) => `${l}${n}`,
+      "climate-temp",
+      "",
+      `${v}${n}`,
+      a
+    );
+  }
+  /**
+   * Render humidifier slider.
+   */
+  static renderHumidifierSlider(e, t, r, i = "") {
+    const a = t.attributes?.min_humidity ?? 0, o = t.attributes?.max_humidity ?? 100, n = t.attributes?.humidity ?? t.attributes?.target_humidity ?? a, d = o - a, h = d > 0 ? Math.max(0, Math.min(100, Math.round((n - a) / d * 100))) : 0;
+    return this.renderGenericSlider(
+      e,
+      "humidifier",
+      "Humidity",
+      a,
+      o,
+      1,
+      n,
+      h,
+      "humidifier",
+      "set_humidity",
+      (u) => ({ humidity: u }),
+      r,
+      (u) => d > 0 ? Math.round((u - a) / d * 100) : 0,
+      (u, s) => `${s}%`,
+      "",
+      "",
+      void 0,
+      i
+    );
+  }
+  /**
+   * Render compact sub-slider inside sub-button row.
+   */
+  static renderSubSlider(e, t, r, i, a, o, n, d) {
+    const h = i || t.states[e.entity || ""], u = r || e.entity || "", s = h?.attributes?.volume_level !== void 0 || h?.entity_id?.startsWith("media_player."), f = h?.attributes?.percentage !== void 0 || h?.entity_id?.startsWith("fan."), p = h?.attributes?.current_position !== void 0 || h?.entity_id?.startsWith("cover.");
+    let v = 0, m = 0, b = 255, l = "1", _ = "turn_on", g = "light", y = "brightness";
+    s ? (v = h?.attributes?.volume_level ?? 0, b = 1, l = "0.01", _ = "set_volume_level", g = "media_player", y = "volume_level") : f ? (v = h?.attributes?.percentage ?? 0, b = 100, l = "1", _ = "set_percentage", g = "fan", y = "percentage") : p ? (v = h?.attributes?.current_position ?? 0, b = 100, l = "1", _ = "set_cover_position", g = "cover", y = "position") : v = h?.attributes?.brightness ?? 0;
+    const $ = Math.round(b === 1 ? v * 100 : b === 100 ? v : v / 255 * 100);
+    return a === "slider" ? S`
+        <div class="sub-button-slider-container ${n}" style="${o}" title="Level: ${$}%">
+          <input type="range" 
+                 min="${m}" 
+                 max=${b} 
+                 step=${l} 
+                 .value=${v}
+                 @pointerdown=${(x) => x.stopPropagation()}
+                 @input=${(x) => {
+      x.stopPropagation();
+      const k = parseFloat(x.target.value), T = Math.round(b === 1 ? k * 100 : b === 100 ? k : k / 255 * 100), M = x.target.closest(".sub-button-slider-container");
+      M && M.style.setProperty("--sub-slider-pct", `${T}%`), d(`sub_${u}`, () => {
+        t.callService(g, _, { entity_id: u, [y]: k });
+      }, 50);
+    }}
+                 @change=${(x) => {
+      x.stopPropagation();
+      const k = parseFloat(x.target.value);
+      t.callService(g, _, { entity_id: u, [y]: k });
+    }}
+                 style="--sub-slider-pct: ${$}%;" />
+        </div>
+      ` : S`
+      <div class="sub-button-group-updown" style="${o}">
+        <button type="button" class="sub-button ${n}" title="Decrease Level"
+                @click=${(x) => {
+      x.stopPropagation();
+      const T = Math.max(m, v - (b === 1 ? 0.05 : b === 100 ? 5 : 25));
+      t.callService(g, _, { entity_id: u, [y]: T });
+    }}>
+          <ha-icon icon="mdi:chevron-down"></ha-icon>
+        </button>
+        <span class="sub-button-updown-val">${$}%</span>
+        <button type="button" class="sub-button ${n}" title="Increase Level"
+                @click=${(x) => {
+      x.stopPropagation();
+      const T = Math.min(b, v + (b === 1 ? 0.05 : b === 100 ? 5 : 25));
+      t.callService(g, _, { entity_id: u, [y]: T });
+    }}>
+          <ha-icon icon="mdi:chevron-up"></ha-icon>
+        </button>
+      </div>
+    `;
+  }
+  /**
+   * Render sub color picker.
+   */
+  static renderSubColorPicker(e, t, r, i, a, o, n, d) {
+    const h = r || e.states[t || ""], u = t || h?.entity_id, s = te.getLiveHex(h);
+    return S`
+      <div class="sub-button sub-button-color-picker ${a}" style="${i}" title="Color (${s})">
+        <input type="color" 
+               .value=${s} 
+               @click=${(f) => f.stopPropagation()}
+               @input=${(f) => o.onColorInput(f, !0, u, `sub_color_${u}`)}
+               @change=${(f) => o.onColorInput(f, !1, u, `sub_color_${u}`)} />
+        <ha-icon icon="mdi:palette" style="color: ${s};"></ha-icon>
+        ${n ? S`<span class="sub-button-label" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">${n}</span>` : w}
+        ${d ? S`<span class="sub-button-state" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">${d}</span>` : w}
+      </div>
+    `;
+  }
+}
+var wi = Object.defineProperty, Lt = (c, e, t, r) => {
+  for (var i = void 0, a = c.length - 1, o; a >= 0; a--)
+    (o = c[a]) && (i = o(e, t, i) || i);
+  return i && wi(e, t, i), i;
+};
+const Si = [
   { name: "entity", selector: { entity: {} } },
   { name: "name", selector: { text: {} } },
   { name: "visibility_state", selector: { select: { options: [
@@ -1322,7 +3817,7 @@ const hr = [
   { name: "show_state", selector: { boolean: {} } },
   { name: "fill_container", selector: { boolean: {} } },
   { name: "overflow_hidden", selector: { boolean: {} } }
-], _r = [
+], $i = [
   { name: "theme_preset", selector: { select: { options: [
     { value: "default", label: "Default (Card Colors)" },
     { value: "glassmorphism", label: "Frosted Glass (Glassmorphism)" },
@@ -1395,7 +3890,7 @@ const hr = [
   { name: "fade_stage_3_duration", selector: { number: { min: 0, max: 7200, mode: "slider", unit_of_measurement: "sec", step: 30 } } },
   { name: "fade_stage_3_pickup", selector: { boolean: {} } },
   { name: "fade_stage_3_color", selector: { color_rgb: {} } }
-], pr = [
+], Ci = [
   { name: "use_light_color", label: "Dynamic Light Color Accent (Mushroom/Bubble Style)", selector: { boolean: {} } },
   { name: "haptic_feedback", label: "Haptic Feedback Vibrations (Mobile / Companion App)", selector: { boolean: {} } },
   { name: "haptic_type", label: "Haptic Vibration Intensity / Pattern", selector: { select: { options: [
@@ -1461,7 +3956,7 @@ const hr = [
     { value: "hold", label: "Long Press / Hold Card (Recommended)" },
     { value: "double_tap", label: "Double Tap Card" }
   ] } } }
-], fr = [
+], ki = [
   { name: "card_padding", label: "Card Base Padding (All Sides px)", selector: { number: { min: 0, max: 64, mode: "slider" } } },
   { name: "card_padding_vertical", label: "Card Vertical Padding (Top/Bottom px)", selector: { number: { min: 0, max: 64, mode: "slider" } } },
   { name: "card_padding_horizontal", label: "Card Horizontal Padding (Left/Right px)", selector: { number: { min: 0, max: 64, mode: "slider" } } },
@@ -1516,7 +4011,7 @@ const hr = [
   { name: "secondary_text_offset_y", selector: { number: { min: -150, max: 250, mode: "slider" } } },
   { name: "features_offset_x", selector: { number: { min: -150, max: 250, mode: "slider" } } },
   { name: "features_offset_y", selector: { number: { min: -150, max: 250, mode: "slider" } } }
-], gr = [
+], Ti = [
   { name: "text_color_mode", selector: { select: { options: [
     { value: "selected", label: "Fixed Selected Color (Default)" },
     { value: "inverse", label: "Inverse Dynamic Text (Blend Mode Difference)" },
@@ -1565,7 +4060,7 @@ const hr = [
   ] } } },
   { name: "letter_spacing", selector: { number: { min: -4, max: 16, mode: "slider", step: 0.5 } } },
   { name: "line_height", selector: { number: { min: 0.5, max: 3.5, mode: "slider", step: 0.05 } } }
-], ii = [
+], or = [
   { name: "sub_button_alignment", selector: { select: { options: [
     { value: "flex-end", label: "Right Aligned (Default)" },
     { value: "flex-start", label: "Left Aligned" },
@@ -1577,10 +4072,10 @@ const hr = [
   { name: "sub_button_padding", label: "Sub-Button Internal Padding (px)", selector: { number: { min: 0, max: 48, mode: "slider" } } },
   { name: "sub_button_container_padding", label: "Container Top Padding (px)", selector: { number: { min: 0, max: 48, mode: "slider" } } }
 ];
-function gt(s) {
+function mt(c) {
   return [
-    { name: `sub_button_${s}_entity`, selector: { entity: {} } },
-    { name: `sub_button_${s}_type`, selector: { select: { options: [
+    { name: `sub_button_${c}_entity`, selector: { entity: {} } },
+    { name: `sub_button_${c}_type`, selector: { select: { options: [
       { value: "button", label: "Standard Action Button (Default)" },
       { value: "play_pause", label: "Media: Play/Pause Dynamic Toggle" },
       { value: "next", label: "Media: Next Track" },
@@ -1647,50 +4142,50 @@ function gt(s) {
       { value: "color_picker", label: "Inline Control: Mini RGB Hue Slider" },
       { value: "brightness", label: "Inline Control: Direct Brightness Slider" }
     ] } } },
-    { name: `sub_button_${s}_icon`, selector: { icon: {} } },
-    { name: `sub_button_${s}_name`, selector: { text: {} } },
-    { name: `sub_button_${s}_show_state`, selector: { boolean: {} } },
-    { name: `sub_button_${s}_color`, selector: { color_rgb: {} } },
-    { name: `sub_button_${s}_show_background`, selector: { boolean: {} } },
-    { name: `sub_button_${s}_tap_action`, selector: { "ui-action": {} } },
-    { name: `sub_button_${s}_hold_action`, selector: { "ui-action": {} } },
-    { name: `sub_button_${s}_double_tap_action`, selector: { "ui-action": {} } }
+    { name: `sub_button_${c}_icon`, selector: { icon: {} } },
+    { name: `sub_button_${c}_name`, selector: { text: {} } },
+    { name: `sub_button_${c}_show_state`, selector: { boolean: {} } },
+    { name: `sub_button_${c}_color`, selector: { color_rgb: {} } },
+    { name: `sub_button_${c}_show_background`, selector: { boolean: {} } },
+    { name: `sub_button_${c}_tap_action`, selector: { "ui-action": {} } },
+    { name: `sub_button_${c}_hold_action`, selector: { "ui-action": {} } },
+    { name: `sub_button_${c}_double_tap_action`, selector: { "ui-action": {} } }
   ];
 }
-const mr = gt(1), br = gt(2), vr = gt(3), yr = gt(4), xr = [
+const Mi = mt(1), Ai = mt(2), Pi = mt(3), Ei = mt(4), Ni = [
   { name: "tap_action", selector: { "ui-action": {} } },
   { name: "hold_action", selector: { "ui-action": {} } },
   { name: "double_tap_action", selector: { "ui-action": {} } },
   { name: "custom_styles", selector: { text: { multiline: !0 } } }
 ];
-function B(s) {
-  if (!s) return;
-  if (Array.isArray(s)) {
-    const i = (r) => Math.round(Math.max(0, Math.min(255, r))).toString(16).padStart(2, "0");
-    return `#${i(s[0] ?? 0)}${i(s[1] ?? 0)}${i(s[2] ?? 0)}`;
+function B(c) {
+  if (!c) return;
+  if (Array.isArray(c)) {
+    const r = (i) => Math.round(Math.max(0, Math.min(255, i))).toString(16).padStart(2, "0");
+    return `#${r(c[0] ?? 0)}${r(c[1] ?? 0)}${r(c[2] ?? 0)}`;
   }
-  if (typeof s != "string") return;
-  if (s.startsWith("#")) return s;
-  const e = s.match(/rgba?\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+  if (typeof c != "string") return;
+  if (c.startsWith("#")) return c;
+  const e = c.match(/rgba?\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
   if (e) {
-    const i = (r) => Math.round(Math.max(0, Math.min(255, parseInt(r, 10)))).toString(16).padStart(2, "0");
-    return `#${i(e[1])}${i(e[2])}${i(e[3])}`;
+    const r = (i) => Math.round(Math.max(0, Math.min(255, parseInt(i, 10)))).toString(16).padStart(2, "0");
+    return `#${r(e[1])}${r(e[2])}${r(e[3])}`;
   }
-  const t = s.match(/^(\d+)\s*,\s*(\d+)\s*,\s*(\d+)$/);
+  const t = c.match(/^(\d+)\s*,\s*(\d+)\s*,\s*(\d+)$/);
   if (t) {
-    const i = (r) => Math.round(Math.max(0, Math.min(255, parseInt(r, 10)))).toString(16).padStart(2, "0");
-    return `#${i(t[1])}${i(t[2])}${i(t[3])}`;
+    const r = (i) => Math.round(Math.max(0, Math.min(255, parseInt(i, 10)))).toString(16).padStart(2, "0");
+    return `#${r(t[1])}${r(t[2])}${r(t[3])}`;
   }
-  return s;
+  return c;
 }
-function H(s) {
-  const e = B(s);
+function D(c) {
+  const e = B(c);
   if (!e || !e.startsWith("#") || e.length < 7) return;
-  const t = parseInt(e.slice(1, 3), 16), i = parseInt(e.slice(3, 5), 16), r = parseInt(e.slice(5, 7), 16);
-  if (!(isNaN(t) || isNaN(i) || isNaN(r)))
-    return [t, i, r];
+  const t = parseInt(e.slice(1, 3), 16), r = parseInt(e.slice(3, 5), 16), i = parseInt(e.slice(5, 7), 16);
+  if (!(isNaN(t) || isNaN(r) || isNaN(i)))
+    return [t, r, i];
 }
-const wr = {
+const Li = {
   entity: "Entity",
   name: "Name (Optional Override)",
   theme_preset: "Visual Design Theme Preset",
@@ -1860,7 +4355,7 @@ const wr = {
   sub_button_4_double_tap_action: "Double Tap Action",
   custom_styles: "Scoped Custom CSS Injection"
 };
-class it extends Oe {
+class ot extends Fe {
   constructor() {
     super(...arguments), this._openPanels = {
       core: !0,
@@ -1879,32 +4374,32 @@ class it extends Oe {
   setConfig(e) {
     const t = { ...e };
     if (t.bg_color) {
-      const i = typeof t.bg_color == "string" ? t.bg_color.match(/rgba\s*\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*([\d.]+)\s*\)/i) : null;
-      i && t.bg_opacity === void 0 && (t.bg_opacity = Math.round(parseFloat(i[1]) * 100)), t.bg_color = B(t.bg_color);
+      const r = typeof t.bg_color == "string" ? t.bg_color.match(/rgba\s*\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*([\d.]+)\s*\)/i) : null;
+      r && t.bg_opacity === void 0 && (t.bg_opacity = Math.round(parseFloat(r[1]) * 100)), t.bg_color = B(t.bg_color);
     }
     t.card_border_color && (t.card_border_color = B(t.card_border_color)), t.active_color && (t.active_color = B(t.active_color)), t.inactive_color && (t.inactive_color = B(t.inactive_color)), t.slider_color && (t.slider_color = B(t.slider_color)), t.slider_track_color && (t.slider_track_color = B(t.slider_track_color)), t.text_color_primary && (t.text_color_primary = B(t.text_color_primary)), t.text_color_secondary && (t.text_color_secondary = B(t.text_color_secondary)), t.sub_button_1_color && (t.sub_button_1_color = B(t.sub_button_1_color)), t.sub_button_2_color && (t.sub_button_2_color = B(t.sub_button_2_color)), t.sub_button_3_color && (t.sub_button_3_color = B(t.sub_button_3_color)), t.sub_button_4_color && (t.sub_button_4_color = B(t.sub_button_4_color)), this._config = {
-      ...kt,
+      ...$t,
       ...t
     };
   }
   _computeLabel(e) {
-    return wr[e.name] || e.name;
+    return Li[e.name] || e.name;
   }
   _transformConfigForForm() {
     const e = { ...this._config };
-    return e.bg_color = H(e.bg_color), e.card_border_color = H(e.card_border_color), e.active_color = H(e.active_color), e.inactive_color = H(e.inactive_color), e.slider_color = H(e.slider_color), e.slider_track_color = H(e.slider_track_color), e.text_color_primary = H(e.text_color_primary), e.text_color_secondary = H(e.text_color_secondary), e.sub_button_1_color = H(e.sub_button_1_color), e.sub_button_2_color = H(e.sub_button_2_color), e.sub_button_3_color = H(e.sub_button_3_color), e.sub_button_4_color = H(e.sub_button_4_color), e.fade_stage_1_color = H(e.fade_stage_1_color), e.fade_stage_2_color = H(e.fade_stage_2_color), e.fade_stage_3_color = H(e.fade_stage_3_color), e;
+    return e.bg_color = D(e.bg_color), e.card_border_color = D(e.card_border_color), e.active_color = D(e.active_color), e.inactive_color = D(e.inactive_color), e.slider_color = D(e.slider_color), e.slider_track_color = D(e.slider_track_color), e.text_color_primary = D(e.text_color_primary), e.text_color_secondary = D(e.text_color_secondary), e.sub_button_1_color = D(e.sub_button_1_color), e.sub_button_2_color = D(e.sub_button_2_color), e.sub_button_3_color = D(e.sub_button_3_color), e.sub_button_4_color = D(e.sub_button_4_color), e.fade_stage_1_color = D(e.fade_stage_1_color), e.fade_stage_2_color = D(e.fade_stage_2_color), e.fade_stage_3_color = D(e.fade_stage_3_color), e;
   }
   _valueChanged(e, t) {
-    const i = e.detail.value, r = { ...this._config };
+    const r = e.detail.value, i = { ...this._config };
     if (t) {
-      for (const o of t)
-        if (o.name in i) {
-          const a = i[o.name];
-          Array.isArray(a) && a.length === 3 && a.every((l) => typeof l == "number") ? r[o.name] = `rgb(${a[0]}, ${a[1]}, ${a[2]})` : r[o.name] = a;
+      for (const a of t)
+        if (a.name in r) {
+          const o = r[a.name];
+          Array.isArray(o) && o.length === 3 && o.every((n) => typeof n == "number") ? i[a.name] = `rgb(${o[0]}, ${o[1]}, ${o[2]})` : i[a.name] = o;
         }
     } else
-      Object.assign(r, i);
-    this._config = r, tt(this, "config-changed", { config: this._config });
+      Object.assign(i, r);
+    this._config = i, it(this, "config-changed", { config: this._config });
   }
   _togglePanel(e) {
     this._openPanels = {
@@ -1912,113 +4407,113 @@ class it extends Oe {
       [e]: !this._openPanels[e]
     }, this.requestUpdate();
   }
-  _renderSection(e, t, i, r, o) {
-    const a = !!this._openPanels[e];
-    return C`
-      <div class="custom-panel ${a ? "open" : ""}">
+  _renderSection(e, t, r, i, a) {
+    const o = !!this._openPanels[e];
+    return S`
+      <div class="custom-panel ${o ? "open" : ""}">
         <div class="panel-header" @click=${() => this._togglePanel(e)}>
           <div class="header-left">
             <span class="header-icon">${t}</span>
-            <span class="header-title">${i}</span>
+            <span class="header-title">${r}</span>
           </div>
-          <ha-icon class="chevron-icon ${a ? "rotated" : ""}" icon="mdi:chevron-down"></ha-icon>
+          <ha-icon class="chevron-icon ${o ? "rotated" : ""}" icon="mdi:chevron-down"></ha-icon>
         </div>
-        ${a ? C`
+        ${o ? S`
           <div class="panel-body">
             <ha-form
               .hass=${this.hass}
-              .data=${o}
-              .schema=${r}
+              .data=${a}
+              .schema=${i}
               .computeLabel=${this._computeLabel}
-              @value-changed=${(l) => this._valueChanged(l, r)}
+              @value-changed=${(n) => this._valueChanged(n, i)}
             ></ha-form>
           </div>
-        ` : S}
+        ` : w}
       </div>
     `;
   }
-  _renderSubButtonPanel(e, t, i, r) {
-    const o = `sub${e}`, a = !!this._openPanels[o];
-    return C`
-      <div class="sub-nested-panel ${a ? "open" : ""}">
-        <div class="sub-panel-header" @click=${() => this._togglePanel(o)}>
+  _renderSubButtonPanel(e, t, r, i) {
+    const a = `sub${e}`, o = !!this._openPanels[a];
+    return S`
+      <div class="sub-nested-panel ${o ? "open" : ""}">
+        <div class="sub-panel-header" @click=${() => this._togglePanel(a)}>
           <div class="header-left">
             <span class="sub-dot ${t ? "active" : ""}"></span>
             <span class="sub-title">Sub-Button ${e} ${t ? `(${t})` : "• Inactive"}</span>
           </div>
-          <ha-icon class="chevron-icon ${a ? "rotated" : ""}" icon="mdi:chevron-down"></ha-icon>
+          <ha-icon class="chevron-icon ${o ? "rotated" : ""}" icon="mdi:chevron-down"></ha-icon>
         </div>
-        ${a ? C`
+        ${o ? S`
           <div class="sub-panel-body">
             <ha-form
               .hass=${this.hass}
-              .data=${r}
-              .schema=${i}
+              .data=${i}
+              .schema=${r}
               .computeLabel=${this._computeLabel}
-              @value-changed=${(l) => this._valueChanged(l, i)}
+              @value-changed=${(n) => this._valueChanged(n, r)}
             ></ha-form>
           </div>
-        ` : S}
+        ` : w}
       </div>
     `;
   }
   render() {
-    if (!this.hass || !this._config) return C``;
-    const e = this._transformConfigForForm(), t = this._config?.sub_button_1_entity || "", i = this._config?.sub_button_2_entity || "", r = this._config?.sub_button_3_entity || "", o = this._config?.sub_button_4_entity || "", a = !!this._openPanels.sub_buttons;
-    return C`
+    if (!this.hass || !this._config) return S``;
+    const e = this._transformConfigForForm(), t = this._config?.sub_button_1_entity || "", r = this._config?.sub_button_2_entity || "", i = this._config?.sub_button_3_entity || "", a = this._config?.sub_button_4_entity || "", o = !!this._openPanels.sub_buttons;
+    return S`
       <div class="editor-container">
         <!-- 1. CORE & LAYOUT -->
-        ${this._renderSection("core", "📦", "Core & Layout", hr, e)}
+        ${this._renderSection("core", "📦", "Core & Layout", Si, e)}
 
         <!-- 2. APPEARANCE & THEMING -->
-        ${this._renderSection("appearance", "🎨", "Appearance & Theming", _r, e)}
+        ${this._renderSection("appearance", "🎨", "Appearance & Theming", $i, e)}
 
         <!-- 3. SLIDERS & CONTROLS -->
-        ${this._renderSection("controls", "🎛️", "Sliders & Interactive Controls", pr, e)}
+        ${this._renderSection("controls", "🎛️", "Sliders & Interactive Controls", Ci, e)}
 
         <!-- 4. SPACING, PADDING & SIZING -->
-        ${this._renderSection("spacing", "📏", "Spacing, Padding & Sizing", fr, e)}
+        ${this._renderSection("spacing", "📏", "Spacing, Padding & Sizing", ki, e)}
 
         <!-- 5. TYPOGRAPHY & LIVE SCROLLING -->
-        ${this._renderSection("typography", "✍️", "Typography & Live Scrolling", gr, e)}
+        ${this._renderSection("typography", "✍️", "Typography & Live Scrolling", Ti, e)}
 
         <!-- 6. CONSOLIDATED SUB-BUTTONS (1-4) -->
-        <div class="custom-panel ${a ? "open" : ""}">
+        <div class="custom-panel ${o ? "open" : ""}">
           <div class="panel-header" @click=${() => this._togglePanel("sub_buttons")}>
             <div class="header-left">
               <span class="header-icon">🔘</span>
               <span class="header-title">Sub-Buttons (1 – 4)</span>
             </div>
-            <ha-icon class="chevron-icon ${a ? "rotated" : ""}" icon="mdi:chevron-down"></ha-icon>
+            <ha-icon class="chevron-icon ${o ? "rotated" : ""}" icon="mdi:chevron-down"></ha-icon>
           </div>
-          ${a ? C`
+          ${o ? S`
             <div class="panel-body sub-buttons-master">
               <div class="section-subtitle">Global Sub-Button Layout</div>
               <ha-form
                 .hass=${this.hass}
                 .data=${e}
-                .schema=${ii}
+                .schema=${or}
                 .computeLabel=${this._computeLabel}
-                @value-changed=${(l) => this._valueChanged(l, ii)}
+                @value-changed=${(n) => this._valueChanged(n, or)}
               ></ha-form>
               
               <div class="sub-buttons-nested-list">
-                ${this._renderSubButtonPanel(1, t, mr, e)}
-                ${this._renderSubButtonPanel(2, i, br, e)}
-                ${this._renderSubButtonPanel(3, r, vr, e)}
-                ${this._renderSubButtonPanel(4, o, yr, e)}
+                ${this._renderSubButtonPanel(1, t, Mi, e)}
+                ${this._renderSubButtonPanel(2, r, Ai, e)}
+                ${this._renderSubButtonPanel(3, i, Pi, e)}
+                ${this._renderSubButtonPanel(4, a, Ei, e)}
               </div>
             </div>
-          ` : S}
+          ` : w}
         </div>
 
         <!-- 7. ACTIONS & CUSTOM STYLESHEET -->
-        ${this._renderSection("actions", "⚡", "Actions & Scoped CSS", xr, e)}
+        ${this._renderSection("actions", "⚡", "Actions & Scoped CSS", Ni, e)}
       </div>
     `;
   }
   static get styles() {
-    return ni`
+    return lr`
       .editor-container {
         display: flex;
         flex-direction: column;
@@ -2137,26 +4632,26 @@ class it extends Oe {
     `;
   }
 }
-Dt([
-  pt({ attribute: !1 })
-], it.prototype, "hass");
-Dt([
+Lt([
+  ht({ attribute: !1 })
+], ot.prototype, "hass");
+Lt([
   ft()
-], it.prototype, "_config");
-Dt([
+], ot.prototype, "_config");
+Lt([
   ft()
-], it.prototype, "_openPanels");
-customElements.get("antigravity-no-icon-card-editor") || customElements.define("antigravity-no-icon-card-editor", it);
-customElements.get("antigravity-card-editor") || customElements.define("antigravity-card-editor", it);
-var Sr = Object.defineProperty, $r = Object.getOwnPropertyDescriptor, Ue = (s, e, t, i) => {
-  for (var r = i > 1 ? void 0 : i ? $r(e, t) : e, o = s.length - 1, a; o >= 0; o--)
-    (a = s[o]) && (r = (i ? a(e, t, r) : a(r)) || r);
-  return i && r && Sr(e, t, r), r;
+], ot.prototype, "_openPanels");
+customElements.get("antigravity-no-icon-card-editor") || customElements.define("antigravity-no-icon-card-editor", ot);
+customElements.get("antigravity-card-editor") || customElements.define("antigravity-card-editor", ot);
+var Di = Object.defineProperty, Hi = Object.getOwnPropertyDescriptor, Ve = (c, e, t, r) => {
+  for (var i = r > 1 ? void 0 : r ? Hi(e, t) : e, a = c.length - 1, o; a >= 0; a--)
+    (o = c[a]) && (i = (r ? o(e, t, i) : o(i)) || i);
+  return r && i && Di(e, t, i), i;
 };
-typeof window < "u" && (window.runAntigravityCI = pi, window.antigravityMemoryReport = () => ut.logStatus(), window.antigravityPowerStatus = () => pe.isPowerSaveActive());
-const kr = "145";
+typeof window < "u" && (window.runAntigravityCI = fr, window.antigravityMemoryReport = () => ut.logStatus(), window.antigravityPowerStatus = () => ge.isPowerSaveActive());
+const Ri = "145";
 console.info(
-  `%c 🚀 ANTIGRAVITY-CARD (NO-ICON) %c v${kr} `,
+  `%c 🚀 ANTIGRAVITY-CARD (NO-ICON) %c v${Ri} `,
   "color: white; background: #6200ea; font-weight: 700; padding: 2px 6px; border-radius: 4px 0 0 4px;",
   "color: #6200ea; background: #ede7f6; font-weight: 700; padding: 2px 6px; border-radius: 0 4px 4px 0;"
 );
@@ -2188,18 +4683,18 @@ window.customCards.push({
   description: "An ultra-streamlined, high-performance custom card merging Bubble Card styling with Mushroom Card controls, multi-stage transitions, and zero icon overhead."
 });
 window.customCards.push({
-  type: "antigravity-card",
-  name: "Antigravity Card",
+  type: "antigravity-no-icon-card",
+  name: "Antigravity Card (No Icon)",
   preview: !0,
-  description: "Default Antigravity Card (No Icon)"
+  description: "Default Antigravity Card (No Icon) (No Icon)"
 });
-let Be = Date.now();
+let Oe = Date.now();
 typeof window < "u" && !window.__AG_RESUME_LISTENER_ATTACHED__ && (window.__AG_RESUME_LISTENER_ATTACHED__ = !0, window.addEventListener("focus", () => {
-  Be = Date.now();
+  Oe = Date.now();
 }, { passive: !0 }), document.addEventListener("visibilitychange", () => {
-  document.visibilityState === "visible" && (Be = Date.now());
+  document.visibilityState === "visible" && (Oe = Date.now());
 }, { passive: !0 }));
-const Cr = /* @__PURE__ */ new Set([
+const Bi = /* @__PURE__ */ new Set([
   "on",
   "home",
   "playing",
@@ -2237,7 +4732,7 @@ const Cr = /* @__PURE__ */ new Set([
   "motion",
   "occupied",
   "present"
-]), Tr = /* @__PURE__ */ new Set([
+]), zi = /* @__PURE__ */ new Set([
   "primary",
   "accent",
   "red",
@@ -2262,7 +4757,7 @@ const Cr = /* @__PURE__ */ new Set([
   "black",
   "white",
   "disabled"
-]), Ar = /* @__PURE__ */ new Set(["hs", "xy", "rgb", "rgbw", "rgbww"]), Mr = /* @__PURE__ */ new Set([
+]), Ii = /* @__PURE__ */ new Set(["hs", "xy", "rgb", "rgbw", "rgbww"]), Oi = /* @__PURE__ */ new Set([
   "binary_sensor",
   "sensor",
   "camera",
@@ -2276,173 +4771,11 @@ const Cr = /* @__PURE__ */ new Set([
   "calendar",
   "event",
   "counter"
-]), fi = /^\d+\s*,\s*\d+\s*,\s*\d+$/, Pr = /^\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*[\d.]+$/, ot = /* @__PURE__ */ new Map();
-function X(s) {
-  (isNaN(s) || !isFinite(s)) && (s = 3e3);
-  const e = Math.max(1e3, Math.min(4e4, Math.round(s))), t = ot.get(e);
-  if (t) return t;
-  const i = e / 100;
-  let r, o, a;
-  if (i <= 66)
-    r = 255;
-  else {
-    const d = i - 60;
-    r = 329.698727446 * Math.pow(d, -0.1332047592), r = Math.max(0, Math.min(255, r));
-  }
-  if (i <= 66)
-    o = i, o = 99.4708025861 * Math.log(o) - 161.1195681661, o = Math.max(0, Math.min(255, o));
-  else {
-    const d = i - 60;
-    o = 288.1221695283 * Math.pow(d, -0.0755148492), o = Math.max(0, Math.min(255, o));
-  }
-  if (i >= 66)
-    a = 255;
-  else if (i <= 19)
-    a = 0;
-  else {
-    const d = i - 10;
-    a = 138.5177312231 * Math.log(d) - 305.0447927307, a = Math.max(0, Math.min(255, a));
-  }
-  const l = [Math.round(r), Math.round(o), Math.round(a)];
-  return ot.size > 256 && ot.clear(), ot.set(e, l), l;
+]), Fi = /^\d+\s*,\s*\d+\s*,\s*\d+$/, Ui = /^\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*[\d.]+$/;
+function St(c) {
+  return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 }
-[2e3, 2200, 2500, 2700, 3e3, 3500, 4e3, 4500, 5e3, 5500, 6e3, 6500].forEach((s) => {
-  X(s);
-});
-const at = /* @__PURE__ */ new Map();
-function st(s) {
-  if (!Array.isArray(s) || s.length < 3) return "#ffffff";
-  const e = `${s[0]},${s[1]},${s[2]}`, t = at.get(e);
-  if (t) return t;
-  const i = "#" + s.slice(0, 3).map((r) => Math.round(Number(r) || 0).toString(16).padStart(2, "0")).join("");
-  return at.size > 512 && at.clear(), at.set(e, i), i;
-}
-function Er(s, e, t) {
-  s /= 255, e /= 255, t /= 255;
-  const i = Math.max(s, e, t), r = Math.min(s, e, t);
-  let o = 0;
-  const a = i - r;
-  if (a === 0) return 0;
-  switch (i) {
-    case s:
-      o = (e - t) / a + (e < t ? 6 : 0);
-      break;
-    case e:
-      o = (t - s) / a + 2;
-      break;
-    case t:
-      o = (s - e) / a + 4;
-      break;
-  }
-  return Math.round(o * 60);
-}
-function wt(s, e) {
-  s = s % 360 / 360, e = Math.max(0, Math.min(100, e)) / 100;
-  const t = 1, i = Math.floor(s * 6), r = s * 6 - i, o = t * (1 - e), a = t * (1 - r * e), l = t * (1 - (1 - r) * e);
-  let d = 0, p = 0, h = 0;
-  switch (i % 6) {
-    case 0:
-      d = t, p = l, h = o;
-      break;
-    case 1:
-      d = a, p = t, h = o;
-      break;
-    case 2:
-      d = o, p = t, h = l;
-      break;
-    case 3:
-      d = o, p = a, h = t;
-      break;
-    case 4:
-      d = l, p = o, h = t;
-      break;
-    case 5:
-      d = t, p = o, h = a;
-      break;
-  }
-  return [Math.round(d * 255), Math.round(p * 255), Math.round(h * 255)];
-}
-const Tt = [
-  { hex: "#f44336", label: "Red", rgb: [244, 67, 54] },
-  { hex: "#ff9800", label: "Orange", rgb: [255, 152, 0] },
-  { hex: "#ffeb3b", label: "Yellow", rgb: [255, 235, 59] },
-  { hex: "#4caf50", label: "Green", rgb: [76, 175, 80] },
-  { hex: "#00bcd4", label: "Cyan", rgb: [0, 188, 212] },
-  { hex: "#2196f3", label: "Blue", rgb: [33, 150, 243] },
-  { hex: "#9c27b0", label: "Purple", rgb: [156, 39, 176] },
-  { hex: "#e91e63", label: "Pink", rgb: [233, 30, 99] },
-  { hex: "#ffffff", label: "White", rgb: [255, 255, 255] },
-  { hex: "#ffe0b2", label: "Warm", rgb: [255, 224, 178] }
-], Lr = [
-  { k: 2200, label: "2200K", rgb: X(2200) },
-  { k: 2700, label: "2700K", rgb: X(2700) },
-  { k: 3e3, label: "3000K", rgb: X(3e3) },
-  { k: 4e3, label: "4000K", rgb: X(4e3) },
-  { k: 5e3, label: "5000K", rgb: X(5e3) },
-  { k: 6500, label: "6500K", rgb: X(6500) }
-], qe = /* @__PURE__ */ new Map(), Nr = 200;
-function Y(s) {
-  if (!s) return null;
-  const e = s.trim().toLowerCase();
-  if (!e) return null;
-  const t = qe.get(e);
-  if (t !== void 0) return t;
-  const i = Dr(e);
-  if (qe.size >= Nr) {
-    const r = qe.keys().next().value;
-    r && qe.delete(r);
-  }
-  return qe.set(e, i), i;
-}
-function Dr(s) {
-  if (s.charCodeAt(0) === 35) {
-    const e = s.slice(1);
-    if (e.length === 6) {
-      const t = parseInt(e, 16);
-      if (!isNaN(t))
-        return [t >> 16 & 255, t >> 8 & 255, t & 255];
-    }
-    if (e.length === 3) {
-      const t = parseInt(e[0] + e[0], 16), i = parseInt(e[1] + e[1], 16), r = parseInt(e[2] + e[2], 16);
-      return [t, i, r];
-    }
-  }
-  if (s.startsWith("rgb")) {
-    const e = s.indexOf("("), t = s.lastIndexOf(")");
-    if (e !== -1 && t !== -1) {
-      const i = s.slice(e + 1, t).split(",").map((r) => parseFloat(r.trim()));
-      if (i.length >= 3 && !i.slice(0, 3).some(isNaN))
-        return [
-          Math.max(0, Math.min(255, Math.round(i[0]))),
-          Math.max(0, Math.min(255, Math.round(i[1]))),
-          Math.max(0, Math.min(255, Math.round(i[2])))
-        ];
-    }
-  }
-  if (fi.test(s)) {
-    const e = s.split(",").map((t) => parseInt(t.trim(), 10));
-    if (e.length >= 3 && !e.some(isNaN))
-      return [e[0], e[1], e[2]];
-  }
-  for (let e = 0; e < Tt.length; e++) {
-    const t = Tt[e];
-    if (s === t.label.toLowerCase() || s === t.hex)
-      return [t.rgb[0], t.rgb[1], t.rgb[2]];
-  }
-  return null;
-}
-function St(s, e, t) {
-  const i = Math.max(0, Math.min(1, t));
-  return [
-    Math.round(s[0] + (e[0] - s[0]) * i),
-    Math.round(s[1] + (e[1] - s[1]) * i),
-    Math.round(s[2] + (e[2] - s[2]) * i)
-  ];
-}
-function $t(s) {
-  return `rgb(${s[0]}, ${s[1]}, ${s[2]})`;
-}
-const nt = Object.freeze({
+const st = Object.freeze({
   enabled: !1,
   activeFade: !1,
   currentColor: "",
@@ -2451,73 +4784,73 @@ const nt = Object.freeze({
   currentStage: 0,
   stageLabel: ""
 });
-function R(s, e = !0) {
+function R(c, e = !0) {
   if (!(!e || typeof window > "u"))
     try {
-      if (Je(s), typeof window < "u" && window.dispatchEvent(new CustomEvent("haptic", { detail: s, bubbles: !0, composed: !0 })), typeof navigator < "u" && "vibrate" in navigator && typeof navigator.vibrate == "function") {
+      if (Qe(c), typeof window < "u" && window.dispatchEvent(new CustomEvent("haptic", { detail: c, bubbles: !0, composed: !0 })), typeof navigator < "u" && "vibrate" in navigator && typeof navigator.vibrate == "function") {
         let t = 6;
-        s === "heavy" ? t = 20 : s === "medium" ? t = 12 : s === "success" ? t = [40, 40, 80] : s === "warning" ? t = [50, 30, 50] : s === "error" && (t = [50, 100, 50]), navigator.vibrate(t);
+        c === "heavy" ? t = 20 : c === "medium" ? t = 12 : c === "success" ? t = [40, 40, 80] : c === "warning" ? t = [50, 30, 50] : c === "error" && (t = [50, 100, 50]), navigator.vibrate(t);
       }
     } catch {
     }
 }
-const He = /* @__PURE__ */ new Map(), ri = 250, Q = /* @__PURE__ */ new Map(), oi = 128;
-function Hr(s) {
-  if (!s) return "";
-  const e = He.get(s);
+const ze = /* @__PURE__ */ new Map(), ar = 250;
+function Gi(c) {
+  if (!c) return "";
+  const e = ze.get(c);
   if (e !== void 0) return e;
-  const t = s.trim();
+  const t = c.trim();
   if (!t)
-    return He.set(s, ""), "";
-  let i = t;
-  if (t.startsWith("#") || t.startsWith("rgb") || t.startsWith("hsl") || t.startsWith("var(") ? i = t : fi.test(t) ? i = `rgb(${t})` : Pr.test(t) ? i = `rgba(${t})` : t.toLowerCase() === "state" ? i = "var(--state-icon-color, var(--primary-color))" : Tr.has(t.toLowerCase()) && (i = `var(--${t.toLowerCase()}-color, ${t.toLowerCase()})`), He.size >= ri) {
-    const r = Math.floor(ri / 4), o = He.keys();
-    for (let a = 0; a < r; a++) {
-      const l = o.next().value;
-      l !== void 0 && He.delete(l);
+    return ze.set(c, ""), "";
+  let r = t;
+  if (t.startsWith("#") || t.startsWith("rgb") || t.startsWith("hsl") || t.startsWith("var(") ? r = t : Fi.test(t) ? r = `rgb(${t})` : Ui.test(t) ? r = `rgba(${t})` : t.toLowerCase() === "state" ? r = "var(--state-icon-color, var(--primary-color))" : zi.has(t.toLowerCase()) && (r = `var(--${t.toLowerCase()}-color, ${t.toLowerCase()})`), ze.size >= ar) {
+    const i = Math.floor(ar / 4), a = ze.keys();
+    for (let o = 0; o < i; o++) {
+      const n = a.next().value;
+      n !== void 0 && ze.delete(n);
     }
   }
-  return He.set(s, i), i;
+  return ze.set(c, r), r;
 }
-class ae extends Oe {
+class le extends Fe {
   constructor() {
     super(...arguments), this._previousLiveRgb = null, this._currentLiveRgb = null, this._lastTrackedState = null, this.preview = !1, this._collapsed = !0, this._holdTimer = null, this._held = !1, this._moved = !1, this._tapTimer = null, this._throttleMap = /* @__PURE__ */ new Map(), this._startX = 0, this._startY = 0, this._subHoldTimer = null, this._subHeld = !1, this._subMoved = !1, this._subStartX = 0, this._subStartY = 0, this._subTapTimerMap = /* @__PURE__ */ new Map(), this._monitoredEntities = [], this._powerUnsubscribe = null, this._gl = null, this._staticCardStyles = "", this._staticCardClasses = "", this._textOffsetStyle = "", this._featuresOffsetStyle = "", this._mainSliderMarginOffsets = "", this._colorTempMarginOffsets = "", this._colorHueMarginOffsets = "", this._textBoxWidth = "", this._primaryTextStyle = "", this._secondaryTextStyle = "", this._primaryTextOffsetStyle = "", this._secondaryTextOffsetStyle = "", this._fadeStaticConfig = null, this._relativeTimer = null, this._cachedSubButtons = null, this._intersectionObserver = null, this._cachedHasCollapsible = !1, this._mountTime = 0, this._pointerDownReceived = !1, this._pointerDownTime = 0, this._canceled = !1, this._activePointerId = null, this._subCanceled = !1, this._subPointerDownTime = 0, this._sliderStateMap = /* @__PURE__ */ new WeakMap(), this._onSliderPointerDown = (e) => {
       const t = e.currentTarget;
       if (!t) return;
-      const r = t.closest(".slider-container, .sub-button-slider-container")?.querySelector(".slider-percent-badge, .sub-slider-pct"), o = Number(t.value) || 0, a = t.style.getPropertyValue("--slider-pct") || "", l = r?.textContent || "";
+      const i = t.closest(".slider-container, .sub-button-slider-container")?.querySelector(".slider-percent-badge, .sub-slider-pct"), a = Number(t.value) || 0, o = t.style.getPropertyValue("--slider-pct") || "", n = i?.textContent || "";
       this._sliderStateMap.set(t, {
         startX: e.clientX,
         startY: e.clientY,
-        initialVal: o,
-        initialPct: a,
-        initialBadge: l,
+        initialVal: a,
+        initialPct: o,
+        initialBadge: n,
         isScrolling: !1,
         isSliding: !1
       });
     }, this._onSliderPointerMove = (e) => {
       const t = e.currentTarget;
       if (!t) return;
-      const i = this._sliderStateMap.get(t);
-      if (!i) return;
-      const r = Math.abs(e.clientX - i.startX), o = Math.abs(e.clientY - i.startY);
-      !i.isSliding && !i.isScrolling ? o > 6 && o > r ? (i.isScrolling = !0, this._revertSlider(t, i)) : r > 6 && r >= o && (i.isSliding = !0) : i.isScrolling && this._revertSlider(t, i);
+      const r = this._sliderStateMap.get(t);
+      if (!r) return;
+      const i = Math.abs(e.clientX - r.startX), a = Math.abs(e.clientY - r.startY);
+      !r.isSliding && !r.isScrolling ? a > 6 && a > i ? (r.isScrolling = !0, this._revertSlider(t, r)) : i > 6 && i >= a && (r.isSliding = !0) : r.isScrolling && this._revertSlider(t, r);
     }, this._onSliderPointerCancel = (e) => {
       const t = e.currentTarget;
       if (!t) return;
-      const i = this._sliderStateMap.get(t);
-      i && (i.isScrolling = !0, this._revertSlider(t, i), this._sliderStateMap.delete(t));
+      const r = this._sliderStateMap.get(t);
+      r && (r.isScrolling = !0, this._revertSlider(t, r), this._sliderStateMap.delete(t));
     }, this._onSliderPointerUp = (e) => {
       const t = e.currentTarget;
       if (!t) return;
-      const i = this._sliderStateMap.get(t);
-      if (i) {
-        if (i.isScrolling) {
-          this._revertSlider(t, i), this._sliderStateMap.delete(t);
+      const r = this._sliderStateMap.get(t);
+      if (r) {
+        if (r.isScrolling) {
+          this._revertSlider(t, r), this._sliderStateMap.delete(t);
           return;
         }
-        if (this.config.tap_slider_to_toggle && !i.isSliding) {
-          const r = Math.abs(e.clientX - i.startX), o = Math.abs(e.clientY - i.startY);
-          r < 6 && o < 6 && (this._revertSlider(t, i), R("light", this.config.haptic_feedback !== !1), this._dispatchAction("tap"));
+        if (this.config.tap_slider_to_toggle && !r.isSliding) {
+          const i = Math.abs(e.clientX - r.startX), a = Math.abs(e.clientY - r.startY);
+          i < 6 && a < 6 && (this._revertSlider(t, r), R("light", this.config.haptic_feedback !== !1), this._dispatchAction("tap"));
         }
       }
     };
@@ -2535,7 +4868,7 @@ class ae extends Oe {
     return this.config?.card_layout === "large" ? 3 : 2;
   }
   static getStubConfig() {
-    return { ...kt };
+    return { ...$t };
   }
   static async getConfigElement() {
     return document.createElement("antigravity-no-icon-card-editor");
@@ -2544,17 +4877,17 @@ class ae extends Oe {
     if (!e)
       throw new Error("Invalid configuration");
     this.config = {
-      ...kt,
+      ...$t,
       ...e
     }, this._cachedSubButtons = null;
     const t = /* @__PURE__ */ new Set();
     if (this.config.entity && t.add(this.config.entity), this.config.sub_button_1_entity && t.add(this.config.sub_button_1_entity), this.config.sub_button_2_entity && t.add(this.config.sub_button_2_entity), this.config.sub_button_3_entity && t.add(this.config.sub_button_3_entity), this.config.sub_button_4_entity && t.add(this.config.sub_button_4_entity), this.config.tap_action?.target?.entity_id) {
-      const i = this.config.tap_action.target.entity_id;
-      typeof i == "string" ? t.add(i) : Array.isArray(i) && i.forEach((r) => t.add(r));
+      const r = this.config.tap_action.target.entity_id;
+      typeof r == "string" ? t.add(r) : Array.isArray(r) && r.forEach((i) => t.add(i));
     }
     if (this.config.hold_action?.target?.entity_id) {
-      const i = this.config.hold_action.target.entity_id;
-      typeof i == "string" ? t.add(i) : Array.isArray(i) && i.forEach((r) => t.add(r));
+      const r = this.config.hold_action.target.entity_id;
+      typeof r == "string" ? t.add(r) : Array.isArray(r) && r.forEach((i) => t.add(i));
     }
     this._monitoredEntities = Array.from(t), this._computeStaticStylesAndClasses();
   }
@@ -2563,50 +4896,50 @@ class ae extends Oe {
     const t = e.get("hass");
     if (!t || t.themes !== this.hass.themes || t.locale !== this.hass.locale || t.language !== this.hass.language || t.selectedTheme !== this.hass.selectedTheme)
       return !0;
-    const i = this._monitoredEntities, r = i.length;
-    for (let o = 0; o < r; o++) {
-      const a = i[o];
-      if (t.states[a] !== this.hass.states[a])
+    const r = this._monitoredEntities, i = r.length;
+    for (let a = 0; a < i; a++) {
+      const o = r[a];
+      if (t.states[o] !== this.hass.states[o])
         return !0;
     }
     return !1;
   }
   _computeStaticStylesAndClasses() {
     if (!this.config) return;
-    const e = this.config.card_padding_vertical ?? this.config.card_padding ?? 0, t = this.config.card_padding_horizontal ?? this.config.card_padding ?? 15, i = this.config.card_padding_top ?? e, r = this.config.card_padding_bottom ?? e, o = this.config.card_padding_left ?? t, a = this.config.card_padding_right ?? t, l = this.config.card_margin ?? -1, d = this.config.card_margin_vertical ?? l, p = this.config.card_margin_horizontal ?? l, h = this.config.card_margin_top ?? d, c = this.config.card_margin_bottom ?? d, v = this.config.card_margin_left ?? p, g = this.config.card_margin_right ?? p;
-    let x = "";
-    (h !== void 0 || c !== void 0 || v !== void 0 || g !== void 0) && (x = `margin: ${h ?? 0}px ${g ?? 0}px ${c ?? 0}px ${v ?? 0}px;`);
-    const w = this.config.border_radius ?? 12, $ = this.config.slider_style === "google", T = this.config.slider_style === "full", u = $ ? 42 : T ? 40 : 12, f = this.config.slider_height !== void 0 ? this.config.slider_height : u, k = $ ? 21 : T ? 0 : f / 2, A = this.config.slider_border_radius !== void 0 ? this.config.slider_border_radius : k, m = this.config.card_border_width ?? (this.config.card_border_color ? 1 : 0), b = this.config.card_border_style ?? "solid", M = m > 0 ? `border: ${m}px ${b} ${this._resolveColor(this.config.card_border_color) || "var(--divider-color, rgba(150, 150, 150, 0.2))"};` : "", n = this.config.card_width ? `width: ${this.config.card_width};` : "", _ = this.config.card_max_width ? `max-width: ${this.config.card_max_width};` : "", y = this.config.card_height ? `height: ${this.config.card_height};` : "", L = this.config.card_min_height !== void 0 ? `min-height: ${this.config.card_min_height}px;` : "", N = this.config.fill_container === !0 ? "height: 100%; width: 100%;" : "", K = this.config.overflow_hidden !== !1 ? "overflow: hidden;" : "overflow: visible;", se = this.config.backdrop_blur !== void 0 ? `backdrop-filter: blur(${this.config.backdrop_blur}px); -webkit-backdrop-filter: blur(${this.config.backdrop_blur}px);` : "", me = this.config.card_opacity !== void 0 ? `opacity: ${this.config.card_opacity / 100};` : "", be = this.config.transition_duration !== void 0 ? `transition: all ${this.config.transition_duration}ms ease;` : "", ve = this.config.text_padding_vertical ?? this.config.text_padding ?? 0, V = this.config.text_padding_horizontal ?? this.config.text_padding ?? 0, ye = this.config.features_padding_vertical ?? this.config.features_padding ?? 0, xe = this.config.features_padding_horizontal ?? this.config.features_padding ?? 0, we = this.config.sub_button_padding ?? 6, Se = this.config.sub_button_container_padding ?? 0, $e = this.config.sub_button_alignment ? `--ag-sub-button-alignment: ${this.config.sub_button_alignment};` : "--ag-sub-button-alignment: flex-end;", ke = this.config.text_scrolling_speed ? `--ag-scroll-speed: ${this.config.text_scrolling_speed}s;` : "", Ie = this.config.full_slider_opacity !== void 0 ? `--ag-full-slider-opacity: ${this.config.full_slider_opacity / 100};` : "";
+    const e = this.config.card_padding_vertical ?? this.config.card_padding ?? 0, t = this.config.card_padding_horizontal ?? this.config.card_padding ?? 15, r = this.config.card_padding_top ?? e, i = this.config.card_padding_bottom ?? e, a = this.config.card_padding_left ?? t, o = this.config.card_padding_right ?? t, n = this.config.card_margin ?? -1, d = this.config.card_margin_vertical ?? n, h = this.config.card_margin_horizontal ?? n, u = this.config.card_margin_top ?? d, s = this.config.card_margin_bottom ?? d, f = this.config.card_margin_left ?? h, p = this.config.card_margin_right ?? h;
+    let v = "";
+    (u !== void 0 || s !== void 0 || f !== void 0 || p !== void 0) && (v = `margin: ${u ?? 0}px ${p ?? 0}px ${s ?? 0}px ${f ?? 0}px;`);
+    const m = this.config.border_radius ?? 12, b = this.config.slider_style === "google", l = this.config.slider_style === "full", _ = b ? 42 : l ? 40 : 12, g = this.config.slider_height !== void 0 ? this.config.slider_height : _, y = b ? 21 : l ? 0 : g / 2, $ = this.config.slider_border_radius !== void 0 ? this.config.slider_border_radius : y, x = this.config.card_border_width ?? (this.config.card_border_color ? 1 : 0), k = this.config.card_border_style ?? "solid", T = x > 0 ? `border: ${x}px ${k} ${this._resolveColor(this.config.card_border_color) || "var(--divider-color, rgba(150, 150, 150, 0.2))"};` : "", M = this.config.card_width ? `width: ${this.config.card_width};` : "", C = this.config.card_max_width ? `max-width: ${this.config.card_max_width};` : "", N = this.config.card_height ? `height: ${this.config.card_height};` : "", P = this.config.card_min_height !== void 0 ? `min-height: ${this.config.card_min_height}px;` : "", F = this.config.fill_container === !0 ? "height: 100%; width: 100%;" : "", q = this.config.overflow_hidden !== !1 ? "overflow: hidden;" : "overflow: visible;", ce = this.config.backdrop_blur !== void 0 ? `backdrop-filter: blur(${this.config.backdrop_blur}px); -webkit-backdrop-filter: blur(${this.config.backdrop_blur}px);` : "", ye = this.config.card_opacity !== void 0 ? `opacity: ${this.config.card_opacity / 100};` : "", xe = this.config.transition_duration !== void 0 ? `transition: all ${this.config.transition_duration}ms ease;` : "", we = this.config.text_padding_vertical ?? this.config.text_padding ?? 0, Y = this.config.text_padding_horizontal ?? this.config.text_padding ?? 0, Se = this.config.features_padding_vertical ?? this.config.features_padding ?? 0, $e = this.config.features_padding_horizontal ?? this.config.features_padding ?? 0, Ce = this.config.sub_button_padding ?? 6, ke = this.config.sub_button_container_padding ?? 0, Te = this.config.sub_button_alignment ? `--ag-sub-button-alignment: ${this.config.sub_button_alignment};` : "--ag-sub-button-alignment: flex-end;", Me = this.config.text_scrolling_speed ? `--ag-scroll-speed: ${this.config.text_scrolling_speed}s;` : "", We = this.config.full_slider_opacity !== void 0 ? `--ag-full-slider-opacity: ${this.config.full_slider_opacity / 100};` : "";
     this._staticCardStyles = [
-      x,
-      `border-radius: ${w}px;`,
+      v,
+      `border-radius: ${m}px;`,
+      T,
       M,
-      n,
-      _,
-      y,
-      L,
+      C,
       N,
-      K,
-      se,
-      me,
-      be,
-      `--ag-card-padding: ${i}px ${a}px ${r}px ${o}px;`,
-      `--ag-text-padding: ${ve}px ${V}px;`,
-      `--ag-features-padding: ${ye}px ${xe}px;`,
-      `--ag-sub-button-padding: ${we}px;`,
-      `--ag-sub-button-container-padding: ${Se}px;`,
+      P,
+      F,
+      q,
+      ce,
+      ye,
+      xe,
+      `--ag-card-padding: ${r}px ${o}px ${i}px ${a}px;`,
+      `--ag-text-padding: ${we}px ${Y}px;`,
+      `--ag-features-padding: ${Se}px ${$e}px;`,
+      `--ag-sub-button-padding: ${Ce}px;`,
+      `--ag-sub-button-container-padding: ${ke}px;`,
       `--ag-content-spacing: ${this.config.content_spacing ?? 6}px;`,
       `--ag-text-spacing: ${this.config.text_spacing ?? -1}px;`,
       `--ag-features-margin: ${this.config.features_margin ?? -3}px;`,
       `--ag-slider-spacing: ${this.config.slider_spacing ?? 6}px;`,
       `--ag-sub-button-spacing: ${this.config.sub_button_spacing ?? -4}px;`,
-      `--ag-slider-height: ${f}px;`,
-      `--ag-slider-radius: ${A}px;`,
+      `--ag-slider-height: ${g}px;`,
+      `--ag-slider-radius: ${$}px;`,
       `--ag-text-alignment: ${this.config.text_alignment ?? "left"};`,
       `--ag-content-alignment: ${this.config.content_alignment ?? "flex-start"};`,
-      $e,
-      ke,
-      Ie
+      Te,
+      Me,
+      We
     ].filter(Boolean).join(" "), this._staticCardClasses = [
       `layout-${this.config.layout}`,
       this.config.card_layout === "large" ? "card-large" : "",
@@ -2615,65 +4948,65 @@ class ae extends Oe {
       `slider-style-${this.config.slider_style ?? "circle"}`,
       this.config.text_color_mode === "inverse" ? "text-color-mode-inverse" : ""
     ].filter(Boolean).join(" ");
-    const Ce = this.config.text_offset_x !== void 0 ? Number(this.config.text_offset_x) : -28, Te = this.config.text_offset_y !== void 0 ? Number(this.config.text_offset_y) : 2;
-    this._textOffsetStyle = Ce !== 0 || Te !== 0 ? `transform: translate(${Ce}px, ${Te}px);` : "";
-    const D = Number(this.config.primary_text_start_offset ?? this.config.primary_text_offset_x ?? 8), q = Number(this.config.primary_text_end_offset ?? 250), ne = Number(this.config.primary_text_offset_y) || 0, F = D !== 0 || ne !== 0 ? `transform: translate(${D}px, ${ne}px);` : "", le = D !== 0 || q !== 0 ? `margin-left: ${D}px; margin-right: ${q}px;` : "";
-    this._primaryTextOffsetStyle = `${F} ${le}`.trim();
-    const U = Number(this.config.secondary_text_start_offset ?? this.config.secondary_text_offset_x ?? 8), Ae = Number(this.config.secondary_text_end_offset ?? 250), O = Number(this.config.secondary_text_offset_y) || 0, j = U !== 0 || O !== 0 ? `transform: translate(${U}px, ${O}px);` : "", Me = U !== 0 || Ae !== 0 ? `margin-left: ${U}px; margin-right: ${Ae}px;` : "";
-    this._secondaryTextOffsetStyle = `${j} ${Me}`.trim();
-    const ce = Number(this.config.features_offset_x) || 0, Pe = Number(this.config.features_offset_y) || 0;
-    this._featuresOffsetStyle = ce !== 0 || Pe !== 0 ? `transform: translate(${ce}px, ${Pe}px);` : "";
-    const Ee = Number(this.config.slider_start_offset) || 0, Le = Number(this.config.slider_end_offset) || 0;
+    const Ae = this.config.text_offset_x !== void 0 ? Number(this.config.text_offset_x) : -28, Pe = this.config.text_offset_y !== void 0 ? Number(this.config.text_offset_y) : 2;
+    this._textOffsetStyle = Ae !== 0 || Pe !== 0 ? `transform: translate(${Ae}px, ${Pe}px);` : "";
+    const L = Number(this.config.primary_text_start_offset ?? this.config.primary_text_offset_x ?? 8), J = Number(this.config.primary_text_end_offset ?? 250), de = Number(this.config.primary_text_offset_y) || 0, U = L !== 0 || de !== 0 ? `transform: translate(${L}px, ${de}px);` : "", ue = L !== 0 || J !== 0 ? `margin-left: ${L}px; margin-right: ${J}px;` : "";
+    this._primaryTextOffsetStyle = `${U} ${ue}`.trim();
+    const G = Number(this.config.secondary_text_start_offset ?? this.config.secondary_text_offset_x ?? 8), Ee = Number(this.config.secondary_text_end_offset ?? 250), z = Number(this.config.secondary_text_offset_y) || 0, re = G !== 0 || z !== 0 ? `transform: translate(${G}px, ${z}px);` : "", Ne = G !== 0 || Ee !== 0 ? `margin-left: ${G}px; margin-right: ${Ee}px;` : "";
+    this._secondaryTextOffsetStyle = `${re} ${Ne}`.trim();
+    const pe = Number(this.config.features_offset_x) || 0, Le = Number(this.config.features_offset_y) || 0;
+    this._featuresOffsetStyle = pe !== 0 || Le !== 0 ? `transform: translate(${pe}px, ${Le}px);` : "";
+    const De = Number(this.config.slider_start_offset) || 0, He = Number(this.config.slider_end_offset) || 0;
     this._mainSliderMarginOffsets = [
-      Ee ? `margin-left: ${Ee}px !important;` : "",
-      Le ? `margin-right: ${Le}px !important;` : ""
+      De ? `margin-left: ${De}px !important;` : "",
+      He ? `margin-right: ${He}px !important;` : ""
     ].filter(Boolean).join(" ");
-    const J = Number(this.config.color_temp_start_offset) || 0, Z = Number(this.config.color_temp_end_offset) || 0;
+    const Z = Number(this.config.color_temp_start_offset) || 0, Q = Number(this.config.color_temp_end_offset) || 0;
     this._colorTempMarginOffsets = [
-      J ? `margin-left: ${J}px !important;` : "",
-      Z ? `margin-right: ${Z}px !important;` : ""
+      Z ? `margin-left: ${Z}px !important;` : "",
+      Q ? `margin-right: ${Q}px !important;` : ""
     ].filter(Boolean).join(" ");
-    const z = Number(this.config.color_slider_start_offset) || 0, I = Number(this.config.color_slider_end_offset) || 0;
+    const I = Number(this.config.color_slider_start_offset) || 0, V = Number(this.config.color_slider_end_offset) || 0;
     this._colorHueMarginOffsets = [
-      z ? `margin-left: ${z}px !important;` : "",
-      I ? `margin-right: ${I}px !important;` : ""
+      I ? `margin-left: ${I}px !important;` : "",
+      V ? `margin-right: ${V}px !important;` : ""
     ].filter(Boolean).join(" "), this._textBoxWidth = this.config.text_box_width ? `max-width: ${this.config.text_box_width}; width: ${this.config.text_box_width};` : "width: 100%; max-width: 100%;";
-    const Ge = `text-transform: ${this.config.text_transform_primary ?? "capitalize"};`, Ve = `text-transform: ${this.config.text_transform_secondary ?? "capitalize"};`, ee = `letter-spacing: ${this.config.letter_spacing ?? -0.5}px;`, te = `line-height: ${this.config.line_height ?? 1.1};`, Ne = this.config.font_weight_primary ?? "800";
-    this._primaryTextStyle = `font-size: ${this.config.font_size_primary ?? 14}px; font-weight: ${Ne}; ${Ge} ${ee} ${te}`, this._secondaryTextStyle = `font-size: ${this.config.font_size_secondary ?? 15}px; ${Ve} ${ee} ${te}`;
-    const ie = this.config.entity, de = [];
+    const Ye = `text-transform: ${this.config.text_transform_primary ?? "capitalize"};`, Xe = `text-transform: ${this.config.text_transform_secondary ?? "capitalize"};`, ie = `letter-spacing: ${this.config.letter_spacing ?? -0.5}px;`, oe = `line-height: ${this.config.line_height ?? 1.1};`, Re = this.config.font_weight_primary ?? "800";
+    this._primaryTextStyle = `font-size: ${this.config.font_size_primary ?? 14}px; font-weight: ${Re}; ${Ye} ${ie} ${oe}`, this._secondaryTextStyle = `font-size: ${this.config.font_size_secondary ?? 15}px; ${Xe} ${ie} ${oe}`;
+    const ae = this.config.entity, _e = [];
     for (let E = 1; E <= 4; E++) {
-      const G = this.config[`sub_button_${E}_entity`], P = this.config[`sub_button_${E}_icon`], W = this.config[`sub_button_${E}_name`], De = this.config[`sub_button_${E}_tap_action`], re = this.config[`sub_button_${E}_hold_action`], mt = this.config[`sub_button_${E}_double_tap_action`], We = this.config[`sub_button_${E}_type`], bt = this.config[`sub_button_${E}_color`], vt = this.config[`sub_button_${E}_show_background`], rt = this.config[`sub_button_${E}_show_state`];
-      if (!!(G || P || W || We && We !== "button" || rt)) {
-        const Ye = G || ie;
-        de.push(Object.freeze({
-          key: `${Ye || "sub"}_${E}`,
-          entity: Ye,
-          type: We || "button",
-          icon: P,
+      const W = this.config[`sub_button_${E}_entity`], A = this.config[`sub_button_${E}_icon`], X = this.config[`sub_button_${E}_name`], Be = this.config[`sub_button_${E}_tap_action`], ne = this.config[`sub_button_${E}_hold_action`], gt = this.config[`sub_button_${E}_double_tap_action`], Ke = this.config[`sub_button_${E}_type`], bt = this.config[`sub_button_${E}_color`], vt = this.config[`sub_button_${E}_show_background`], at = this.config[`sub_button_${E}_show_state`];
+      if (!!(W || A || X || Ke && Ke !== "button" || at)) {
+        const qe = W || ae;
+        _e.push(Object.freeze({
+          key: `${qe || "sub"}_${E}`,
+          entity: qe,
+          type: Ke || "button",
+          icon: A,
           color: bt,
           bg: vt,
-          name: W,
-          showState: rt === !0,
-          tapAction: De,
-          holdAction: re,
-          doubleTapAction: mt
+          name: X,
+          showState: at === !0,
+          tapAction: Be,
+          holdAction: ne,
+          doubleTapAction: gt
         }));
       }
     }
-    if (this._cachedSubButtons = Object.freeze(de), this.config.fade_transition_enabled) {
-      const E = Number(this.config.fade_stage_1_duration) || 60, G = Number(this.config.fade_stage_2_duration) || 600, P = Number(this.config.fade_stage_3_duration) || 1800, W = Y(this.config.fade_stage_1_color) || [255, 152, 0], De = Y(this.config.fade_stage_2_color) || [205, 220, 57], re = Y(this.config.fade_stage_3_color);
+    if (this._cachedSubButtons = Object.freeze(_e), this.config.fade_transition_enabled) {
+      const E = Number(this.config.fade_stage_1_duration) || 60, W = Number(this.config.fade_stage_2_duration) || 600, A = Number(this.config.fade_stage_3_duration) || 1800, X = K(this.config.fade_stage_1_color) || [255, 152, 0], Be = K(this.config.fade_stage_2_color) || [205, 220, 57], ne = K(this.config.fade_stage_3_color);
       this._fadeStaticConfig = {
         d1: E,
-        d2: G,
-        d3: P,
-        totalDuration: E + G + P,
-        c1Rgb: W,
-        c2Rgb: De,
-        c3Rgb: re,
+        d2: W,
+        d3: A,
+        totalDuration: E + W + A,
+        c1Rgb: X,
+        c2Rgb: Be,
+        c3Rgb: ne,
         restingResult: Object.freeze({
           enabled: !0,
           activeFade: !1,
-          currentColor: re ? $t(re) : "",
+          currentColor: ne ? St(ne) : "",
           progressPct: 100,
           remainingSeconds: 0,
           currentStage: 0,
@@ -2699,16 +5032,16 @@ class ae extends Oe {
       this._cachedHasCollapsible = !1;
       return;
     }
-    const i = this.config.entity.split(".")[0] === "light", r = e.state === "on", o = this.config.hide_color_temp_when_off !== !1, a = this.config.hide_color_picker_when_off !== !1, l = this.config.hide_color_slider_when_off !== !1, d = e.attributes?.color_temp_kelvin ?? e.attributes?.color_temp, p = i && this.config.show_color_temp === !0 && (d !== void 0 || e.attributes?.supported_color_modes?.some((T) => ["color_temp"].includes(T))) && (!o || r), h = e.attributes?.supported_color_modes, c = Array.isArray(h) && h.some((T) => ["hs", "xy", "rgb", "rgbw", "rgbww"].includes(T)), v = this.config.color_picker_type !== "wheel", g = i && (this.config.show_color_slider === !0 || this.config.show_color_picker === !0 && v) && c && (!l || r), x = i && this.config.show_color_picker === !0 && !v && c && (!a || r), w = p || g || x, $ = this._getSubButtons();
-    this._cachedHasCollapsible = w || $.length > 0;
+    const r = this.config.entity.split(".")[0] === "light", i = e.state === "on", a = this.config.hide_color_temp_when_off !== !1, o = this.config.hide_color_picker_when_off !== !1, n = this.config.hide_color_slider_when_off !== !1, d = e.attributes?.color_temp_kelvin ?? e.attributes?.color_temp, h = r && this.config.show_color_temp === !0 && (d !== void 0 || e.attributes?.supported_color_modes?.some((l) => ["color_temp"].includes(l))) && (!a || i), u = e.attributes?.supported_color_modes, s = Array.isArray(u) && u.some((l) => ["hs", "xy", "rgb", "rgbw", "rgbww"].includes(l)), f = this.config.color_picker_type !== "wheel", p = r && (this.config.show_color_slider === !0 || this.config.show_color_picker === !0 && f) && s && (!n || i), v = r && this.config.show_color_picker === !0 && !f && s && (!o || i), m = h || p || v, b = this._getSubButtons();
+    this._cachedHasCollapsible = m || b.length > 0;
   }
   connectedCallback() {
-    super.connectedCallback(), ut.registerCard(this), this._mountTime = Date.now(), this._pointerDownReceived = !1, this._powerUnsubscribe = pe.addChangeListener(() => {
+    super.connectedCallback(), ut.registerCard(this), this._mountTime = Date.now(), this._pointerDownReceived = !1, this._powerUnsubscribe = ge.addChangeListener(() => {
       this._updatePowerSaveAttribute();
     }), this._updatePowerSaveAttribute(), this._setupRelativeTimer(), this._setupIntersectionObserver();
   }
   _updatePowerSaveAttribute() {
-    pe.isPowerSaveActive(this.hass) ? this.setAttribute("power-save", "") : this.removeAttribute("power-save");
+    ge.isPowerSaveActive(this.hass) ? this.setAttribute("power-save", "") : this.removeAttribute("power-save");
   }
   _setupIntersectionObserver() {
     typeof IntersectionObserver > "u" || this._intersectionObserver || (this._intersectionObserver = new IntersectionObserver((e) => {
@@ -2717,24 +5050,24 @@ class ae extends Oe {
     }, { rootMargin: "200px 0px", threshold: 0 }), this._intersectionObserver.observe(this));
   }
   _setupRelativeTimer() {
-    const e = this.config?.primary_info, t = this.config?.secondary_info, i = this.config?.entity, r = i ? i.split(".")[0] : "", o = (r === "binary_sensor" || r === "timer") && (e === "state" || t === "state"), a = this.config?.fade_transition_enabled === !0, l = i && this.hass ? this.hass.states[i] : null;
+    const e = this.config?.primary_info, t = this.config?.secondary_info, r = this.config?.entity, i = r ? r.split(".")[0] : "", a = (i === "binary_sensor" || i === "timer") && (e === "state" || t === "state"), o = this.config?.fade_transition_enabled === !0, n = r && this.hass ? this.hass.states[r] : null;
     let d = !1;
-    if (a && l) {
-      const h = this._calculateMultiStageFade(l);
-      d = h.enabled && h.activeFade && h.progressPct < 100;
+    if (o && n) {
+      const u = this._calculateMultiStageFade(n);
+      d = u.enabled && u.activeFade && u.progressPct < 100;
     }
-    const p = d || o || e === "last-changed" || e === "last_changed" || e === "last-updated" || e === "last_updated" || e === "last-triggered" || t === "last-changed" || t === "last_changed" || t === "last-updated" || t === "last_updated" || t === "last-triggered";
-    if (p && !this._relativeTimer) {
-      let h = d ? 1e3 : 5e3;
-      const c = l?.attributes?.last_triggered || l?.last_changed || l?.last_updated;
-      if (c && !d && !o) {
-        const v = this._parseDate(c);
-        if (v) {
-          const g = Math.max(0, (Date.now() - v.getTime()) / 1e3 | 0);
-          g > 3600 ? h = 6e4 : g > 60 && (h = 15e3);
+    const h = d || a || e === "last-changed" || e === "last_changed" || e === "last-updated" || e === "last_updated" || e === "last-triggered" || t === "last-changed" || t === "last_changed" || t === "last-updated" || t === "last_updated" || t === "last-triggered";
+    if (h && !this._relativeTimer) {
+      let u = d ? 1e3 : 5e3;
+      const s = n?.attributes?.last_triggered || n?.last_changed || n?.last_updated;
+      if (s && !d && !a) {
+        const f = this._parseDate(s);
+        if (f) {
+          const p = Math.max(0, (Date.now() - f.getTime()) / 1e3 | 0);
+          p > 3600 ? u = 6e4 : p > 60 && (u = 15e3);
         }
       }
-      pe.isPowerSaveActive(this.hass) && (h = Math.max(h, 1e4)), this._relativeTimer = setInterval(() => {
+      ge.isPowerSaveActive(this.hass) && (u = Math.max(u, 1e4)), this._relativeTimer = setInterval(() => {
         if (!this.hasAttribute("offscreen") && this.style.display !== "none") {
           if (d && !this._isFadeActive()) {
             this._setupRelativeTimer();
@@ -2742,19 +5075,19 @@ class ae extends Oe {
           }
           this.requestUpdate();
         }
-      }, h);
-    } else !p && this._relativeTimer && (clearInterval(this._relativeTimer), this._relativeTimer = null);
+      }, u);
+    } else !h && this._relativeTimer && (clearInterval(this._relativeTimer), this._relativeTimer = null);
   }
   _isFadeActive() {
     const e = this.config?.entity;
     if (!e || !this.hass) return !1;
     const t = this.hass.states[e];
     if (!t) return !1;
-    const i = this._calculateMultiStageFade(t);
-    return i.enabled && i.activeFade && i.progressPct < 100;
+    const r = this._calculateMultiStageFade(t);
+    return r.enabled && r.activeFade && r.progressPct < 100;
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), ut.unregisterCard(this), this._powerUnsubscribe && (this._powerUnsubscribe(), this._powerUnsubscribe = null), this._gl && (_i(this._gl), this._gl = null), this._throttleMap.clear(), this._subTapTimerMap.forEach((e) => clearTimeout(e)), this._subTapTimerMap.clear(), this._intersectionObserver && (this._intersectionObserver.disconnect(), this._intersectionObserver = null), this._relativeTimer && (clearInterval(this._relativeTimer), this._relativeTimer = null), this._holdTimer && (clearTimeout(this._holdTimer), this._holdTimer = null), this._tapTimer && (clearTimeout(this._tapTimer), this._tapTimer = null), this._subHoldTimer && (clearTimeout(this._subHoldTimer), this._subHoldTimer = null);
+    super.disconnectedCallback(), ut.unregisterCard(this), this._powerUnsubscribe && (this._powerUnsubscribe(), this._powerUnsubscribe = null), this._gl && (hr(this._gl), this._gl = null), this._throttleMap.clear(), this._subTapTimerMap.forEach((e) => clearTimeout(e)), this._subTapTimerMap.clear(), this._intersectionObserver && (this._intersectionObserver.disconnect(), this._intersectionObserver = null), this._relativeTimer && (clearInterval(this._relativeTimer), this._relativeTimer = null), this._holdTimer && (clearTimeout(this._holdTimer), this._holdTimer = null), this._tapTimer && (clearTimeout(this._tapTimer), this._tapTimer = null), this._subHoldTimer && (clearTimeout(this._subHoldTimer), this._subHoldTimer = null);
   }
   firstUpdated(e) {
     super.firstUpdated(e);
@@ -2781,247 +5114,72 @@ class ae extends Oe {
       this._toggleDisplay(!1);
       return;
     }
-    const t = this.config.entity, i = t ? this.hass.states[t] : void 0;
-    if (!i) {
+    const t = this.config.entity, r = t ? this.hass.states[t] : void 0;
+    if (!r) {
       this._toggleDisplay(!1);
       return;
     }
-    const r = i.state === "on" || this._isEntityActive(i);
-    let o = !1;
-    (e === "on" && !r || e === "off" && r) && (o = !0), this._toggleDisplay(o);
+    const i = r.state === "on" || this._isEntityActive(r);
+    let a = !1;
+    (e === "on" && !i || e === "off" && i) && (a = !0), this._toggleDisplay(a);
   }
   _isEntityActive(e) {
-    return e ? Cr.has(e.state) : !1;
+    return e ? Bi.has(e.state) : !1;
   }
-  _calculateMultiStageFade(e, t = "", i = "") {
+  _calculateMultiStageFade(e, t = "", r = "") {
     if (!this.config?.fade_transition_enabled || !e)
-      return nt;
-    const r = this._isEntityActive(e), o = this.config.fade_trigger ?? "on_inactive";
-    if (!(o === "on_inactive" && !r || o === "on_active" && r || o === "both"))
-      return nt;
-    const l = r ? this._resolveColor(this.config.inactive_color) || i || "#4caf50" : this._resolveColor(this.config.active_color) || t || "#d60000", d = r ? this._resolveColor(this.config.active_color) || t || "#d60000" : this._resolveColor(this.config.inactive_color) || i || "#03b100", p = Y(l) || [214, 0, 0], h = Y(d) || [3, 177, 0], c = this._fadeStaticConfig, v = c?.d1 ?? (Number(this.config.fade_stage_1_duration) || 60), g = c?.d2 ?? (Number(this.config.fade_stage_2_duration) || 600), x = c?.d3 ?? (Number(this.config.fade_stage_3_duration) || 1800), w = c?.totalDuration ?? v + g + x;
-    if (w <= 0)
-      return nt;
+      return st;
+    const i = this._isEntityActive(e), a = this.config.fade_trigger ?? "on_inactive";
+    if (!(a === "on_inactive" && !i || a === "on_active" && i || a === "both"))
+      return st;
+    const n = i ? this._resolveColor(this.config.inactive_color) || r || "#4caf50" : this._resolveColor(this.config.active_color) || t || "#d60000", d = i ? this._resolveColor(this.config.active_color) || t || "#d60000" : this._resolveColor(this.config.inactive_color) || r || "#03b100", h = K(n) || [214, 0, 0], u = K(d) || [3, 177, 0], s = this._fadeStaticConfig, f = s?.d1 ?? (Number(this.config.fade_stage_1_duration) || 60), p = s?.d2 ?? (Number(this.config.fade_stage_2_duration) || 600), v = s?.d3 ?? (Number(this.config.fade_stage_3_duration) || 1800), m = s?.totalDuration ?? f + p + v;
+    if (m <= 0)
+      return st;
     this._lastTrackedState !== null && this._lastTrackedState !== e.state && this._currentLiveRgb && this.config.fade_smooth_retrigger !== !1 && (this._previousLiveRgb = this._currentLiveRgb), this._lastTrackedState = e.state;
-    const $ = this.config.fade_stage_1_pickup !== !1 && this._previousLiveRgb && this.config.fade_smooth_retrigger !== !1 ? this._previousLiveRgb : p, T = c?.c1Rgb ?? (Y(this.config.fade_stage_1_color) || [255, 152, 0]), u = this.config.fade_stage_2_pickup !== !1 ? T : p, f = c?.c2Rgb ?? (Y(this.config.fade_stage_2_color) || [205, 220, 57]), k = this.config.fade_stage_3_pickup !== !1 ? f : T, A = c?.c3Rgb ?? (Y(this.config.fade_stage_3_color) || h), m = this._parseDate(e.attributes?.last_triggered || e.last_changed || e.last_updated);
-    if (!m)
-      return nt;
-    const b = Math.max(0, (Date.now() - m.getTime()) / 1e3);
-    if (b >= w)
-      return this._currentLiveRgb = A, this._previousLiveRgb = null, c?.restingResult ? c.restingResult : {
+    const b = this.config.fade_stage_1_pickup !== !1 && this._previousLiveRgb && this.config.fade_smooth_retrigger !== !1 ? this._previousLiveRgb : h, l = s?.c1Rgb ?? (K(this.config.fade_stage_1_color) || [255, 152, 0]), _ = this.config.fade_stage_2_pickup !== !1 ? l : h, g = s?.c2Rgb ?? (K(this.config.fade_stage_2_color) || [205, 220, 57]), y = this.config.fade_stage_3_pickup !== !1 ? g : l, $ = s?.c3Rgb ?? (K(this.config.fade_stage_3_color) || u), x = this._parseDate(e.attributes?.last_triggered || e.last_changed || e.last_updated);
+    if (!x)
+      return st;
+    const k = Math.max(0, (Date.now() - x.getTime()) / 1e3);
+    if (k >= m)
+      return this._currentLiveRgb = $, this._previousLiveRgb = null, s?.restingResult ? s.restingResult : {
         enabled: !0,
         activeFade: !1,
-        currentColor: $t(A),
+        currentColor: St($),
         progressPct: 100,
         remainingSeconds: 0,
         currentStage: 0,
         stageLabel: "Resting"
       };
-    let M, n = 1, _ = 0;
-    const y = Math.max(0, Math.round(w - b));
-    b < v && v > 0 ? (n = 1, _ = b / v, M = St($, T, _)) : b < v + g && g > 0 ? (n = 2, _ = (b - v) / g, M = St(u, f, _)) : x > 0 ? (n = 3, _ = (b - v - g) / x, M = St(k, A, _)) : (n = 0, M = A), this._currentLiveRgb = M;
-    const L = Math.min(100, Math.round(b / w * 100)), N = $t(M);
-    let K = "";
-    return y >= 60 ? K = `${Math.ceil(y / 60)}m left` : K = `${y}s left`, {
+    let T, M = 1, C = 0;
+    const N = Math.max(0, Math.round(m - k));
+    k < f && f > 0 ? (M = 1, C = k / f, T = wt(b, l, C)) : k < f + p && p > 0 ? (M = 2, C = (k - f) / p, T = wt(_, g, C)) : v > 0 ? (M = 3, C = (k - f - p) / v, T = wt(y, $, C)) : (M = 0, T = $), this._currentLiveRgb = T;
+    const P = Math.min(100, Math.round(k / m * 100)), F = St(T);
+    let q = "";
+    return N >= 60 ? q = `${Math.ceil(N / 60)}m left` : q = `${N}s left`, {
       enabled: !0,
       activeFade: !0,
-      currentColor: N,
-      progressPct: L,
-      remainingSeconds: y,
-      currentStage: n,
-      stageLabel: K
+      currentColor: F,
+      progressPct: P,
+      remainingSeconds: N,
+      currentStage: M,
+      stageLabel: q
     };
   }
   _resolveColor(e) {
-    return Hr(e);
+    return Gi(e);
   }
-  // Shared date parser — eliminates duplication between _formatRelativeTime and _formatForDuration
   _parseDate(e) {
-    if (!e) return null;
-    if (e instanceof Date) return isNaN(e.getTime()) ? null : e;
-    if (typeof e == "number") {
-      const t = new Date(e > 1e11 ? e : e * 1e3);
-      return isNaN(t.getTime()) ? null : t;
-    }
-    if (typeof e == "string") {
-      const t = Q.get(e);
-      if (t) return t;
-      const i = Date.parse(e);
-      if (!isNaN(i)) {
-        const d = new Date(i);
-        if (Q.size >= oi) {
-          const p = Q.keys().next().value;
-          p !== void 0 && Q.delete(p);
-        }
-        return Q.set(e, d), d;
-      }
-      let r = e.trim();
-      r.includes(" ") && !r.includes("T") && (r = r.replace(" ", "T")), r.includes("T") && !r.endsWith("Z") && !/[+-]\d{2}:\d{2}$/.test(r) && !/[+-]\d{4}$/.test(r) && (r += "Z");
-      const o = Number(r);
-      let a;
-      !isNaN(o) && r !== "" && !r.includes("T") ? a = new Date(o > 1e11 ? o : o * 1e3) : a = new Date(r);
-      const l = isNaN(a.getTime()) ? null : a;
-      if (l) {
-        if (Q.size >= oi) {
-          const d = Q.keys().next().value;
-          d !== void 0 && Q.delete(d);
-        }
-        Q.set(e, l);
-      }
-      return l;
-    }
-    return null;
-  }
-  _formatTimeAgo(e, t = !1, i) {
-    const r = this._parseDate(e);
-    if (!r) return "";
-    const o = Math.max(0, ((i ?? Date.now()) - r.getTime()) / 1e3 | 0);
-    if (o < 5) return t ? "< 5s" : "just now";
-    if (o < 60) return t ? `${o}s` : `${o} seconds ago`;
-    const a = o / 60 | 0;
-    if (a < 60) return t ? `${a}m` : `${a} ${a === 1 ? "minute" : "minutes"} ago`;
-    const l = a / 60 | 0;
-    if (l < 24) return `${l}h${t ? "" : " ago"}`;
-    const d = l / 24 | 0;
-    if (d < 7) return `${d}d${t ? "" : " ago"}`;
-    const p = d / 7 | 0;
-    if (p < 4) return `${p}w${t ? "" : " ago"}`;
-    const h = d / 30 | 0;
-    return h < 12 ? `${h}mo${t ? "" : " ago"}` : `${d / 365 | 0}y${t ? "" : " ago"}`;
-  }
-  _formatRelativeTime(e, t) {
-    return this._formatTimeAgo(e, !1, t);
-  }
-  _formatForDuration(e, t) {
-    return this._formatTimeAgo(e, !0, t);
+    return ir.parseDate(e);
   }
   _getInfoContent(e, t) {
-    if (!t) return "";
-    switch ((e || "").toLowerCase().replace(/_/g, "-")) {
-      case "name":
-        return this.config.name || t.attributes.friendly_name || this.config.entity || "";
-      case "state": {
-        const r = (t.entity_id || "").split(".")[0];
-        if (r === "timer") {
-          if (t.state === "paused")
-            return `${t.attributes?.remaining || "Paused"} (Paused)`;
-          if (t.state === "active" && t.attributes?.finishes_at) {
-            const o = Date.parse(t.attributes.finishes_at);
-            if (!isNaN(o)) {
-              const a = Math.max(0, Math.round((o - Date.now()) / 1e3)), l = Math.floor(a / 60), d = a % 60, p = Math.floor(l / 60), h = (l % 60).toString().padStart(2, "0"), c = d.toString().padStart(2, "0");
-              return p > 0 ? `${p}:${h}:${c}` : `${h}:${c}`;
-            }
-          }
-        }
-        if (r === "binary_sensor") {
-          const o = t.attributes?.device_class;
-          return o === "tamper" && t.state === "on" ? "⚠️ Tamper Detected" : o === "problem" && t.state === "on" ? "⚠️ Problem Detected" : o === "smoke" && t.state === "on" ? "🔥 Smoke Detected!" : o === "gas" && t.state === "on" ? "⚠️ Gas Detected!" : o === "moisture" && t.state === "on" ? "💧 Moisture Detected!" : this._formatForDuration(t.last_changed);
-        }
-        if (r === "vacuum") {
-          const o = t.state;
-          let a = o;
-          o === "cleaning" ? a = "🧹 Cleaning" : o === "docked" ? a = "🏠 Docked" : o === "returning" ? a = "🔄 Returning" : o === "paused" ? a = "⏸️ Paused" : o === "error" && (a = "⚠️ Error");
-          const l = t.attributes?.battery_level;
-          return l !== void 0 ? `${a} • 🔋${l}%` : a;
-        }
-        if (r === "weather") {
-          const o = t.attributes?.temperature, a = this.hass.config?.unit_system?.temperature || "°F", l = (t.state || "").replace(/-/g, " ");
-          return o !== void 0 ? `${o}${a} • ${l}` : l;
-        }
-        if (r === "climate") {
-          const o = t.state || "", a = t.attributes?.current_temperature, l = t.attributes?.temperature ?? t.attributes?.target_temp_high, d = t.attributes?.unit_of_measurement || this.hass.config?.unit_system?.temperature || "°", p = t.attributes?.preset_mode, h = t.attributes?.hvac_action, v = [a !== void 0 && l !== void 0 ? `${a}${d} → ${l}${d}` : l !== void 0 ? `${l}${d}` : "", h, p].filter(Boolean).join(" • ");
-          return v ? `${o} (${v})` : o;
-        }
-        if (r === "fan") {
-          const o = t.attributes?.percentage, a = t.attributes?.oscillating ? "∿ Oscillating" : "", l = t.attributes?.direction === "reverse" ? "⟲ Reverse" : "";
-          return [o !== void 0 ? `${o}%` : t.state, a, l].filter(Boolean).join(" • ");
-        }
-        if (r === "alarm_control_panel") {
-          const o = t.state;
-          if (o === "armed_home") return "🛡️ Armed Home";
-          if (o === "armed_away") return "🛡️ Armed Away";
-          if (o === "disarmed") return "Disarmed";
-          if (o === "triggered") return "⚠️ TRIGGERED";
-          if (o === "pending") return "⏳ Arming Pending...";
-          if (o === "arming") return "⏳ Arming...";
-        }
-        if (r === "lock") {
-          if (t.state === "locked") return "Locked";
-          if (t.state === "unlocked") return "Unlocked";
-          if (t.state === "jammed") return "Jammed (Alert!)";
-          if (t.state === "locking") return "Locking...";
-          if (t.state === "unlocking") return "Unlocking...";
-        }
-        if (r === "button" || r === "input_button")
-          return "Press to run";
-        if (r === "light" && t.state === "on") {
-          const o = t.attributes?.brightness, a = o !== void 0 ? Math.round(o / 255 * 100) : 100;
-          if (t.attributes?.color_temp_kelvin)
-            return `${a}% • ${t.attributes.color_temp_kelvin}K`;
-        }
-        if (t.attributes?.device_class === "timestamp" || t.attributes?.device_class === "date" || typeof t.state == "string" && (t.state.includes("T") || t.state.match(/^\d{4}-\d{2}-\d{2}/)) && !isNaN(Date.parse(t.state))) {
-          const o = this._formatRelativeTime(t.state);
-          if (o) return o;
-        }
-        if (t.attributes?.display_precision !== void 0 && !isNaN(Number(t.state))) {
-          const o = Number(t.attributes.display_precision), a = Number(t.state).toFixed(o), l = t.attributes?.unit_of_measurement ? ` ${t.attributes.unit_of_measurement}` : "";
-          return `${a}${l}`;
-        }
-        if (typeof this.hass.formatEntityState == "function")
-          try {
-            return this.hass.formatEntityState(t);
-          } catch {
-          }
-        return `${t.state} ${t.attributes?.unit_of_measurement || ""}`.trim();
-      }
-      case "last-changed":
-      case "last-changed-relative":
-      case "relative-time": {
-        const r = t.attributes?.last_triggered || t.last_changed;
-        return this._formatForDuration(r);
-      }
-      case "last-updated":
-      case "last-updated-relative":
-        return this._formatForDuration(t.last_updated);
-      case "last-triggered": {
-        const r = t.attributes?.last_triggered || t.last_changed;
-        return this._formatForDuration(r);
-      }
-      case "brightness": {
-        const r = t.attributes?.brightness;
-        return r !== void 0 ? `${Math.round(r / 255 * 100)}%` : "";
-      }
-      case "temperature": {
-        const r = t.attributes?.temperature ?? t.attributes?.current_temperature, o = t.attributes?.unit_of_measurement || this.hass.config?.unit_system?.temperature || "°C";
-        return r !== void 0 ? `${r} ${o}` : "";
-      }
-      case "humidity": {
-        const r = t.attributes?.humidity ?? t.attributes?.current_humidity, o = t.attributes?.unit_of_measurement || "%";
-        return r !== void 0 ? `${r}${o.startsWith("%") ? o : ` ${o}`}` : "";
-      }
-      case "battery": {
-        const r = t.attributes?.battery_level ?? t.attributes?.battery ?? (t.attributes?.device_class === "battery" ? t.state : void 0);
-        if (r !== void 0) {
-          const o = Number(r);
-          if (!isNaN(o)) {
-            let a = "#4caf50";
-            return o <= 20 ? a = "#f44336" : o <= 50 && (a = "#ff9800"), C`<span style="color: ${a}; font-weight: bold;">${o}%</span>`;
-          }
-          return `${r}%`;
-        }
-        return "";
-      }
-      case "none":
-      default:
-        return "";
-    }
+    return ir.getInfoContent(e, t, this.config, this.hass);
   }
-  _dispatchAction(e, t, i) {
-    const r = i || this.config.entity, o = r ? r.split(".")[0] : "", a = Mr.has(o);
-    let l = t;
-    if (l || (e === "double_tap" ? l = this.config.double_tap_action : e === "hold" ? l = this.config.hold_action || (a ? { action: "more-info" } : { action: "toggle" }) : this.config.tap_action && this.config.tap_action.action && this.config.tap_action.action !== "default" ? a && this.config.tap_action.action === "toggle" ? l = { action: "none" } : l = this.config.tap_action : l = a ? { action: "none" } : { action: "toggle" }), !(!l || l.action === "none")) {
-      if (l.action === "more-info") {
-        const d = l.entity || r;
+  _dispatchAction(e, t, r) {
+    const i = r || this.config.entity, a = i ? i.split(".")[0] : "", o = Oi.has(a);
+    let n = t;
+    if (n || (e === "double_tap" ? n = this.config.double_tap_action : e === "hold" ? n = this.config.hold_action || (o ? { action: "more-info" } : { action: "toggle" }) : this.config.tap_action && this.config.tap_action.action && this.config.tap_action.action !== "default" ? o && this.config.tap_action.action === "toggle" ? n = { action: "none" } : n = this.config.tap_action : n = o ? { action: "none" } : { action: "toggle" }), !(!n || n.action === "none")) {
+      if (n.action === "more-info") {
+        const d = n.entity || i;
         if (d) {
           this.dispatchEvent(new CustomEvent("hass-more-info", {
             detail: { entityId: d },
@@ -3031,36 +5189,36 @@ class ae extends Oe {
           return;
         }
       }
-      if (l.action === "toggle" && r) {
-        if (a)
+      if (n.action === "toggle" && i) {
+        if (o)
           return;
-        const d = o === "lock" ? this._isEntityActive(this.hass?.states[r]) ? "lock" : "unlock" : "toggle", p = ["lock", "cover"].includes(o) ? o : o === "group" ? "homeassistant" : o;
-        this.hass?.callService(p, d, { entity_id: r });
+        const d = a === "lock" ? this._isEntityActive(this.hass?.states[i]) ? "lock" : "unlock" : "toggle", h = ["lock", "cover"].includes(a) ? a : a === "group" ? "homeassistant" : a;
+        this.hass?.callService(h, d, { entity_id: i });
         return;
       }
-      if (l.action === "navigate" && l.navigation_path) {
-        history.pushState(null, "", l.navigation_path), window.dispatchEvent(new CustomEvent("location-changed", {
+      if (n.action === "navigate" && n.navigation_path) {
+        history.pushState(null, "", n.navigation_path), window.dispatchEvent(new CustomEvent("location-changed", {
           detail: { replace: !1 },
           bubbles: !0,
           composed: !0
         }));
         return;
       }
-      if (l.action === "url" && l.url_path) {
-        window.open(l.url_path, "_blank");
+      if (n.action === "url" && n.url_path) {
+        window.open(n.url_path, "_blank");
         return;
       }
-      if (l.action === "call-service" && l.service) {
-        const [d, p] = l.service.split(".", 2);
-        this.hass?.callService(d, p, l.data || l.service_data || {}, l.target);
+      if (n.action === "call-service" && n.service) {
+        const [d, h] = n.service.split(".", 2);
+        this.hass?.callService(d, h, n.data || n.service_data || {}, n.target);
         return;
       }
-      a && (!l.action || l.action === "toggle") || sr(this, this.hass, { ...this.config, entity: r }, e);
+      o && (!n.action || n.action === "toggle") || ni(this, this.hass, { ...this.config, entity: i }, e);
     }
   }
   _handleTap(e) {
     if (e.stopPropagation(), this._isSubElement(e)) return;
-    if (Date.now() - this._mountTime < 1500 || Date.now() - Be < 800) {
+    if (Date.now() - this._mountTime < 1500 || Date.now() - Oe < 800) {
       this._pointerDownReceived = !1;
       return;
     }
@@ -3076,13 +5234,13 @@ class ae extends Oe {
     }
     if (this._pointerDownTime && Date.now() - this._pointerDownTime > 600)
       return;
-    const i = (this.config.collapse_controls_trigger || "hold") === "double_tap";
-    if (!(i || this.config.double_tap_action && this.config.double_tap_action.action !== "none")) {
+    const r = (this.config.collapse_controls_trigger || "hold") === "double_tap";
+    if (!(r || this.config.double_tap_action && this.config.double_tap_action.action !== "none")) {
       R("light", this.config.haptic_feedback !== !1), this._dispatchAction("tap");
       return;
     }
     if (this._tapTimer) {
-      clearTimeout(this._tapTimer), this._tapTimer = null, R("medium", this.config.haptic_feedback !== !1), i && this._hasCollapsible() && (this._collapsed = !this._collapsed), this._dispatchAction("double_tap");
+      clearTimeout(this._tapTimer), this._tapTimer = null, R("medium", this.config.haptic_feedback !== !1), r && this._hasCollapsible() && (this._collapsed = !this._collapsed), this._dispatchAction("double_tap");
       return;
     }
     this._tapTimer = setTimeout(() => {
@@ -3090,22 +5248,22 @@ class ae extends Oe {
     }, 250);
   }
   _handleKeyDown(e) {
-    this._isSubElement(e) || Date.now() - this._mountTime < 1500 || Date.now() - Be < 800 || (e.key === "Enter" || e.key === " ") && (e.preventDefault(), R("light", this.config.haptic_feedback !== !1), this._dispatchAction("tap"));
+    this._isSubElement(e) || Date.now() - this._mountTime < 1500 || Date.now() - Oe < 800 || (e.key === "Enter" || e.key === " ") && (e.preventDefault(), R("light", this.config.haptic_feedback !== !1), this._dispatchAction("tap"));
   }
   _handleContextMenu(e) {
-    if (e.preventDefault(), e.stopPropagation(), Date.now() - this._mountTime < 1500 || Date.now() - Be < 800 || this._held) return;
+    if (e.preventDefault(), e.stopPropagation(), Date.now() - this._mountTime < 1500 || Date.now() - Oe < 800 || this._held) return;
     R("medium", this.config.haptic_feedback !== !1), (this.config.collapse_controls_trigger || "hold") === "hold" && this._hasCollapsible() ? this._collapsed = !this._collapsed : this.config.hold_action && this.config.hold_action.action !== "none" && this._dispatchAction("hold");
   }
   _handlePointerDown(e) {
-    this._isSubElement(e) || Date.now() - this._mountTime < 1500 || Date.now() - Be < 800 || this._activePointerId !== null && this._activePointerId !== e.pointerId || (this._activePointerId = e.pointerId, this._pointerDownReceived = !0, this._pointerDownTime = Date.now(), this._held = !1, this._moved = !1, this._canceled = !1, this._startX = e.clientX, this._startY = e.clientY, this._holdTimer = setTimeout(() => {
+    this._isSubElement(e) || Date.now() - this._mountTime < 1500 || Date.now() - Oe < 800 || this._activePointerId !== null && this._activePointerId !== e.pointerId || (this._activePointerId = e.pointerId, this._pointerDownReceived = !0, this._pointerDownTime = Date.now(), this._held = !1, this._moved = !1, this._canceled = !1, this._startX = e.clientX, this._startY = e.clientY, this._holdTimer = setTimeout(() => {
       if (this._moved || this._canceled) return;
       this._held = !0, this._holdTimer = null, this._tapTimer && (clearTimeout(this._tapTimer), this._tapTimer = null), R("heavy", this.config.haptic_feedback !== !1), (this.config.collapse_controls_trigger || "hold") === "hold" && this._hasCollapsible() ? this._collapsed = !this._collapsed : this.config.hold_action && this.config.hold_action.action !== "none" && this._dispatchAction("hold");
     }, 500));
   }
   _handlePointerMove(e) {
     if (this._isSubElement(e) || this._activePointerId !== null && this._activePointerId !== e.pointerId) return;
-    const t = e.clientX - this._startX, i = e.clientY - this._startY, r = Math.hypot(t, i), o = Math.max(1, Date.now() - this._pointerDownTime), a = r / o;
-    (r > 8 || a > 0.5) && (this._moved = !0, this._pointerDownReceived = !1, this._holdTimer && (clearTimeout(this._holdTimer), this._holdTimer = null));
+    const t = e.clientX - this._startX, r = e.clientY - this._startY, i = Math.hypot(t, r), a = Math.max(1, Date.now() - this._pointerDownTime), o = i / a;
+    (i > 8 || o > 0.5) && (this._moved = !0, this._pointerDownReceived = !1, this._holdTimer && (clearTimeout(this._holdTimer), this._holdTimer = null));
   }
   _handlePointerUp(e) {
     this._isSubElement(e) || (this._activePointerId = null, this._holdTimer && (clearTimeout(this._holdTimer), this._holdTimer = null));
@@ -3117,15 +5275,15 @@ class ae extends Oe {
     const t = e.target;
     return t ? t.tagName === "INPUT" || t.hasAttribute("data-ag-sub") ? !0 : !!t.closest?.("[data-ag-sub], .sub-button, .sub-color-picker, .sub-button-slider-container, .slider-container, .slider-google-wrap, .sub-button-google-slider, .color-picker") : !1;
   }
-  _handleSubPointerDown(e, t, i) {
+  _handleSubPointerDown(e, t, r) {
     e.stopPropagation(), this._subHeld = !1, this._subMoved = !1, this._subCanceled = !1, this._subPointerDownTime = Date.now(), this._subStartX = e.clientX, this._subStartY = e.clientY, this._subHoldTimer = setTimeout(() => {
-      this._subMoved || this._subCanceled || (this._subHeld = !0, this._subHoldTimer = null, R("heavy", this.config.haptic_feedback !== !1), this._dispatchAction("hold", i || { action: "more-info" }, t));
+      this._subMoved || this._subCanceled || (this._subHeld = !0, this._subHoldTimer = null, R("heavy", this.config.haptic_feedback !== !1), this._dispatchAction("hold", r || { action: "more-info" }, t));
     }, 500);
   }
   _handleSubPointerMove(e) {
     e.stopPropagation();
-    const t = e.clientX - this._subStartX, i = e.clientY - this._subStartY, r = Math.hypot(t, i), o = Math.max(1, Date.now() - this._subPointerDownTime), a = r / o;
-    (r > 8 || a > 0.5) && (this._subMoved = !0, this._subHoldTimer && (clearTimeout(this._subHoldTimer), this._subHoldTimer = null));
+    const t = e.clientX - this._subStartX, r = e.clientY - this._subStartY, i = Math.hypot(t, r), a = Math.max(1, Date.now() - this._subPointerDownTime), o = i / a;
+    (i > 8 || o > 0.5) && (this._subMoved = !0, this._subHoldTimer && (clearTimeout(this._subHoldTimer), this._subHoldTimer = null));
   }
   _handleSubPointerUp(e) {
     e.stopPropagation(), this._subHoldTimer && (clearTimeout(this._subHoldTimer), this._subHoldTimer = null);
@@ -3133,7 +5291,7 @@ class ae extends Oe {
   _handleSubPointerCancel(e) {
     e.stopPropagation(), this._subCanceled = !0, this._subMoved = !0, this._subHoldTimer && (clearTimeout(this._subHoldTimer), this._subHoldTimer = null);
   }
-  _handleSubTap(e, t, i, r, o) {
+  _handleSubTap(e, t, r, i, a) {
     if (e.stopPropagation(), this._subHoldTimer && (clearTimeout(this._subHoldTimer), this._subHoldTimer = null), this._subMoved || this._subCanceled) {
       this._subMoved = !1, this._subCanceled = !1;
       return;
@@ -3144,161 +5302,115 @@ class ae extends Oe {
     }
     if (this._subPointerDownTime && Date.now() - this._subPointerDownTime > 600)
       return;
-    const a = r && r.action !== "none", l = t || "sub_default", d = () => {
-      R("light", this.config.haptic_feedback !== !1), i && i.action && i.action !== "none" && i.action !== "default" ? this._dispatchAction("tap", i, t) : o ? o() : this._dispatchAction("tap", { action: "toggle" }, t);
+    const o = i && i.action !== "none", n = t || "sub_default", d = () => {
+      R("light", this.config.haptic_feedback !== !1), r && r.action && r.action !== "none" && r.action !== "default" ? this._dispatchAction("tap", r, t) : a ? a() : this._dispatchAction("tap", { action: "toggle" }, t);
     };
-    if (!a) {
+    if (!o) {
       d();
       return;
     }
-    const p = this._subTapTimerMap.get(l);
-    if (p) {
-      clearTimeout(p), this._subTapTimerMap.delete(l), R("medium", this.config.haptic_feedback !== !1), this._dispatchAction("double_tap", r, t);
+    const h = this._subTapTimerMap.get(n);
+    if (h) {
+      clearTimeout(h), this._subTapTimerMap.delete(n), R("medium", this.config.haptic_feedback !== !1), this._dispatchAction("double_tap", i, t);
       return;
     }
-    const h = setTimeout(() => {
-      this._subTapTimerMap.delete(l), d();
+    const u = setTimeout(() => {
+      this._subTapTimerMap.delete(n), d();
     }, 250);
-    this._subTapTimerMap.set(l, h);
+    this._subTapTimerMap.set(n, u);
   }
-  _handleSubContextMenu(e, t, i) {
-    e.preventDefault(), e.stopPropagation(), !this._subHeld && (R("medium", this.config.haptic_feedback !== !1), this._dispatchAction("hold", i || { action: "more-info" }, t));
+  _handleSubContextMenu(e, t, r) {
+    e.preventDefault(), e.stopPropagation(), !this._subHeld && (R("medium", this.config.haptic_feedback !== !1), this._dispatchAction("hold", r || { action: "more-info" }, t));
   }
   // --- THROTTLED SERVICE CALL HELPER ---
-  _throttledCall(e, t, i) {
-    const r = i ?? (pe.isPowerSaveActive(this.hass) ? 60 : 30), o = this._throttleMap.get(e) ?? 0, a = Date.now();
-    if (!(a - o < r)) {
-      this._throttleMap.set(e, a);
+  _throttledCall(e, t, r) {
+    const i = r ?? (ge.isPowerSaveActive(this.hass) ? 60 : 30), a = this._throttleMap.get(e) ?? 0, o = Date.now();
+    if (!(o - a < i)) {
+      this._throttleMap.set(e, o);
       try {
         t();
       } finally {
         setTimeout(() => {
-          this._throttleMap.get(e) === a && this._throttleMap.delete(e);
-        }, r + 50);
+          this._throttleMap.get(e) === o && this._throttleMap.delete(e);
+        }, i + 50);
       }
     }
   }
   _revertSlider(e, t) {
     e.value = String(t.initialVal), e.style.setProperty("--slider-pct", t.initialPct);
-    const r = e.closest(".slider-container, .sub-button-slider-container")?.querySelector(".slider-percent-badge, .sub-slider-pct");
-    r && (r.textContent = t.initialBadge);
+    const i = e.closest(".slider-container, .sub-button-slider-container")?.querySelector(".slider-percent-badge, .sub-slider-pct");
+    i && (i.textContent = t.initialBadge);
   }
-  _sliderInput(e, t, i, r, o, a, l) {
+  _sliderInput(e, t, r, i, a, o, n) {
     e.stopPropagation();
-    const d = e.target, p = this._sliderStateMap.get(d);
-    if (p?.isScrolling) {
-      this._revertSlider(d, p);
+    const d = e.target, h = this._sliderStateMap.get(d);
+    if (h?.isScrolling) {
+      this._revertSlider(d, h);
       return;
     }
-    const h = Number(d.value), c = isNaN(h) ? 0 : h, v = a ? a(c) : c;
-    if (p) {
-      if (p.rafPending) return;
-      p.rafPending = !0;
+    const u = Number(d.value), s = isNaN(u) ? 0 : u, f = o ? o(s) : s;
+    if (h) {
+      if (h.rafPending) return;
+      h.rafPending = !0;
     }
     requestAnimationFrame(() => {
-      if (p && (p.rafPending = !1), p?.isScrolling) {
-        this._revertSlider(d, p);
+      if (h && (h.rafPending = !1), h?.isScrolling) {
+        this._revertSlider(d, h);
         return;
       }
-      d.style.setProperty("--slider-pct", `${v}%`);
-      const g = d.closest(".slider-container, .sub-button-slider-container"), x = g?.querySelector(".slider-percent-badge, .sub-slider-pct");
-      if (x && (x.textContent = l ? l(c, v) : `${v}%`), t === "color_hue" && g) {
-        g.style.setProperty("--color-hue-val", `hsl(${c}, 100%, 50%)`);
-        const w = g.querySelector(".color-chip-badge span");
-        w && (w.style.background = `hsl(${c}, 100%, 50%)`);
+      d.style.setProperty("--slider-pct", `${f}%`);
+      const p = d.closest(".slider-container, .sub-button-slider-container"), v = p?.querySelector(".slider-percent-badge, .sub-slider-pct");
+      if (v && (v.textContent = n ? n(s, f) : `${f}%`), t === "color_hue" && p) {
+        p.style.setProperty("--color-hue-val", `hsl(${s}, 100%, 50%)`);
+        const m = p.querySelector(".color-chip-badge span");
+        m && (m.style.background = `hsl(${s}, 100%, 50%)`);
       }
     }), R("selection", this.config.haptic_feedback !== !1);
   }
-  _sliderChange(e, t, i, r) {
+  _sliderChange(e, t, r, i) {
     e.stopPropagation();
-    const o = e.target, a = this._sliderStateMap.get(o);
-    if (a?.isScrolling) {
-      this._revertSlider(o, a), a.isScrolling = !1;
+    const a = e.target, o = this._sliderStateMap.get(a);
+    if (o?.isScrolling) {
+      this._revertSlider(a, o), o.isScrolling = !1;
       return;
     }
-    const l = Number(o.value), d = isNaN(l) ? 0 : l;
-    if (!(a && d === a.initialVal)) {
-      if (t === "light" && i === "turn_on") {
-        const p = Math.round(d / 255 * 100);
-        if (d <= 3 || p <= 1) {
+    const n = Number(a.value), d = isNaN(n) ? 0 : n;
+    if (!(o && d === o.initialVal)) {
+      if (t === "light" && r === "turn_on") {
+        const h = Math.round(d / 255 * 100);
+        if (d <= 3 || h <= 1) {
           this.hass.callService("light", "turn_off", { entity_id: this.config.entity });
           return;
         }
       }
-      if (t === "fan" && i === "set_percentage" && d <= 0) {
+      if (t === "fan" && r === "set_percentage" && d <= 0) {
         this.hass.callService("fan", "turn_off", { entity_id: this.config.entity });
         return;
       }
-      this.hass.callService(t, i, { entity_id: this.config.entity, ...r(d) });
+      this.hass.callService(t, r, { entity_id: this.config.entity, ...i(d) });
     }
   }
   _getLightLiveColor(e) {
-    if (!e || !e.attributes || e.state !== "on") return null;
-    const t = e.attributes;
-    if (t.color_mode === "color_temp") {
-      const r = t.color_temp_kelvin ?? (t.color_temp ? Math.round(1e6 / t.color_temp) : 3e3), [o, a, l] = X(r);
-      return `rgb(${o}, ${a}, ${l})`;
-    }
-    if (Array.isArray(t.rgb_color) && t.rgb_color.length >= 3)
-      return `rgb(${t.rgb_color[0]}, ${t.rgb_color[1]}, ${t.rgb_color[2]})`;
-    if (Array.isArray(t.hs_color) && t.hs_color.length >= 2) {
-      const [r, o, a] = wt(t.hs_color[0], t.hs_color[1]);
-      return `rgb(${r}, ${o}, ${a})`;
-    }
-    if (Array.isArray(t.rgbw_color) && t.rgbw_color.length >= 3)
-      return `rgb(${t.rgbw_color[0]}, ${t.rgbw_color[1]}, ${t.rgbw_color[2]})`;
-    if (Array.isArray(t.rgbww_color) && t.rgbww_color.length >= 3)
-      return `rgb(${t.rgbww_color[0]}, ${t.rgbww_color[1]}, ${t.rgbww_color[2]})`;
-    if (t.color_temp_kelvin !== void 0 || t.color_temp !== void 0) {
-      const r = t.color_temp_kelvin ?? Math.round(1e6 / t.color_temp), [o, a, l] = X(r);
-      return `rgb(${o}, ${a}, ${l})`;
-    }
-    return e.state === "on" ? "var(--state-light-active-color, rgb(255, 205, 120))" : null;
+    return te.getLightLiveColor(e);
   }
-  _getLiveHex(e) {
-    if (!e?.attributes || e.state !== "on") return "#ffffff";
-    const t = e.attributes;
-    if (Array.isArray(t.rgb_color) && t.rgb_color.length >= 3)
-      return st(t.rgb_color);
-    if (Array.isArray(t.hs_color) && t.hs_color.length >= 2)
-      return st(wt(t.hs_color[0], t.hs_color[1]));
-    if (t.color_temp_kelvin !== void 0 || t.color_temp !== void 0) {
-      const o = t.color_temp_kelvin ?? Math.round(1e6 / t.color_temp);
-      return st(X(o));
-    }
-    const i = this._getLightLiveColor(e);
-    if (!i) return "#ffffff";
-    const r = Y(i);
-    return r ? st(r) : "#ffffff";
-  }
-  _getLiveHue(e) {
-    if (!e) return 0;
-    if (Array.isArray(e.attributes?.hs_color) && e.attributes.hs_color.length >= 1)
-      return Math.round(e.attributes.hs_color[0]) % 360;
-    if (Array.isArray(e.attributes?.rgb_color) && e.attributes.rgb_color.length >= 3) {
-      const [t, i, r] = e.attributes.rgb_color;
-      return Er(t, i, r);
-    }
-    return 0;
-  }
-  _handleColorInput(e, t, i, r) {
+  _handleColorInput(e, t, r, i) {
     e.stopPropagation();
-    const o = e.target.value;
-    if (!o) return;
-    const a = Y(o);
+    const a = e.target.value;
     if (!a) return;
-    const l = i || this.config.entity, d = () => {
-      this.hass.callService("light", "turn_on", { entity_id: l, rgb_color: a });
+    const o = K(a);
+    if (!o) return;
+    const n = r || this.config.entity, d = () => {
+      this.hass.callService("light", "turn_on", { entity_id: n, rgb_color: o });
     };
-    t ? this._throttledCall(r || "color_picker", d) : d();
+    t ? this._throttledCall(i || "color_picker", d) : d();
   }
   // --- RENDER ---
   render() {
     if (!this.config || !this.hass)
-      return C``;
+      return S``;
     const e = this.config.entity;
     if (!e)
-      return C`
+      return S`
         <ha-card class="warning-card">
           <ha-icon icon="mdi:alert-circle-outline"></ha-icon>
           <span>Please configure an entity in the visual editor.</span>
@@ -3306,56 +5418,56 @@ class ae extends Oe {
       `;
     const t = this.hass.states[e];
     if (!t)
-      return C`
+      return S`
         <ha-card class="warning-card">
           <ha-icon icon="mdi:help-circle-outline"></ha-icon>
           <span>Entity not found: <code>${e}</code></span>
         </ha-card>
       `;
-    const i = this.config.show_name !== !1 ? this._getInfoContent(this.config.primary_info, t) : "", r = this.config.show_state !== !1 ? this._getInfoContent(this.config.secondary_info, t) : "", o = this._isEntityActive(t), a = e.split(".")[0];
-    let l = "var(--primary-color)", d = null;
-    a === "climate" ? t.state === "heat" ? l = "var(--state-climate-heat-color, #ff7043)" : t.state === "cool" ? l = "var(--state-climate-cool-color, #42a5f5)" : t.state === "dry" ? l = "var(--state-climate-dry-color, #ab47bc)" : t.state === "fan_only" && (l = "var(--state-climate-fan_only-color, #26a69a)") : a === "light" ? (d = this._getLightLiveColor(t), d && (l = d)) : (a === "binary_sensor" || a === "lock" || a === "switch") && (l = "#d60000");
-    const p = this.config.color_type === "card";
-    let h = this._resolveColor(this.config.active_color);
-    (!h || this.config.use_light_color) && (a === "light" && d ? h = d : h = l);
-    let c = "var(--secondary-background-color, rgba(150, 150, 150, 0.2))";
-    a === "light" ? c = "#000000" : (a === "binary_sensor" || a === "lock" || a === "switch") && (c = "#03b500");
-    const v = this._resolveColor(this.config.inactive_color) || c, g = this.config.show_slider !== !1, x = a === "light", w = a === "cover", $ = a === "fan", T = a === "humidifier", u = a === "media_player", f = a === "number" || a === "input_number", k = a === "climate", A = this.config.hide_slider_when_off !== !1, m = this.config.hide_color_temp_when_off !== !1, b = this.config.hide_color_picker_when_off !== !1, M = this.config.hide_color_slider_when_off !== !1, n = t.attributes?.supported_color_modes;
-    let _ = t.attributes?.brightness !== void 0, y = !1, L = !1;
-    if (Array.isArray(n))
-      for (let P = 0; P < n.length; P++) {
-        const W = n[P];
-        W !== "onoff" && (_ = !0), W === "color_temp" && (y = !0), Ar.has(W) && (L = !0);
+    const r = this.config.show_name !== !1 ? this._getInfoContent(this.config.primary_info, t) : "", i = this.config.show_state !== !1 ? this._getInfoContent(this.config.secondary_info, t) : "", a = this._isEntityActive(t), o = e.split(".")[0];
+    let n = "var(--primary-color)", d = null;
+    o === "climate" ? t.state === "heat" ? n = "var(--state-climate-heat-color, #ff7043)" : t.state === "cool" ? n = "var(--state-climate-cool-color, #42a5f5)" : t.state === "dry" ? n = "var(--state-climate-dry-color, #ab47bc)" : t.state === "fan_only" && (n = "var(--state-climate-fan_only-color, #26a69a)") : o === "light" ? (d = this._getLightLiveColor(t), d && (n = d)) : (o === "binary_sensor" || o === "lock" || o === "switch") && (n = "#d60000");
+    const h = this.config.color_type === "card";
+    let u = this._resolveColor(this.config.active_color);
+    (!u || this.config.use_light_color) && (o === "light" && d ? u = d : u = n);
+    let s = "var(--secondary-background-color, rgba(150, 150, 150, 0.2))";
+    o === "light" ? s = "#000000" : (o === "binary_sensor" || o === "lock" || o === "switch") && (s = "#03b500");
+    const f = this._resolveColor(this.config.inactive_color) || s, p = this.config.show_slider !== !1, v = o === "light", m = o === "cover", b = o === "fan", l = o === "humidifier", _ = o === "media_player", g = o === "number" || o === "input_number", y = o === "climate", $ = this.config.hide_slider_when_off !== !1, x = this.config.hide_color_temp_when_off !== !1, k = this.config.hide_color_picker_when_off !== !1, T = this.config.hide_color_slider_when_off !== !1, M = t.attributes?.supported_color_modes;
+    let C = t.attributes?.brightness !== void 0, N = !1, P = !1;
+    if (Array.isArray(M))
+      for (let A = 0; A < M.length; A++) {
+        const X = M[A];
+        X !== "onoff" && (C = !0), X === "color_temp" && (N = !0), Ii.has(X) && (P = !0);
       }
-    const N = x && g && _ && (!A || o), K = t.attributes?.color_temp_kelvin ?? t.attributes?.color_temp, se = x && g && this.config.show_color_temp === !0 && (K !== void 0 || y) && (!m || o), me = this.config.color_picker_type !== "wheel", be = x && g && (this.config.show_color_slider === !0 || this.config.show_color_picker === !0 && me) && L && (!M || o), ve = x && g && this.config.show_color_picker === !0 && !me && L && (!b || o), V = t.state !== "unavailable" && t.state !== "unknown", ye = w && V && g && t.attributes?.current_position !== void 0, xe = $ && V && o && g && t.attributes?.percentage !== void 0, we = T && V && o && g && (t.attributes?.humidity !== void 0 || t.attributes?.target_humidity !== void 0), Se = u && V && o && g && t.attributes?.volume_level !== void 0, $e = f && V && g, ke = k && V && o && g && (t.attributes?.temperature !== void 0 || t.attributes?.target_temp_high !== void 0), Ie = (this.config.bg_opacity ?? 10) / 100, Ce = this.config.slider_color ? `--slider-color: ${this._resolveColor(this.config.slider_color)};` : p && o && !this.config.use_light_color ? "--slider-color: rgba(255, 255, 255, 0.95);" : `--slider-color: ${h};`, Te = this.config.slider_track_color ? `--slider-track-color: ${this._resolveColor(this.config.slider_track_color)};` : p && o ? "--slider-track-color: rgba(0, 0, 0, 0.25);" : "", D = this._calculateMultiStageFade(t, l, v), q = this.config.fade_target ?? "card", ne = this._resolveColor(this.config.bg_color);
-    let F;
-    D.activeFade && (q === "card" || q === "all" || p) ? F = D.currentColor : p ? a === "light" ? F = o ? d || h : this.config.inactive_color ? v : "#000000" : F = o ? h : v : ne ? F = ne : a === "light" && !o ? F = "#000000" : F = `rgba(150, 150, 150, ${Ie})`;
-    let le = this._resolveColor(this.config.active_color) || (a === "light" && d ? d : h) || "var(--primary-color)";
-    D.activeFade && (q === "all" || this.config.active_glow === !0) && (le = D.currentColor);
-    let U = "";
-    this.config.box_shadow === "soft" && (U = "box-shadow: 0 4px 10px rgba(0,0,0,0.1);"), this.config.box_shadow === "deep" && (U = "box-shadow: 0 10px 20px rgba(0,0,0,0.3);"), (this.config.box_shadow === "glow" || this.config.active_glow === !0) && (U = o || D.activeFade ? `box-shadow: 0 0 22px ${le}, 0 0 45px rgba(255, 255, 255, 0.18);` : "");
-    const Ae = this.config.active_glow === !0 || this.config.box_shadow === "glow" ? "card-active-glow" : "", O = t?.attributes?.device_class, j = a === "binary_sensor" && (O === "motion" || O === "occupancy" || O === "presence"), Me = a === "binary_sensor" && (O === "door" || O === "window" || O === "garage_door" || O === "opening"), ce = j && (o || D.activeFade && D.currentStage === 1) ? "motion-active" : "", Pe = Me && o ? "door-open" : "", Ee = a === "climate" && t?.attributes?.hvac_action ? `hvac-${t.attributes.hvac_action}` : "", Le = a === "cover" ? t?.state === "opening" ? "cover-opening" : t?.state === "closing" ? "cover-closing" : "" : "", J = `${this._staticCardClasses} ${Ae} ${ce} ${Pe} ${Ee} ${Le}`, Z = this._getSubButtons();
-    let z = "";
-    this.config.text_color_mode === "active_accent" && o ? z += `--primary-text-color: ${h}; ` : this.config.text_color_primary ? z += `--primary-text-color: ${this._resolveColor(this.config.text_color_primary)}; ` : p && o && (z += "--primary-text-color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.4); "), this.config.text_color_secondary ? z += `--secondary-text-color: ${this._resolveColor(this.config.text_color_secondary)}; ` : p && o && (z += "--secondary-text-color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.3); ");
-    const I = this.config.features_position === "inline", Ge = this.config.text_scrolling_primary || "none", Ve = this.config.text_scrolling_secondary || "none", ee = C`
-      ${N ? this._renderLightSlider(t) : S}
-      ${ye ? this._renderCoverSlider(t) : S}
-      ${xe ? this._renderFanSlider(t) : S}
-      ${we ? this._renderHumidifierSlider(t) : S}
-      ${Se ? this._renderMediaSlider(t) : S}
-      ${$e ? this._renderNumberSlider(t) : S}
-      ${ke ? this._renderClimateSlider(t) : S}
-    `, te = C`
-      ${se ? this._renderColorTempSlider(t) : S}
-      ${be ? this._renderColorSlider(t) : S}
-      ${ve ? this._renderColorPicker(t) : S}
-    `, Ne = N || ye || xe || we || Se || $e || ke, ie = se || be || ve, de = !I && ie || Z.length > 0, E = this.config.decay_slider_position ?? "bottom", G = Ct.sanitizeCustomStyles(this.config.custom_styles);
-    return C`
-      ${G ? C`<style>${si(G)}</style>` : S}
+    const F = v && p && C && (!$ || a), q = t.attributes?.color_temp_kelvin ?? t.attributes?.color_temp, ce = v && p && this.config.show_color_temp === !0 && (q !== void 0 || N) && (!x || a), ye = this.config.color_picker_type !== "wheel", xe = v && p && (this.config.show_color_slider === !0 || this.config.show_color_picker === !0 && ye) && P && (!T || a), we = v && p && this.config.show_color_picker === !0 && !ye && P && (!k || a), Y = t.state !== "unavailable" && t.state !== "unknown", Se = m && Y && p && t.attributes?.current_position !== void 0, $e = b && Y && a && p && t.attributes?.percentage !== void 0, Ce = l && Y && a && p && (t.attributes?.humidity !== void 0 || t.attributes?.target_humidity !== void 0), ke = _ && Y && a && p && t.attributes?.volume_level !== void 0, Te = g && Y && p, Me = y && Y && a && p && (t.attributes?.temperature !== void 0 || t.attributes?.target_temp_high !== void 0), We = (this.config.bg_opacity ?? 10) / 100, Ae = this.config.slider_color ? `--slider-color: ${this._resolveColor(this.config.slider_color)};` : h && a && !this.config.use_light_color ? "--slider-color: rgba(255, 255, 255, 0.95);" : `--slider-color: ${u};`, Pe = this.config.slider_track_color ? `--slider-track-color: ${this._resolveColor(this.config.slider_track_color)};` : h && a ? "--slider-track-color: rgba(0, 0, 0, 0.25);" : "", L = this._calculateMultiStageFade(t, n, f), J = this.config.fade_target ?? "card", de = this._resolveColor(this.config.bg_color);
+    let U;
+    L.activeFade && (J === "card" || J === "all" || h) ? U = L.currentColor : h ? o === "light" ? U = a ? d || u : this.config.inactive_color ? f : "#000000" : U = a ? u : f : de ? U = de : o === "light" && !a ? U = "#000000" : U = `rgba(150, 150, 150, ${We})`;
+    let ue = this._resolveColor(this.config.active_color) || (o === "light" && d ? d : u) || "var(--primary-color)";
+    L.activeFade && (J === "all" || this.config.active_glow === !0) && (ue = L.currentColor);
+    let G = "";
+    this.config.box_shadow === "soft" && (G = "box-shadow: 0 4px 10px rgba(0,0,0,0.1);"), this.config.box_shadow === "deep" && (G = "box-shadow: 0 10px 20px rgba(0,0,0,0.3);"), (this.config.box_shadow === "glow" || this.config.active_glow === !0) && (G = a || L.activeFade ? `box-shadow: 0 0 22px ${ue}, 0 0 45px rgba(255, 255, 255, 0.18);` : "");
+    const Ee = this.config.active_glow === !0 || this.config.box_shadow === "glow" ? "card-active-glow" : "", z = t?.attributes?.device_class, re = o === "binary_sensor" && (z === "motion" || z === "occupancy" || z === "presence"), Ne = o === "binary_sensor" && (z === "door" || z === "window" || z === "garage_door" || z === "opening"), pe = re && (a || L.activeFade && L.currentStage === 1) ? "motion-active" : "", Le = Ne && a ? "door-open" : "", De = o === "climate" && t?.attributes?.hvac_action ? `hvac-${t.attributes.hvac_action}` : "", He = o === "cover" ? t?.state === "opening" ? "cover-opening" : t?.state === "closing" ? "cover-closing" : "" : "", Z = `${this._staticCardClasses} ${Ee} ${pe} ${Le} ${De} ${He}`, Q = this._getSubButtons();
+    let I = "";
+    this.config.text_color_mode === "active_accent" && a ? I += `--primary-text-color: ${u}; ` : this.config.text_color_primary ? I += `--primary-text-color: ${this._resolveColor(this.config.text_color_primary)}; ` : h && a && (I += "--primary-text-color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.4); "), this.config.text_color_secondary ? I += `--secondary-text-color: ${this._resolveColor(this.config.text_color_secondary)}; ` : h && a && (I += "--secondary-text-color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.3); ");
+    const V = this.config.features_position === "inline", Ye = this.config.text_scrolling_primary || "none", Xe = this.config.text_scrolling_secondary || "none", ie = S`
+      ${F ? this._renderLightSlider(t) : w}
+      ${Se ? this._renderCoverSlider(t) : w}
+      ${$e ? this._renderFanSlider(t) : w}
+      ${Ce ? this._renderHumidifierSlider(t) : w}
+      ${ke ? this._renderMediaSlider(t) : w}
+      ${Te ? this._renderNumberSlider(t) : w}
+      ${Me ? this._renderClimateSlider(t) : w}
+    `, oe = S`
+      ${ce ? this._renderColorTempSlider(t) : w}
+      ${xe ? this._renderColorSlider(t) : w}
+      ${we ? this._renderColorPicker(t) : w}
+    `, Re = F || Se || $e || Ce || ke || Te || Me, ae = ce || xe || we, _e = !V && ae || Q.length > 0, E = this.config.decay_slider_position ?? "bottom", W = Ct.sanitizeCustomStyles(this.config.custom_styles);
+    return S`
+      ${W ? S`<style>${sr(W)}</style>` : w}
       <ha-card 
-        class="${J}" 
-        ?active=${o}
-        style="${this._staticCardStyles} background: ${F}; ${U} ${Ce} ${Te} ${z} --ag-glow-color: ${le}; --ag-active-color: ${h};"
+        class="${Z}" 
+        ?active=${a}
+        style="${this._staticCardStyles} background: ${U}; ${G} ${Ae} ${Pe} ${I} --ag-glow-color: ${ue}; --ag-active-color: ${u};"
         @click=${this._handleTap}
         @keydown=${this._handleKeyDown}
         @contextmenu=${this._handleContextMenu}
@@ -3364,1995 +5476,208 @@ class ae extends Oe {
         @pointerup=${this._handlePointerUp}
         @pointercancel=${this._handlePointerCancel}
       >
-        <div class="card-content ${I ? "features-inline" : ""}" style="justify-content: var(--ag-content-alignment);">
-          ${E === "top" ? this._renderDecaySlider(D) : S}
+        <div class="card-content ${V ? "features-inline" : ""}" style="justify-content: var(--ag-content-alignment);">
+          ${E === "top" ? this._renderDecaySlider(L) : w}
 
           <div class="info-container">
             <div class="info" style="${this._textOffsetStyle} ${this._textBoxWidth} text-align: var(--ag-text-alignment);">
-              ${i ? C`
-                <div class="text-marquee-container scroll-${Ge}" style="${this._primaryTextOffsetStyle}">
-                  <span class="primary scroll-content" style="${this._primaryTextStyle}">${i}</span>
-                </div>` : S}
-              ${r ? C`
-                <div class="text-marquee-container scroll-${Ve}" style="${this._secondaryTextOffsetStyle}">
-                  <span class="secondary scroll-content" style="${this._secondaryTextStyle}">${r}</span>
-                </div>` : S}
+              ${r ? S`
+                <div class="text-marquee-container scroll-${Ye}" style="${this._primaryTextOffsetStyle}">
+                  <span class="primary scroll-content" style="${this._primaryTextStyle}">${r}</span>
+                </div>` : w}
+              ${i ? S`
+                <div class="text-marquee-container scroll-${Xe}" style="${this._secondaryTextOffsetStyle}">
+                  <span class="secondary scroll-content" style="${this._secondaryTextStyle}">${i}</span>
+                </div>` : w}
             </div>
-            ${E === "inline" ? C`<div class="inline-sliders">${this._renderDecaySlider(D)}</div>` : S}
-            ${I && Ne ? C`<div class="inline-sliders" style="${this._mainSliderMarginOffsets}">${ee}</div>` : S}
-            ${I && ie ? C`<div class="inline-sliders ${this._collapsed ? "collapsed" : ""}">${te}</div>` : S}
+            ${E === "inline" ? S`<div class="inline-sliders">${this._renderDecaySlider(L)}</div>` : w}
+            ${V && Re ? S`<div class="inline-sliders" style="${this._mainSliderMarginOffsets}">${ie}</div>` : w}
+            ${V && ae ? S`<div class="inline-sliders ${this._collapsed ? "collapsed" : ""}">${oe}</div>` : w}
           </div>
           
-          ${E === "bottom" ? this._renderDecaySlider(D) : S}
-          ${!I && Ne ? C`<div class="features-container" style="${this._featuresOffsetStyle} ${this._mainSliderMarginOffsets}">${ee}</div>` : S}
+          ${E === "bottom" ? this._renderDecaySlider(L) : w}
+          ${!V && Re ? S`<div class="features-container" style="${this._featuresOffsetStyle} ${this._mainSliderMarginOffsets}">${ie}</div>` : w}
 
-          ${de ? C`
+          ${_e ? S`
             <div class="collapsible-wrapper ${this._collapsed ? "collapsed" : ""}">
-              ${!I && ie ? C`<div class="features-container" style="${this._featuresOffsetStyle}">${te}</div>` : S}
+              ${!V && ae ? S`<div class="features-container" style="${this._featuresOffsetStyle}">${oe}</div>` : w}
 
-              ${Z.length > 0 ? C`
+              ${Q.length > 0 ? S`
                 <div class="sub-buttons-container">
-                  ${ji(
-      Z,
-      (P) => P.key,
-      (P) => this._renderSubButton(P.entity || "", P.icon, P.color, P.bg !== !1, P.name, P.tapAction, P.holdAction, P.type, P.doubleTapAction, P.showState)
+                  ${jr(
+      Q,
+      (A) => A.key,
+      (A) => this._renderSubButton(A.entity || "", A.icon, A.color, A.bg !== !1, A.name, A.tapAction, A.holdAction, A.type, A.doubleTapAction, A.showState)
     )}
                 </div>
-              ` : S}
+              ` : w}
             </div>
-          ` : S}
+          ` : w}
 
         </div>
       </ha-card>
     `;
   }
+  _getSliderCallbacks() {
+    return {
+      onPointerDown: this._onSliderPointerDown,
+      onPointerMove: this._onSliderPointerMove,
+      onPointerUp: this._onSliderPointerUp,
+      onPointerCancel: this._onSliderPointerCancel,
+      onSliderInput: (e, t, r, i, a, o, n) => this._sliderInput(e, t, r, i, a, o, n),
+      onSliderChange: (e, t, r, i) => this._sliderChange(e, t, r, i),
+      onColorInput: (e, t, r, i) => this._handleColorInput(e, t, r, i),
+      callService: (e, t, r) => this.hass.callService(e, t, r),
+      forwardHaptic: (e) => R(e, this.config.haptic_feedback !== !1)
+    };
+  }
   // --- DECAY / COOLDOWN SLIDER COMPONENT ---
   _renderDecaySlider(e) {
     if (!this.config.show_decay_slider || !e.enabled || !e.activeFade)
-      return S;
-    const t = this.config.slider_style === "google", i = this.config.decay_slider_height ?? (t ? 32 : 10), r = this.config.slider_border_radius ?? (t ? 16 : 5), o = Math.max(0, 100 - e.progressPct);
-    return C`
+      return w;
+    const t = this.config.slider_style === "google", r = this.config.decay_slider_height ?? (t ? 32 : 10), i = this.config.slider_border_radius ?? (t ? 16 : 5), a = Math.max(0, 100 - e.progressPct);
+    return S`
       <div class="decay-slider-container" style="--decay-color: ${e.currentColor};">
-        <div class="decay-slider-track" style="height: ${i}px; border-radius: ${r}px;">
-          <div class="decay-slider-fill" style="width: ${o}%; background: ${e.currentColor}; border-radius: ${r}px;"></div>
+        <div class="decay-slider-track" style="height: ${r}px; border-radius: ${i}px;">
+          <div class="decay-slider-fill" style="width: ${a}%; background: ${e.currentColor}; border-radius: ${i}px;"></div>
           <span class="decay-slider-badge">${e.stageLabel}</span>
         </div>
       </div>
     `;
   }
-  // --- GENERIC SLIDER COMPONENT HELPER ---
-  _renderGenericSlider(e, t, i, r, o, a, l, d, p, h, c, v, g = "", x = "", w) {
-    const $ = this.config.slider_style === "google", T = $ && this.config.show_slider_percent !== !1 || this.config.show_slider_percent === !0, u = v ? v(a, l) : `${l}%`, f = w !== void 0 ? w : u, k = this.config.slider_stepped_movement === !1 ? "any" : o, A = e !== "color_temp" && e !== "color_hue", m = this.config.slider_style === "full", b = A && m ? "main-slider-full" : "";
-    let M = "";
-    if (A && m) {
-      const n = Number(this.config.slider_start_offset) || 0, _ = Number(this.config.slider_end_offset) || 0;
-      M = `left: ${n}px !important; right: ${_}px !important; width: calc(100% - ${n + _}px) !important;`;
-    } else e === "color_temp" ? M = this._colorTempMarginOffsets : e === "color_hue" ? M = this._colorHueMarginOffsets : M = this._mainSliderMarginOffsets;
-    return C`
-      <div class="slider-container ${g} ${b} ${$ ? "slider-google-wrap" : ""}" style="${M} ${x}">
-        <input type="range" min=${i} max=${r} step=${k} .value=${a}
-               aria-label="${t}"
-               style="--slider-pct: ${l}%;"
-               @pointerdown=${this._onSliderPointerDown}
-               @pointermove=${this._onSliderPointerMove}
-               @pointerup=${this._onSliderPointerUp}
-               @pointercancel=${this._onSliderPointerCancel}
-               @input=${(n) => this._sliderInput(n, e, d, p, h, c, v)}
-               @change=${(n) => this._sliderChange(n, d, p, h)} />
-        ${T && f ? C`<span class="slider-percent-badge">${f}</span>` : S}
-      </div>
-    `;
-  }
   // --- MULTI-DOMAIN SLIDER RENDERERS ---
   _renderLightSlider(e) {
-    const t = this._isEntityActive(e), i = e.attributes.brightness ?? 0, r = Math.max(0, Math.min(100, Math.round(i / 255 * 100))), o = this._getLightLiveColor(e), a = (this.config.use_light_color !== !1 || !this.config.slider_color) && o ? `--slider-color: ${o};` : "";
-    return this._renderGenericSlider(
-      "brightness",
-      "Brightness",
-      0,
-      255,
-      1,
-      i,
-      r,
-      "light",
-      "turn_on",
-      (l) => ({ brightness: l }),
-      (l) => Math.round(l / 255 * 100),
-      (l, d) => !t || d <= 0 ? "" : `${d}%`,
-      "",
-      a
-    );
+    return O.renderLightSlider(this.config, e, this._getSliderCallbacks(), this._mainSliderMarginOffsets);
   }
   _renderColorTempSlider(e) {
-    const t = this.config.color_temp_type || "gradient", i = e.attributes.color_temp_kelvin !== void 0 || e.attributes.min_color_temp_kelvin !== void 0 || e.attributes.max_color_temp_kelvin !== void 0, r = i ? e.attributes.min_color_temp_kelvin || 2e3 : e.attributes.min_mireds || 153, o = i ? e.attributes.max_color_temp_kelvin || 6500 : e.attributes.max_mireds || 500, a = i ? e.attributes.color_temp_kelvin || 3e3 : e.attributes.color_temp || 300, l = o - r, d = l > 0 ? Math.max(0, Math.min(100, Math.round((a - r) / l * 100))) : 0, p = i ? "color_temp_kelvin" : "color_temp", h = t === "google" || t === "gradient" && this.config.slider_style === "google", c = h ? 42 : t === "thin" ? 6 : 12, v = h ? 21 : t === "thin" ? 3 : 6, g = this.config.color_temp_height !== void 0 ? this.config.color_temp_height : this.config.slider_height ?? c, x = this.config.color_temp_border_radius !== void 0 ? this.config.color_temp_border_radius : this.config.slider_border_radius ?? v, w = i ? `${a} K` : `${a} mireds`;
-    if (t === "presets") {
-      const $ = Number(this.config.color_temp_start_offset) || 0, T = Number(this.config.color_temp_end_offset) || 0, u = [
-        $ ? `margin-left: ${$}px;` : "",
-        T ? `margin-right: ${T}px;` : ""
-      ].filter(Boolean).join(" ");
-      return C`
-        <div class="presets-row" style="display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; ${u}">
-          ${Lr.map((f) => {
-        const [k, A, m] = f.rgb, b = Math.abs(a - f.k) < 200, M = () => {
-          R("light", this.config.haptic_feedback !== !1), this.hass?.callService("light", "turn_on", { entity_id: this.config.entity, [p]: f.k });
-        };
-        return C`
-              <button 
-                type="button"
-                role="button"
-                aria-label="Color temperature preset: ${f.label}"
-                tabindex="0"
-                class="temp-preset-chip"
-                style="flex: 1; min-width: 48px; height: ${g}px; border-radius: ${x}px; border: ${b ? "2px solid #ffffff" : "1px solid rgba(150, 150, 150, 0.3)"}; background: rgba(${k}, ${A}, ${m}, 0.2); color: var(--primary-text-color); font-size: 11px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; box-shadow: ${b ? "0 0 8px rgba(" + k + "," + A + "," + m + ", 0.8)" : "none"};"
-                @keydown=${(n) => {
-          (n.key === "Enter" || n.key === " ") && (n.preventDefault(), n.stopPropagation(), M());
-        }}
-                @click=${(n) => {
-          n.stopPropagation(), M();
-        }}>
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: rgb(${k}, ${A}, ${m}); display: inline-block;"></span>
-                ${f.label}
-              </button>
-            `;
-      })}
-        </div>
-      `;
-    }
-    return this._renderGenericSlider(
-      "color_temp",
-      "Color Temperature",
-      r,
-      o,
-      1,
-      a,
-      d,
-      "light",
-      "turn_on",
-      ($) => ({ [p]: $ }),
-      ($) => l > 0 ? Math.round(($ - r) / l * 100) : 0,
-      ($) => i ? `${$} K` : `${$} mireds`,
-      `color-temp ${i ? "kelvin" : "mireds"} ${h ? "slider-google-wrap" : ""}`,
-      `--ag-slider-height: ${g}px; --ag-slider-radius: ${x}px;`,
-      w
-    );
+    return O.renderColorTempSlider(this.config, e, this._getSliderCallbacks(), this._colorTempMarginOffsets);
   }
   _renderColorSlider(e) {
-    const t = this.config.color_picker_type || "slider";
-    if (t === "wheel")
-      return this._renderColorPicker(e);
-    if (t === "swatches") {
-      const h = this._getLiveHex(e).toLowerCase(), c = this.config.color_slider_height !== void 0 ? this.config.color_slider_height : 32, v = this.config.color_slider_border_radius !== void 0 ? this.config.color_slider_border_radius : 8, g = Number(this.config.color_slider_start_offset) || 0, x = Number(this.config.color_slider_end_offset) || 0, w = [
-        g ? `margin-left: ${g}px;` : "",
-        x ? `margin-right: ${x}px;` : ""
-      ].filter(Boolean).join(" ");
-      return C`
-        <div class="swatches-palette-row" style="display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; ${w}">
-          ${Tt.map(($) => {
-        const T = h === $.hex.toLowerCase(), u = () => {
-          R("light", this.config.haptic_feedback !== !1), this.hass?.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: $.rgb });
-        };
-        return C`
-              <button 
-                type="button"
-                role="button"
-                aria-label="Color preset: ${$.label}"
-                tabindex="0"
-                class="color-swatch-chip"
-                title="${$.label}"
-                style="flex: 1; min-width: 28px; height: ${c}px; border-radius: ${v}px; background: ${$.hex}; border: ${T ? "2px solid #ffffff" : "1px solid rgba(0,0,0,0.2)"}; cursor: pointer; box-shadow: ${T ? "0 0 10px " + $.hex : "0 1px 3px rgba(0,0,0,0.3)"}; transition: transform 0.15s ease;"
-                @keydown=${(f) => {
-          (f.key === "Enter" || f.key === " ") && (f.preventDefault(), f.stopPropagation(), u());
-        }}
-                @click=${(f) => {
-          f.stopPropagation(), u();
-        }}>
-              </button>
-            `;
-      })}
-        </div>
-      `;
-    }
-    const i = this.config.slider_style === "google", r = this.config.color_slider_height !== void 0 ? this.config.color_slider_height : this.config.slider_height ?? (i ? 42 : 36), o = this.config.color_slider_border_radius !== void 0 ? this.config.color_slider_border_radius : this.config.slider_border_radius ?? (i ? 21 : 8), a = this._getLiveHue(e), l = `hsl(${a}, 100%, 50%)`, d = Math.round(a / 360 * 100);
-    let p;
-    return this.config.color_swatch_presets !== !1 && (p = C`
-        <div class="color-swatch-chips">
-          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Red Color" style="background: #f44336;" @click=${(h) => {
-      h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [244, 67, 54] });
-    }} @keydown=${(h) => {
-      (h.key === "Enter" || h.key === " ") && (h.preventDefault(), h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [244, 67, 54] }));
-    }}></span>
-          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Orange Color" style="background: #ff9800;" @click=${(h) => {
-      h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [255, 152, 0] });
-    }} @keydown=${(h) => {
-      (h.key === "Enter" || h.key === " ") && (h.preventDefault(), h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [255, 152, 0] }));
-    }}></span>
-          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Yellow Color" style="background: #ffeb3b;" @click=${(h) => {
-      h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [255, 235, 59] });
-    }} @keydown=${(h) => {
-      (h.key === "Enter" || h.key === " ") && (h.preventDefault(), h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [255, 235, 59] }));
-    }}></span>
-          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Green Color" style="background: #4caf50;" @click=${(h) => {
-      h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [76, 175, 80] });
-    }} @keydown=${(h) => {
-      (h.key === "Enter" || h.key === " ") && (h.preventDefault(), h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [76, 175, 80] }));
-    }}></span>
-          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Cyan Color" style="background: #00bcd4;" @click=${(h) => {
-      h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [0, 188, 212] });
-    }} @keydown=${(h) => {
-      (h.key === "Enter" || h.key === " ") && (h.preventDefault(), h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [0, 188, 212] }));
-    }}></span>
-          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Blue Color" style="background: #2196f3;" @click=${(h) => {
-      h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [33, 150, 243] });
-    }} @keydown=${(h) => {
-      (h.key === "Enter" || h.key === " ") && (h.preventDefault(), h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [33, 150, 243] }));
-    }}></span>
-          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Purple Color" style="background: #9c27b0;" @click=${(h) => {
-      h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [156, 39, 176] });
-    }} @keydown=${(h) => {
-      (h.key === "Enter" || h.key === " ") && (h.preventDefault(), h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [156, 39, 176] }));
-    }}></span>
-          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Pink Color" style="background: #e91e63;" @click=${(h) => {
-      h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [233, 30, 99] });
-    }} @keydown=${(h) => {
-      (h.key === "Enter" || h.key === " ") && (h.preventDefault(), h.stopPropagation(), this.hass.callService("light", "turn_on", { entity_id: this.config.entity, rgb_color: [233, 30, 99] }));
-    }}></span>
-        </div>
-      `), this._renderGenericSlider(
-      "color_hue",
-      "Light Color Hue",
-      0,
-      360,
-      1,
-      a,
-      d,
-      "light",
-      "turn_on",
-      (h) => {
-        const [c, v, g] = wt(h, 100);
-        return { rgb_color: [c, v, g] };
-      },
-      (h) => Math.round(h / 360 * 100),
-      (h) => `${h}°`,
-      `color-hue ${i ? "slider-google-wrap" : ""}`,
-      `--ag-slider-height: ${r}px; --ag-slider-radius: ${o}px; --color-hue-val: ${l};`,
-      p
-    );
+    return O.renderColorSlider(this.config, e, this._getSliderCallbacks(), this._colorHueMarginOffsets);
   }
   _renderColorPicker(e) {
-    const t = this._getLiveHex(e), i = this.config.color_slider_height !== void 0 ? this.config.color_slider_height : this.config.slider_height ?? 36, r = this.config.color_slider_border_radius !== void 0 ? this.config.color_slider_border_radius : this.config.slider_border_radius ?? 8;
-    return C`
-      <div class="color-picker" title="Adjust Light Color" style="height: ${i}px; border-radius: ${r}px;">
-        <input type="color" 
-               .value=${t} 
-               @input=${(o) => this._handleColorInput(o, !0)}
-               @change=${(o) => this._handleColorInput(o, !1)} />
-        <span class="color-label">Color (${t})</span>
-      </div>
-    `;
+    return O.renderColorPicker(this.config, e, this._getSliderCallbacks());
   }
   _renderCoverSlider(e) {
-    const t = e.attributes.current_position ?? (e.state === "open" || e.state === "opening" ? 100 : 0);
-    return this._renderGenericSlider(
-      "cover",
-      "Cover Position",
-      0,
-      100,
-      1,
-      t,
-      t,
-      "cover",
-      "set_cover_position",
-      (i) => ({ position: i }),
-      (i) => i,
-      (i, r) => `${r}%`
-    );
+    return O.renderCoverSlider(this.config, e, this._getSliderCallbacks(), this._mainSliderMarginOffsets);
   }
   _renderFanSlider(e) {
-    const t = e.attributes.percentage ?? 0, i = e.attributes.percentage_step ?? 1;
-    return this._renderGenericSlider(
-      "fan",
-      "Fan Speed",
-      0,
-      100,
-      i,
-      t,
-      t,
-      "fan",
-      "set_percentage",
-      (r) => {
-        const o = i > 1 ? Math.round(r / i) * i : r;
-        return { percentage: Math.min(100, Math.max(0, o)) };
-      },
-      (r) => r,
-      (r, o) => `${o}%`
-    );
+    return O.renderFanSlider(this.config, e, this._getSliderCallbacks(), this._mainSliderMarginOffsets);
   }
   _renderMediaSlider(e) {
-    const t = e.attributes.is_volume_muted === !0, i = t ? 0 : Math.round((e.attributes.volume_level ?? 0) * 100), r = t ? "Muted (0%)" : void 0;
-    return this._renderGenericSlider(
-      "media",
-      "Volume",
-      0,
-      100,
-      1,
-      i,
-      i,
-      "media_player",
-      "volume_set",
-      (o) => ({ volume_level: o / 100 }),
-      (o) => o,
-      (o, a) => t ? "Muted" : `${a}%`,
-      "media",
-      "",
-      r
-    );
+    return O.renderMediaSlider(this.config, e, this._getSliderCallbacks(), this._mainSliderMarginOffsets);
   }
   _renderNumberSlider(e) {
-    const t = Number(e.attributes.min ?? 0);
-    let i = Number(e.attributes.max ?? 100);
-    t >= i && (i = t + 100);
-    const r = Number(e.attributes.step ?? 1), o = Number(e.state), a = isNaN(o) ? t : o, l = i - t, d = l > 0 ? Math.max(0, Math.min(100, Math.round((a - t) / l * 100))) : 0, p = (this.config.entity || "number").split(".")[0], h = e.attributes.unit_of_measurement ? ` ${e.attributes.unit_of_measurement}` : "", c = r.toString(), v = c.includes(".") ? c.split(".")[1].length : 0;
-    return this._renderGenericSlider(
-      "number",
-      "Value",
-      t,
-      i,
-      r,
-      a,
-      d,
-      p,
-      "set_value",
-      (g) => ({ value: v > 0 ? Number(g.toFixed(v)) : Math.round(g) }),
-      (g) => l > 0 ? Math.round((g - t) / l * 100) : 0,
-      (g) => `${v > 0 ? Number(g).toFixed(v) : Math.round(Number(g))}${h}`
-    );
+    return O.renderNumberSlider(this.config, e, this._getSliderCallbacks(), this._mainSliderMarginOffsets);
   }
   _renderClimateSlider(e) {
-    const t = this.hass.config?.unit_system?.temperature === "°F" || this.hass.config?.unit_system?.temperature === "F", i = t ? "°F" : "°C", r = t ? 60 : 16, o = t ? 85 : 30, a = e.attributes.min_temp ?? r, l = e.attributes.max_temp ?? o, d = e.attributes.target_temp_step ?? e.attributes.target_temperature_step ?? (t ? 1 : 0.5), p = e.attributes.target_temp_low !== void 0 && e.attributes.target_temp_high !== void 0, h = e.attributes.temperature ?? e.attributes.target_temp_low ?? e.attributes.target_temp_high ?? a, c = l - a, v = c > 0 ? Math.max(0, Math.min(100, Math.round((h - a) / c * 100))) : 0;
-    return this._renderGenericSlider(
-      "climate",
-      "Temperature",
-      a,
-      l,
-      d,
-      h,
-      v,
-      "climate",
-      "set_temperature",
-      (g) => p ? { target_temp_low: g, target_temp_high: Math.min(l, g + (t ? 4 : 2)) } : { temperature: g },
-      (g) => c > 0 ? Math.round((g - a) / c * 100) : 0,
-      (g) => `${g}${i}`,
-      "climate-temp",
-      "",
-      `${h}${i}`
-    );
+    return O.renderClimateSlider(this.config, e, this.hass, this._getSliderCallbacks(), this._mainSliderMarginOffsets);
   }
   _renderHumidifierSlider(e) {
-    const t = e.attributes?.min_humidity ?? 0, i = e.attributes?.max_humidity ?? 100, r = e.attributes?.humidity ?? e.attributes?.target_humidity ?? t, o = i - t, a = o > 0 ? Math.max(0, Math.min(100, Math.round((r - t) / o * 100))) : 0;
-    return this._renderGenericSlider(
-      "humidifier",
-      "Humidity",
-      t,
-      i,
-      1,
-      r,
-      a,
-      "humidifier",
-      "set_humidity",
-      (l) => ({ humidity: l }),
-      (l) => o > 0 ? Math.round((l - t) / o * 100) : 0,
-      (l, d) => `${d}%`
-    );
+    return O.renderHumidifierSlider(this.config, e, this._getSliderCallbacks(), this._mainSliderMarginOffsets);
   }
   // --- EXTRACTED SUB-BUTTON RENDERERS ---
-  _renderSubSlider(e, t, i, r, o) {
-    const a = t || this.hass.states[this.config.entity || ""], l = e || this.config.entity || "", d = a?.attributes?.volume_level !== void 0 || a?.entity_id?.startsWith("media_player."), p = a?.attributes?.percentage !== void 0 || a?.entity_id?.startsWith("fan."), h = a?.attributes?.current_position !== void 0 || a?.entity_id?.startsWith("cover.");
-    let c = 0, v = 0, g = 255, x = "1", w = "turn_on", $ = "light", T = "brightness";
-    d ? (c = a?.attributes?.volume_level ?? 0, g = 1, x = "0.01", w = "set_volume_level", $ = "media_player", T = "volume_level") : p ? (c = a?.attributes?.percentage ?? 0, g = 100, x = "1", w = "set_percentage", $ = "fan", T = "percentage") : h ? (c = a?.attributes?.current_position ?? 0, g = 100, x = "1", w = "set_cover_position", $ = "cover", T = "position") : c = a?.attributes?.brightness ?? 0;
-    const u = Math.round(g === 1 ? c * 100 : g === 100 ? c : c / 255 * 100);
-    return i === "slider" ? C`
-        <div class="sub-button-slider-container ${o}" style="${r}" title="Level: ${u}%">
-          <input type="range" 
-                 min="${v}" 
-                 max=${g} 
-                 step=${x} 
-                 .value=${c}
-                 @pointerdown=${(f) => f.stopPropagation()}
-                 @input=${(f) => {
-      f.stopPropagation();
-      const k = parseFloat(f.target.value), A = Math.round(g === 1 ? k * 100 : g === 100 ? k : k / 255 * 100), m = f.target.closest(".sub-button-slider-container");
-      m && m.setAttribute("title", `Level: ${A}%`), this._throttledCall("sub_slider_" + l, () => {
-        this.hass?.callService($, w, { entity_id: l, [T]: k });
-      });
-    }}
-                 @change=${(f) => {
-      f.stopPropagation();
-      const k = parseFloat(f.target.value);
-      this.hass?.callService($, w, { entity_id: l, [T]: k });
-    }} />
-        </div>
-      ` : C`
-        <div class="sub-button-google-slider ${o}" style="${r} --slider-pct: ${u}%;" title="Level: ${u}%">
-          <input type="range" 
-                 min="${v}" 
-                 max=${g} 
-                 step=${x} 
-                 .value=${c}
-                 style="--slider-pct: ${u}%;"
-                 @pointerdown=${(f) => f.stopPropagation()}
-                 @input=${(f) => {
-      f.stopPropagation();
-      const k = parseFloat(f.target.value), A = Math.round(g === 1 ? k * 100 : g === 100 ? k : k / 255 * 100), m = f.target;
-      requestAnimationFrame(() => {
-        m.style.setProperty("--slider-pct", `${A}%`);
-        const b = m.closest(".sub-button-google-slider");
-        if (b) {
-          b.style.setProperty("--slider-pct", `${A}%`), b.title = `Level: ${A}%`;
-          const M = b.querySelector(".sub-slider-pct");
-          M && (M.textContent = `${A}%`);
-        }
-      }), this._throttledCall("sub_slider_" + l, () => {
-        this.hass?.callService($, w, { entity_id: l, [T]: k });
-      });
-    }}
-                 @change=${(f) => {
-      f.stopPropagation();
-      const k = parseFloat(f.target.value);
-      this.hass?.callService($, w, { entity_id: l, [T]: k });
-    }} />
-          <span class="sub-slider-pct">${u}%</span>
-        </div>
-      `;
+  _renderSubSlider(e, t, r, i, a) {
+    return O.renderSubSlider(
+      this.config,
+      this.hass,
+      e,
+      t,
+      r,
+      i,
+      a,
+      this._throttledCall.bind(this)
+    );
   }
-  _renderSubColorPicker(e, t, i, r, o, a) {
-    const l = t || this.hass.states[this.config.entity || ""], d = this._getLiveHex(l);
-    return C`
-      <div class="sub-button sub-color-picker ${r}" 
-           tabindex="0" 
-           role="button" 
-           title="Select Color (${d})" 
-           style="${i} background: ${d} !important; border: 2px solid rgba(255,255,255,0.7); box-shadow: 0 1px 4px rgba(0,0,0,0.3);"
-           @keydown=${(p) => {
-      (p.key === "Enter" || p.key === " ") && (p.preventDefault(), p.currentTarget.querySelector("input")?.click());
-    }}>
-        <input type="color" 
-               aria-label="Color Picker"
-               .value=${d} 
-               @input=${(p) => this._handleColorInput(p, !0, e || this.config.entity, "sub_color_picker_" + e)}
-               @change=${(p) => this._handleColorInput(p, !1, e || this.config.entity)} />
-        ${o ? C`<span class="sub-button-label" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">${o}</span>` : S}
-        ${a ? C`<span class="sub-button-state" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">${a}</span>` : S}
-      </div>
-    `;
+  _renderSubColorPicker(e, t, r, i, a, o) {
+    return O.renderSubColorPicker(
+      this.hass,
+      e,
+      t,
+      r,
+      i,
+      this._getSliderCallbacks(),
+      a,
+      o
+    );
   }
-  _renderSubButton(e, t, i, r = !0, o, a, l, d = "button", p, h = !1) {
-    const c = e ? this.hass?.states[e] : this.hass?.states[this.config.entity || ""], v = this._isEntityActive(c), g = i ? `color: ${i};` : "", x = r ? "" : "no-bg", w = i ? this._resolveColor(i) : void 0;
+  _renderSubButton(e, t, r, i = !0, a, o, n, d = "button", h, u = !1) {
+    const s = e ? this.hass?.states[e] : this.hass?.states[this.config.entity || ""], f = this._isEntityActive(s), p = r ? `color: ${r};` : "", v = i ? "" : "no-bg", m = r ? this._resolveColor(r) : void 0;
     if (d === "slider" || d === "google_slider") {
-      const n = i ? `--primary-color: ${i}; --slider-color: ${i};` : "";
-      return this._renderSubSlider(e, c, d, n, x);
+      const C = r ? `--primary-color: ${r}; --slider-color: ${r};` : "";
+      return this._renderSubSlider(e, s, d, C, v);
     }
-    let $;
-    h && c && ($ = this._getInfoContent("state", c));
-    const T = (e || this.config.entity || "").split(".")[0];
-    if (d === "color_picker" && (T === "light" || !e && this.config.entity?.startsWith("light.")))
-      return this._renderSubColorPicker(e, c, g, x, o, $);
-    let u = t, f = "", k = v, A = "", m = o, b;
-    if (a && a.action && a.action !== "none" && a.action !== "default")
-      u || (u = c?.attributes?.icon || "mdi:checkbox-blank-circle");
-    else
-      switch (d) {
-        case "play_pause": {
-          const n = c?.state === "playing";
-          k = n, u || (u = n ? "mdi:pause" : "mdi:play"), f = n ? "Pause" : "Play", b = () => {
-            this.hass?.callService("media_player", "media_play_pause", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "next": {
-          u || (u = "mdi:skip-next"), f = "Next Track", b = () => {
-            this.hass?.callService("media_player", "media_next_track", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "previous": {
-          u || (u = "mdi:skip-previous"), f = "Previous Track", b = () => {
-            this.hass?.callService("media_player", "media_previous_track", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "vol_up": {
-          u || (u = "mdi:volume-plus"), f = "Volume +5%", m || (m = "+5%"), b = () => {
-            this.hass?.callService("media_player", "volume_up", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "vol_down": {
-          u || (u = "mdi:volume-minus"), f = "Volume -5%", m || (m = "-5%"), b = () => {
-            this.hass?.callService("media_player", "volume_down", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "mute": {
-          const n = c?.attributes?.is_volume_muted === !0;
-          k = n, u || (u = n ? "mdi:volume-off" : "mdi:volume-high"), f = n ? "Unmute" : "Mute", b = () => {
-            this.hass?.callService("media_player", "volume_mute", { entity_id: e || this.config.entity, is_volume_muted: !n });
-          };
-          break;
-        }
-        case "source": {
-          const n = c?.attributes?.source || "", _ = c?.attributes?.source_list || [], y = _.length > 0 ? _[(_.indexOf(n) + 1) % _.length] || _[0] : n;
-          u || (u = "mdi:import"), f = `Source: ${n} -> ${y}`, m || (m = n || "Source"), b = () => {
-            y && this.hass?.callService("media_player", "select_source", { entity_id: e || this.config.entity, source: y });
-          };
-          break;
-        }
-        case "sound_mode": {
-          const n = c?.attributes?.sound_mode || "", _ = c?.attributes?.sound_mode_list || [], y = _.length > 0 ? _[(_.indexOf(n) + 1) % _.length] || _[0] : n;
-          u || (u = "mdi:surround-sound"), f = `Sound: ${n} -> ${y}`, m || (m = n || "Sound"), b = () => {
-            y && this.hass?.callService("media_player", "select_sound_mode", { entity_id: e || this.config.entity, sound_mode: y });
-          };
-          break;
-        }
-        case "shuffle": {
-          const n = c?.attributes?.shuffle === !0;
-          k = n, u || (u = n ? "mdi:shuffle" : "mdi:shuffle-disabled"), f = n ? "Shuffle: On" : "Shuffle: Off", b = () => {
-            this.hass?.callService("media_player", "shuffle_set", { entity_id: e || this.config.entity, shuffle: !n });
-          };
-          break;
-        }
-        case "repeat": {
-          const n = c?.attributes?.repeat || "off", _ = ["off", "all", "one"], y = _[(_.indexOf(n) + 1) % _.length] || "off";
-          k = n !== "off", u || (u = n === "one" ? "mdi:repeat-once" : n === "all" ? "mdi:repeat" : "mdi:repeat-off"), f = `Repeat: ${n} -> ${y}`, m || (m = n), b = () => {
-            this.hass?.callService("media_player", "repeat_set", { entity_id: e || this.config.entity, repeat: y });
-          };
-          break;
-        }
-        case "chime": {
-          u || (u = "mdi:bell-ring-outline"), f = "Play Chime", b = () => {
-            this.hass?.callService("chime_tts", "say", { entity_id: e || this.config.entity, message: "ding-dong" }).catch(() => {
-              this.hass?.callService("media_player", "media_play", { entity_id: e || this.config.entity });
-            });
-          };
-          break;
-        }
-        case "tts_announce": {
-          u || (u = "mdi:bullhorn-variant-outline"), f = "Voice Announcement", b = () => {
-            this.hass?.callService("tts", "speak", { media_player_entity_id: e || this.config.entity, message: "Attention: Test announcement" }).catch(() => {
-              this.hass?.callService("tts", "google_translate_say", { entity_id: e || this.config.entity, message: "Attention: Test announcement" });
-            });
-          };
-          break;
-        }
-        case "media_zone": {
-          u || (u = "mdi:speaker-multiple"), f = "Group Speakers / Zone", b = () => {
-            this.hass?.callService("media_player", "join", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "media_preset": {
-          u || (u = "mdi:radio-tower"), f = "Play Radio Stream / Preset", b = () => {
-            this.hass?.callService("media_player", "play_media", {
-              entity_id: e || this.config.entity,
-              media_content_id: "http://stream.live.vc.bbcmedia.co.uk/bbc_radio_one",
-              media_content_type: "music"
-            });
-          };
-          break;
-        }
-        case "door_hold": {
-          u || (u = "mdi:door-open"), f = "Hold Gate / Door Open", b = () => {
-            this.hass?.callService("cover", "open_cover", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "aux_heat": {
-          const n = c?.attributes?.aux_heat === "on" || c?.attributes?.aux_heat === !0;
-          k = n, u || (u = n ? "mdi:radiator" : "mdi:radiator-disabled"), f = n ? "Disable Aux Heat" : "Enable Aux Heat", b = () => {
-            this.hass?.callService("climate", "set_aux_heat", { entity_id: e || this.config.entity, aux_heat: !n });
-          };
-          break;
-        }
-        case "cover_preset": {
-          u || (u = "mdi:window-shutter"), f = "Go to Shading Position (50%)", b = () => {
-            this.hass?.callService("cover", "set_cover_position", { entity_id: e || this.config.entity, position: 50 });
-          };
-          break;
-        }
-        case "temp_up": {
-          const _ = this.hass?.config?.unit_system?.temperature === "°F" || this.hass?.config?.unit_system?.temperature === "F" ? 1 : 0.5, y = Number(c?.attributes?.temperature ?? c?.attributes?.target_temp_high ?? 20), L = Number(c?.attributes?.max_temp ?? 35), N = Math.min(L, y + _);
-          u || (u = "mdi:thermometer-chevron-up"), f = `Temperature +${_}°`, m || (m = `+${_}°`), b = () => {
-            this.hass?.callService("climate", "set_temperature", { entity_id: e || this.config.entity, temperature: N });
-          };
-          break;
-        }
-        case "temp_down": {
-          const _ = this.hass?.config?.unit_system?.temperature === "°F" || this.hass?.config?.unit_system?.temperature === "F" ? 1 : 0.5, y = Number(c?.attributes?.temperature ?? c?.attributes?.target_temp_low ?? 20), L = Number(c?.attributes?.min_temp ?? 10), N = Math.max(L, y - _);
-          u || (u = "mdi:thermometer-chevron-down"), f = `Temperature -${_}°`, m || (m = `-${_}°`), b = () => {
-            this.hass?.callService("climate", "set_temperature", { entity_id: e || this.config.entity, temperature: N });
-          };
-          break;
-        }
-        case "fan_oscillate": {
-          const n = c?.attributes?.oscillating === !0;
-          k = n, u || (u = n ? "mdi:arrow-oscillating" : "mdi:fan-off"), f = n ? "Stop Oscillation" : "Start Oscillation", b = () => {
-            this.hass?.callService("fan", "oscillate", { entity_id: e || this.config.entity, oscillating: !n });
-          };
-          break;
-        }
-        case "fan_direction": {
-          const n = c?.attributes?.direction || "forward", _ = n === "forward" ? "reverse" : "forward";
-          k = n === "reverse", u || (u = n === "reverse" ? "mdi:rotate-left" : "mdi:rotate-right"), f = `Direction: ${n} -> ${_}`, m || (m = n), b = () => {
-            this.hass?.callService("fan", "set_direction", { entity_id: e || this.config.entity, direction: _ });
-          };
-          break;
-        }
-        case "humidifier_mode": {
-          const n = c?.attributes?.mode || c?.state || "auto", _ = c?.attributes?.available_modes || ["auto", "eco", "boost", "sleep"], y = _[(_.indexOf(n) + 1) % _.length] || "auto";
-          u || (u = "mdi:water-sync"), f = `Humidifier Mode: ${n} -> ${y}`, m || (m = n), b = () => {
-            this.hass?.callService("humidifier", "set_mode", { entity_id: e || this.config.entity, mode: y });
-          };
-          break;
-        }
-        case "siren_toggle": {
-          const n = c?.state === "on";
-          k = n, u || (u = n ? "mdi:bullhorn" : "mdi:bullhorn-outline"), f = n ? "Turn Off Siren" : "Trigger Siren", b = () => {
-            this.hass?.callService("siren", "toggle", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "open_close": {
-          const n = c?.state === "open" || c?.state === "on" || c?.attributes?.current_position !== void 0 && c.attributes.current_position > 0;
-          k = n;
-          const _ = c?.attributes?.device_class;
-          u || (_ === "garage" || _ === "garage_door" ? u = n ? "mdi:garage-open" : "mdi:garage" : _ === "blind" || _ === "shade" ? u = n ? "mdi:blinds-open" : "mdi:blinds" : _ === "curtain" ? u = n ? "mdi:curtains-open" : "mdi:curtains" : _ === "damper" ? u = n ? "mdi:circle-slice-8" : "mdi:circle-outline" : u = n ? "mdi:window-shutter-open" : "mdi:window-shutter"), f = n ? "Close" : "Open", b = () => {
-            this.hass?.callService("cover", "toggle", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "stop": {
-          u || (u = "mdi:stop"), f = "Stop", b = () => {
-            this.hass?.callService("cover", "stop_cover", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "open_tilt": {
-          u || (u = "mdi:arrow-top-right-bottom-left"), f = "Open Tilt", b = () => {
-            this.hass?.callService("cover", "open_cover_tilt", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "close_tilt": {
-          u || (u = "mdi:arrow-bottom-left-top-right"), f = "Close Tilt", b = () => {
-            this.hass?.callService("cover", "close_cover_tilt", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "stop_tilt": {
-          u || (u = "mdi:stop"), f = "Stop Tilt", b = () => {
-            this.hass?.callService("cover", "stop_cover_tilt", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "lock_unlock": {
-          const n = c?.state === "locked", _ = c?.state === "jammed";
-          k = !n, _ && (A = "lock-jammed"), u || (u = _ ? "mdi:lock-alert" : n ? "mdi:lock" : "mdi:lock-open-variant"), f = _ ? "Jammed (Alert!)" : n ? "Unlock" : "Lock", b = () => {
-            this.hass?.callService("lock", n ? "unlock" : "lock", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "fan_speed": {
-          const n = c?.attributes?.percentage ?? 0;
-          u || (u = "mdi:fan"), v && (A = "anim-spin"), f = `Speed: ${n}%`, m || (m = n > 0 ? `${n}%` : "Off"), b = () => {
-            let _ = 33;
-            n >= 90 ? _ = 0 : n >= 60 ? _ = 100 : n >= 30 && (_ = 66), this.hass?.callService("fan", "set_percentage", { entity_id: e || this.config.entity, percentage: _ });
-          };
-          break;
-        }
-        case "fan_mode": {
-          const n = c?.attributes?.fan_mode || "auto", _ = c?.attributes?.fan_modes || ["auto", "low", "medium", "high"], y = _[(_.indexOf(n) + 1) % _.length] || "auto";
-          u || (u = "mdi:fan"), f = `Fan Mode: ${n} -> ${y}`, m || (m = n), b = () => {
-            this.hass?.callService("climate", "set_fan_mode", { entity_id: e || this.config.entity, fan_mode: y });
-          };
-          break;
-        }
-        case "swing_mode": {
-          const n = c?.attributes?.swing_mode || "off", _ = c?.attributes?.swing_modes || ["off", "vertical", "horizontal", "both"], y = _[(_.indexOf(n) + 1) % _.length] || "off";
-          u || (u = "mdi:arrow-split-horizontal"), f = `Swing: ${n} -> ${y}`, m || (m = n), b = () => {
-            this.hass?.callService("climate", "set_swing_mode", { entity_id: e || this.config.entity, swing_mode: y });
-          };
-          break;
-        }
-        case "climate_preset": {
-          const n = c?.attributes?.preset_mode || "none", _ = c?.attributes?.preset_modes || ["eco", "comfort", "boost", "away", "sleep", "none"], y = _[(_.indexOf(n) + 1) % _.length] || "none";
-          u || (n === "eco" ? u = "mdi:leaf" : n === "boost" ? u = "mdi:rocket-launch" : n === "away" ? u = "mdi:home-export-outline" : n === "sleep" ? u = "mdi:bed" : u = "mdi:thermostat"), f = `Preset: ${n} -> ${y}`, m || (m = n), b = () => {
-            this.hass?.callService("climate", "set_preset_mode", { entity_id: e || this.config.entity, preset_mode: y });
-          };
-          break;
-        }
-        case "clean": {
-          const n = c?.state === "cleaning";
-          k = n, u || (u = n ? "mdi:pause" : "mdi:robot-vacuum"), f = n ? "Pause Vacuum" : "Start Vacuum", b = () => {
-            this.hass?.callService("vacuum", n ? "pause" : "start", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "dock": {
-          u || (u = "mdi:home-import-outline"), f = "Return to Dock", b = () => {
-            this.hass?.callService("vacuum", "return_to_base", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "locate": {
-          u || (u = "mdi:map-marker-question-outline"), f = "Locate", b = () => {
-            this.hass?.callService("vacuum", "locate", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "clean_zone": {
-          u || (u = "mdi:map-marker-radius-outline"), f = "Zone / Room Clean", b = () => {
-            this.hass?.callService("vacuum", "clean_spot", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "spot_clean": {
-          u || (u = "mdi:target-variant"), f = "Spot Clean Mode", b = () => {
-            this.hass?.callService("vacuum", "clean_spot", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "alarm_keypad": {
-          u || (u = "mdi:dialpad"), f = "Open PIN Keypad", b = () => {
-            this._dispatchAction("tap", { action: "more-info" }, e || this.config.entity);
-          };
-          break;
-        }
-        case "valve_close": {
-          const n = c?.state === "closed" || c?.state === "off";
-          k = !n, u || (u = n ? "mdi:valve-closed" : "mdi:valve-open"), f = n ? "Valve is Closed" : "Emergency Close Valve", b = () => {
-            (e || this.config.entity || "").split(".")[0] === "valve" ? this.hass?.callService("valve", "close_valve", { entity_id: e || this.config.entity }) : this.hass?.callService("switch", "turn_off", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "pool_speed": {
-          const n = c?.attributes?.percentage ?? 50, _ = n > 50 ? 30 : 100;
-          u || (u = "mdi:pool"), f = `Pool Speed: ${n}% -> ${_}%`, m || (m = `${n}%`), b = () => {
-            this.hass?.callService("fan", "set_percentage", { entity_id: e || this.config.entity, percentage: _ });
-          };
-          break;
-        }
-        case "vacuum_fan_speed": {
-          const n = c?.attributes?.fan_speed || "standard", _ = c?.attributes?.fan_speed_list || ["quiet", "standard", "strong", "turbo"], y = _[(_.indexOf(n) + 1) % _.length] || "standard";
-          u || (u = "mdi:fan"), f = `Suction: ${n} -> ${y}`, m || (m = n), b = () => {
-            this.hass?.callService("vacuum", "set_fan_speed", { entity_id: e || this.config.entity, fan_speed: y });
-          };
-          break;
-        }
-        case "counter_inc": {
-          u || (u = "mdi:plus-box"), f = "Increment Counter (+1)", m || (m = "+1"), b = () => {
-            this.hass?.callService("counter", "increment", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "counter_dec": {
-          u || (u = "mdi:minus-box"), f = "Decrement Counter (-1)", m || (m = "-1"), b = () => {
-            this.hass?.callService("counter", "decrement", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "hvac_mode": {
-          const n = c?.state || "off", _ = c?.attributes?.hvac_modes || ["off", "heat", "cool", "auto"], y = _[(_.indexOf(n) + 1) % _.length] || "auto";
-          k = n !== "off", u || (n === "heat" ? u = "mdi:fire" : n === "cool" ? u = "mdi:snowflake" : n === "dry" ? u = "mdi:water-percent" : n === "fan_only" ? u = "mdi:fan" : n === "auto" ? u = "mdi:thermostat-auto" : u = "mdi:power"), f = `Mode: ${n} -> Next: ${y}`, m || (m = n), b = () => {
-            this.hass?.callService("climate", "set_hvac_mode", { entity_id: e || this.config.entity, hvac_mode: y });
-          };
-          break;
-        }
-        case "light_effect": {
-          const n = c?.attributes?.effect_list || [], _ = c?.attributes?.effect || "None", y = n.length > 0 ? n[(n.indexOf(_) + 1) % n.length] || n[0] : "None";
-          u || (u = "mdi:creation"), k = _ !== "None" && _ !== "off" && v, f = `Effect: ${_} -> Next: ${y}`, m || (m = _ !== "None" ? _ : "Effect"), b = () => {
-            n.length > 0 && this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, effect: y });
-          };
-          break;
-        }
-        case "effect_next": {
-          const n = c?.attributes?.effect_list || [], _ = c?.attributes?.effect || "None", y = n.length > 0 ? n[(n.indexOf(_) + 1) % n.length] || n[0] : "None";
-          u || (u = "mdi:arrow-right-bold-circle-outline"), f = `Next Effect: ${y}`, m || (m = y), b = () => {
-            n.length > 0 && this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, effect: y });
-          };
-          break;
-        }
-        case "effect_prev": {
-          const n = c?.attributes?.effect_list || [], _ = c?.attributes?.effect || "None", y = n.indexOf(_), L = y <= 0 ? n.length - 1 : y - 1, N = n.length > 0 ? n[L] : "None";
-          u || (u = "mdi:arrow-left-bold-circle-outline"), f = `Previous Effect: ${N}`, m || (m = N), b = () => {
-            n.length > 0 && this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, effect: N });
-          };
-          break;
-        }
-        case "white_mode": {
-          u || (u = "mdi:white-balance-sunny"), f = "Set Neutral White (4000K)", b = () => {
-            this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, color_temp: 250 });
-          };
-          break;
-        }
-        case "brightness": {
-          const n = c?.attributes?.brightness, _ = n !== void 0 ? Math.round(n / 255 * 100) : 0;
-          u || (u = "mdi:brightness-6"), f = `Brightness: ${_}%`, m || (m = `${_}%`), b = () => {
-            let y = 25;
-            _ >= 85 ? y = 0 : _ >= 60 ? y = 100 : _ >= 35 ? y = 75 : _ >= 10 && (y = 50), y === 0 ? this.hass?.callService("light", "turn_off", { entity_id: e || this.config.entity }) : this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, brightness_pct: y });
-          };
-          break;
-        }
-        case "garage_toggle": {
-          const n = c?.state === "open" || c?.state === "opening";
-          k = n, u || (u = n ? "mdi:garage-open" : "mdi:garage"), f = n ? "Close Garage" : "Open Garage", b = () => {
-            this.hass?.callService("cover", "toggle", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "dim_up": {
-          const n = (e || this.config.entity || "").split(".")[0];
-          if (n === "number" || n === "input_number") {
-            const _ = Number(c?.state) || 0, y = Number(c?.attributes?.step) || 1, L = Number(c?.attributes?.max) || 100, N = Math.min(L, _ + y);
-            u || (u = "mdi:plus-circle-outline"), f = `Value +${y}`, m || (m = `+${y}`), b = () => {
-              this.hass?.callService(n, "set_value", { entity_id: e || this.config.entity, value: N });
-            };
-          } else {
-            const _ = c?.attributes?.brightness ?? 0, y = Math.min(255, _ + 26);
-            u || (u = "mdi:brightness-5"), f = "Brightness +10%", m || (m = "+10%"), b = () => {
-              this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, brightness: y });
-            };
-          }
-          break;
-        }
-        case "dim_down": {
-          const n = (e || this.config.entity || "").split(".")[0];
-          if (n === "number" || n === "input_number") {
-            const _ = Number(c?.state) || 0, y = Number(c?.attributes?.step) || 1, L = Number(c?.attributes?.min) || 0, N = Math.max(L, _ - y);
-            u || (u = "mdi:minus-circle-outline"), f = `Value -${y}`, m || (m = `-${y}`), b = () => {
-              this.hass?.callService(n, "set_value", { entity_id: e || this.config.entity, value: N });
-            };
-          } else {
-            const _ = c?.attributes?.brightness ?? 0, y = Math.max(1, _ - 26);
-            u || (u = "mdi:brightness-4"), f = "Brightness -10%", m || (m = "-10%"), b = () => {
-              this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, brightness: y });
-            };
-          }
-          break;
-        }
-        case "humidity_up": {
-          const n = Number(c?.attributes?.humidity ?? c?.attributes?.target_humidity ?? 50), _ = Math.min(100, n + 5);
-          u || (u = "mdi:water-plus"), f = `Humidity +5% (${_}%)`, m || (m = "+5%"), b = () => {
-            this.hass?.callService("humidifier", "set_humidity", { entity_id: e || this.config.entity, humidity: _ });
-          };
-          break;
-        }
-        case "humidity_down": {
-          const n = Number(c?.attributes?.humidity ?? c?.attributes?.target_humidity ?? 50), _ = Math.max(0, n - 5);
-          u || (u = "mdi:water-minus"), f = `Humidity -5% (${_}%)`, m || (m = "-5%"), b = () => {
-            this.hass?.callService("humidifier", "set_humidity", { entity_id: e || this.config.entity, humidity: _ });
-          };
-          break;
-        }
-        case "humidity_step_up": {
-          const n = Number(c?.attributes?.humidity ?? c?.attributes?.target_humidity ?? 50), _ = Math.min(100, n + 1);
-          u || (u = "mdi:water-plus"), f = `Humidity +1% (${_}%)`, m || (m = "+1%"), b = () => {
-            this.hass?.callService("humidifier", "set_humidity", { entity_id: e || this.config.entity, humidity: _ });
-          };
-          break;
-        }
-        case "humidity_step_down": {
-          const n = Number(c?.attributes?.humidity ?? c?.attributes?.target_humidity ?? 50), _ = Math.max(0, n - 1);
-          u || (u = "mdi:water-minus"), f = `Humidity -1% (${_}%)`, m || (m = "-1%"), b = () => {
-            this.hass?.callService("humidifier", "set_humidity", { entity_id: e || this.config.entity, humidity: _ });
-          };
-          break;
-        }
-        case "input_select": {
-          const n = c?.state || "", _ = c?.attributes?.options || [], y = _.length > 0 ? _[(_.indexOf(n) + 1) % _.length] || _[0] : n;
-          u || (u = "mdi:form-dropdown"), f = `Option: ${n} -> Next: ${y}`, m || (m = n), b = () => {
-            const L = (e || this.config.entity || "").split(".")[0] === "select" ? "select" : "input_select";
-            this.hass?.callService(L, "select_next", { entity_id: e || this.config.entity });
-          };
-          break;
-        }
-        case "temp_warm": {
-          u || (u = "mdi:weather-sunny"), f = "Warm White (2700K)", m || (m = "2700K"), b = () => {
-            this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, color_temp_kelvin: 2700 });
-          };
-          break;
-        }
-        case "temp_cool": {
-          u || (u = "mdi:weather-sunset-up"), f = "Cool Daylight (6000K)", m || (m = "6000K"), b = () => {
-            this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, color_temp_kelvin: 6e3 });
-          };
-          break;
-        }
-        case "color_temp": {
-          u || (u = "mdi:palette-swatch-outline"), f = "Color Temperature", m || (m = "Temp"), b = () => {
-            const n = c?.attributes?.color_temp_kelvin || 3e3;
-            let _ = 2700;
-            n < 3300 ? _ = 4e3 : n < 5e3 ? _ = 6e3 : _ = 2700, this.hass?.callService("light", "turn_on", { entity_id: e || this.config.entity, color_temp_kelvin: _ });
-          };
-          break;
-        }
-        case "button":
-        default: {
-          u || (u = c?.attributes?.icon || "mdi:checkbox-blank-circle"), f = o || (c?.attributes?.friendly_name ?? "");
-          break;
-        }
-      }
-    const M = (n) => {
-      this._handleSubTap(n, e, a, p, b);
+    let b;
+    u && s && (b = this._getInfoContent("state", s));
+    const l = (e || this.config.entity || "").split(".")[0];
+    if (d === "color_picker" && (l === "light" || !e && this.config.entity?.startsWith("light.")))
+      return this._renderSubColorPicker(e, s, p, v, a, b);
+    const _ = pi.resolve(
+      d,
+      e,
+      this.config.entity,
+      s,
+      t,
+      a,
+      f,
+      this.hass?.config?.unit_system?.temperature,
+      o
+    ), g = _.icon, y = _.title, $ = _.label, x = _.isActive, k = _.animClass;
+    let T;
+    _.defaultAction && (T = () => _.defaultAction(this.hass, this.config.entity));
+    const M = (C) => {
+      this._handleSubTap(C, e, o, h, T);
     };
-    return C`
+    return S`
       <div 
         tabindex="0"
         data-ag-sub
-        class="sub-button ${x}" 
-        ?active=${k} 
-        style="${g} ${k && w && r ? `background: ${w}; color: #fff;` : ""}"
-        title="${f}"
+        class="sub-button ${v}" 
+        ?active=${x} 
+        style="${p} ${x && m && i ? `background: ${m}; color: #fff;` : ""}"
+        title="${y}"
         @click=${M}
-        @dblclick=${(n) => n.stopPropagation()}
-        @keydown=${(n) => {
-      (n.key === "Enter" || n.key === " ") && (n.preventDefault(), n.stopPropagation(), M(n));
+        @dblclick=${(C) => C.stopPropagation()}
+        @keydown=${(C) => {
+      (C.key === "Enter" || C.key === " ") && (C.preventDefault(), C.stopPropagation(), M(C));
     }}
-        @pointerdown=${(n) => this._handleSubPointerDown(n, e, l)}
+        @pointerdown=${(C) => this._handleSubPointerDown(C, e, n)}
         @pointermove=${this._handleSubPointerMove}
         @pointerup=${this._handleSubPointerUp}
         @pointercancel=${this._handleSubPointerCancel}
-        @contextmenu=${(n) => this._handleSubContextMenu(n, e, l)}>
-        <ha-icon .icon=${u} class="${A}"></ha-icon>
-        ${m ? C`<span class="sub-button-label">${m}</span>` : S}
-        ${$ ? C`<span class="sub-button-state">${$}</span>` : S}
+        @contextmenu=${(C) => this._handleSubContextMenu(C, e, n)}>
+        <ha-icon .icon=${g} class="${k}"></ha-icon>
+        ${$ ? S`<span class="sub-button-label">${$}</span>` : w}
+        ${b ? S`<span class="sub-button-state">${b}</span>` : w}
       </div>
     `;
   }
   // --- STATIC STYLES ---
   static get styles() {
-    return ni`
-      :host {
-        will-change: transform, opacity;
-        backface-visibility: hidden;
-      }
-      :host([hidden]),
-      :host([offscreen]) *,
-      :host([offscreen]) .anim-spin,
-      :host([offscreen]) .anim-bounce,
-      :host([offscreen]) .pulse,
-      :host([offscreen]) .scroll-content {
-        animation-play-state: paused !important;
-      }
-      :host([power-save]) {
-        --ag-transition-speed: 0.1s;
-      }
-      :host([power-save]) .pulse,
-      :host([power-save]) .anim-spin,
-      :host([power-save]) .anim-bounce {
-        animation: none !important;
-      }
-      :host([power-save]) .theme-glassmorphism,
-      :host([power-save]) .theme-aurora {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        background: var(--card-background-color, rgba(30, 30, 30, 0.9)) !important;
-      }
-      :host([hidden]) {
-        display: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      :host {
-        display: block;
-        user-select: none;
-        -webkit-user-select: none;
-        -webkit-touch-callout: none;
-      }
-      :host([hidden]) {
-        display: none !important;
-      }
-      input[type="range"] {
-        touch-action: pan-y;
-        -webkit-appearance: none;
-        appearance: none;
-      }
-      ha-card {
-        cursor: pointer;
-        box-sizing: border-box;
-        overflow: hidden;
-        contain: layout paint style;
-        content-visibility: auto;
-        contain-intrinsic-size: 64px;
-        -webkit-tap-highlight-color: transparent;
-        -webkit-touch-callout: none;
-        user-select: none;
-        -webkit-user-select: none;
-        touch-action: manipulation;
-        --ha-card-border-width: 0;
-        position: relative;
-        outline: none;
-        transform: translate3d(0, 0, 0);
-        backface-visibility: hidden;
-      }
-      ha-card:focus-visible {
-        outline: 2px solid var(--primary-color);
-        outline-offset: 2px;
-      }
-      .sub-button {
-        transform: translate3d(0, 0, 0);
-        backface-visibility: hidden;
-      }
-      .sub-button ha-icon,
-      .sub-button ha-svg-icon {
-        pointer-events: none;
-      }
-      .sub-button:hover {
-        will-change: transform, background, color;
-      }
-      .sub-button:active {
-        transform: scale(0.93) translate3d(0, 0, 0) !important;
-        will-change: transform, background, color;
-      }
-      .color-temp-chips,
-      .color-swatch-chips,
-      .sub-buttons-container {
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        contain: layout style;
-      }
-      .color-temp-chips::-webkit-scrollbar,
-      .color-swatch-chips::-webkit-scrollbar,
-      .sub-buttons-container::-webkit-scrollbar {
-        display: none;
-      }
-      .active-border-gradient {
-        border: 2px solid transparent !important;
-        background-image: linear-gradient(var(--card-background-color, #1e1e1e), var(--card-background-color, #1e1e1e)), linear-gradient(135deg, #6200ea, #00e5ff, #76ff03) !important;
-        background-origin: border-box !important;
-        background-clip: padding-box, border-box !important;
-      }
-      .glass-specular-edge {
-        box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.28), 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
-      }
-      .card-chip .card-content {
-        min-height: 32px !important;
-        padding: 4px 8px !important;
-      }
-      .color-swatch-chip[active] {
-        outline: 2px solid #ffffff;
-        box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
-      }
-      .alarm-pending {
-        animation: ag-alarm-pulse 1.5s infinite alternate;
-      }
-      @keyframes ag-alarm-pulse {
-        from { box-shadow: 0 0 4px #ff9800; }
-        to { box-shadow: 0 0 16px #ff9800, inset 0 0 8px rgba(255, 152, 0, 0.3); }
-      }
-      .warning-card {
-        padding: 16px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        color: var(--warning-color, #ff9800);
-        background: rgba(255, 152, 0, 0.08);
-        border: 1px solid rgba(255, 152, 0, 0.2);
-        border-radius: 12px;
-        font-size: 13px;
-        font-weight: 500;
-      }
-      .warning-card code {
-        background: rgba(0, 0, 0, 0.2);
-        padding: 2px 6px;
-        border-radius: 4px;
-      }
-      .card-content {
-        display: flex;
-        flex-direction: column;
-        gap: var(--ag-features-margin, 12px);
-        width: 100%;
-        box-sizing: border-box;
-      }
-      .card-content.features-inline .info-container { flex-wrap: wrap; }
-
-      /* --- THEME PRESETS --- */
-      .theme-glassmorphism {
-        background: rgba(255, 255, 255, 0.08) !important;
-        backdrop-filter: blur(16px) saturate(180%) !important;
-        -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-        border: 1px solid rgba(255, 255, 255, 0.15) !important;
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25) !important;
-      }
-      .theme-neumorphism {
-        background: var(--card-background-color, #1e1e1e) !important;
-        box-shadow: 6px 6px 14px rgba(0,0,0,0.4), -6px -6px 14px rgba(255,255,255,0.05) !important;
-        border: none !important;
-      }
-      .theme-cyberpunk {
-        background: rgba(10, 10, 20, 0.95) !important;
-        border: 1px solid #00ffcc !important;
-        box-shadow: 0 0 15px rgba(0, 255, 204, 0.35), inset 0 0 15px rgba(255, 0, 128, 0.2) !important;
-      }
-      .theme-minimal_flat {
-        background: var(--card-background-color, rgba(150, 150, 150, 0.05)) !important;
-        border: none !important;
-        box-shadow: none !important;
-      }
-      .theme-sunset_gradient {
-        background: linear-gradient(135deg, rgba(255, 94, 98, 0.85), rgba(255, 153, 102, 0.85)) !important;
-        color: white !important;
-      }
-      .theme-oled_black {
-        background: #000000 !important;
-        border: 1px solid #222222 !important;
-        box-shadow: none !important;
-      }
-      .theme-aurora {
-        background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(99, 102, 241, 0.3), rgba(236, 72, 153, 0.25)) !important;
-        backdrop-filter: blur(20px) saturate(190%) !important;
-        -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
-        border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
-      }
-      .theme-material_you {
-        background: var(--ha-card-background, var(--card-background-color, rgba(150, 150, 150, 0.08))) !important;
-        border: 1px solid var(--divider-color, rgba(150, 150, 150, 0.25)) !important;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
-      }
-      .theme-retro_synth {
-        background: linear-gradient(135deg, #18002e 0%, #0d001a 100%) !important;
-        border: 1px solid #ff007f !important;
-        box-shadow: 0 0 15px rgba(255, 0, 127, 0.35), inset 0 0 15px rgba(0, 255, 255, 0.15) !important;
-      }
-
-      /* --- HOVER EFFECTS --- */
-      .hover-lift:hover {
-        will-change: transform, box-shadow;
-        transform: translateY(-3px) translateZ(0);
-        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-      }
-      .hover-glow:hover {
-        box-shadow: 0 0 24px var(--ag-glow-color, var(--ag-active-color, var(--primary-color))) !important;
-      }
-      ha-card[active].card-active-glow {
-        box-shadow: 0 0 22px var(--ag-glow-color, var(--ag-active-color, var(--primary-color))), 0 0 45px rgba(255, 255, 255, 0.18) !important;
-      }
-      .hover-scale:hover {
-        will-change: transform;
-        transform: scale(1.02) translateZ(0);
-      }
-
-      /* --- CARD LAYOUT: LARGE --- */
-      .card-large .card-content {
-        min-height: 64px;
-        justify-content: center;
-      }
-      .card-large .info-container {
-        gap: 16px !important;
-      }
-
-      /* --- CONTENT LAYOUT --- */
-      .layout-default .info-container, .layout-horizontal .info-container {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: var(--ag-content-spacing, 12px);
-        width: 100%;
-        box-sizing: border-box;
-        min-width: 0;
-      }
-      .layout-default .info, .layout-horizontal .info { align-items: flex-start; }
-      .layout-vertical .info-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--ag-content-spacing, 8px);
-        text-align: center;
-        width: 100%;
-        box-sizing: border-box;
-        min-width: 0;
-      }
-      .layout-vertical .info { align-items: center; }
-
-      /* --- COLLAPSIBLE CONTROLS ACCORDION --- */
-      .collapsible-wrapper {
-        display: grid;
-        grid-template-rows: 1fr;
-        gap: var(--ag-features-margin, 4px);
-        opacity: 1;
-        overflow: hidden;
-        transform: translateZ(0);
-        transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, margin 0.35s ease;
-      }
-      .collapsible-wrapper.collapsed {
-        grid-template-rows: 0fr !important;
-        opacity: 0 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        pointer-events: none !important;
-      }
-      .collapsible-wrapper > div {
-        overflow: hidden;
-        min-height: 0;
-      }
-      .inline-sliders.collapsed {
-        display: none !important;
-      }
-
-      /* --- INVERSE TEXT COLOR MODE --- */
-      .text-color-mode-inverse .primary,
-      .text-color-mode-inverse .secondary {
-        mix-blend-mode: difference !important;
-        color: #ffffff !important;
-      }
-
-      /* --- INLINE FEATURES POSITION --- */
-      .features-container {
-        display: flex;
-        flex-direction: column;
-        gap: var(--ag-slider-spacing, 4px);
-        width: 100%;
-        padding: var(--ag-features-padding, 0px);
-      }
-      .inline-sliders {
-        flex: 1;
-        min-width: 80px;
-        display: flex;
-        flex-direction: column;
-        gap: var(--ag-slider-spacing, 4px);
-      }
-
-      .door-open {
-        border-color: rgba(255, 152, 0, 0.5) !important;
-      }
-
-      /* --- TEXT & MARQUEE SCROLLING --- */
-      .info {
-        display: flex;
-        flex-direction: column;
-        flex: 1 1 0%;
-        width: 100%;
-        min-width: 0;
-        justify-content: center;
-        overflow: hidden;
-        gap: var(--ag-text-spacing, 0px);
-        padding: var(--ag-text-padding, 0px);
-        box-sizing: border-box;
-      }
-      .text-marquee-container {
-        display: flex;
-        overflow: hidden;
-        width: 100%;
-        max-width: 100%;
-        position: relative;
-        white-space: nowrap;
-      }
-      .primary {
-        color: var(--primary-text-color);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        width: 100%;
-        font-size: clamp(12px, 2.8vw, var(--ag-primary-font-size, 14px));
-        pointer-events: none;
-      }
-      .secondary {
-        font-weight: 500;
-        opacity: 0.7;
-        color: var(--secondary-text-color);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        width: 100%;
-        font-size: clamp(11px, 2.5vw, var(--ag-secondary-font-size, 15px));
-        pointer-events: none;
-      }
-      .hvac-heating {
-        box-shadow: 0 0 16px rgba(255, 112, 67, 0.45) !important;
-      }
-      .hvac-cooling {
-        box-shadow: 0 0 16px rgba(41, 182, 246, 0.45) !important;
-      }
-      .hvac-drying {
-        box-shadow: 0 0 16px rgba(171, 71, 188, 0.45) !important;
-      }
-      .cover-opening ha-icon {
-        animation: ag-bounce-up 1s infinite alternate ease-in-out;
-      }
-      .cover-closing ha-icon {
-        animation: ag-bounce-down 1s infinite alternate ease-in-out;
-      }
-      @keyframes ag-bounce-up {
-        from { transform: translateY(0); }
-        to { transform: translateY(-3px); }
-      }
-      @keyframes ag-bounce-down {
-        from { transform: translateY(0); }
-        to { transform: translateY(3px); }
-      }
-
-      /* Bounce / Ping-Pong Marquee Animation */
-      .text-marquee-container.scroll-marquee .scroll-content {
-        overflow: visible;
-        text-overflow: clip;
-        width: auto;
-        display: inline-block;
-        will-change: transform;
-        animation: text-marquee-bounce var(--ag-marquee-speed, 10s) ease-in-out infinite alternate;
-      }
-
-      /* Continuous Ticker Loop Animation */
-      .text-marquee-container.scroll-continuous .scroll-content {
-        overflow: visible;
-        text-overflow: clip;
-        width: auto;
-        display: inline-block;
-        will-change: transform;
-        animation: text-marquee-continuous var(--ag-marquee-speed, 10s) linear infinite;
-      }
-
-      /* Scroll on Hover Animation */
-      .text-marquee-container.scroll-hover:hover .scroll-content,
-      ha-card:hover .text-marquee-container.scroll-hover .scroll-content {
-        overflow: visible;
-        text-overflow: clip;
-        width: auto;
-        display: inline-block;
-        will-change: transform;
-        animation: text-marquee-bounce var(--ag-marquee-speed, 6s) ease-in-out infinite alternate;
-      }
-
-      @keyframes text-marquee-bounce {
-        0%, 20% {
-          transform: translateX(0%);
-        }
-        80%, 100% {
-          transform: translateX(-40%);
-        }
-      }
-
-      @keyframes text-marquee-continuous {
-        0% {
-          transform: translateX(0%);
-        }
-        100% {
-          transform: translateX(-100%);
-        }
-      }
-
-      /* --- DECAY / COOLDOWN SLIDER --- */
-      .decay-slider-container {
-        width: 100%;
-        position: relative;
-        display: flex;
-        align-items: center;
-        margin: 2px 0;
-      }
-      .decay-slider-track {
-        width: 100%;
-        background: var(--slider-track-color, rgba(150, 150, 150, 0.2));
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-      }
-      .decay-slider-fill {
-        height: 100%;
-        position: absolute;
-        left: 0;
-        top: 0;
-        transition: width 1s linear, background-color 1s ease-out;
-      }
-      .decay-slider-badge {
-        position: relative;
-        z-index: 2;
-        margin-left: auto;
-        margin-right: 8px;
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--primary-text-color, #ffffff);
-        text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-        pointer-events: none;
-      }
-
-      /* --- FULL CARD SLIDER --- */
-      .slider-style-full {
-        position: relative;
-        overflow: hidden !important;
-      }
-      .slider-style-full .card-content {
-        position: relative;
-        z-index: 2;
-        pointer-events: none;
-      }
-      .slider-style-full .collapsible-wrapper {
-        position: relative !important;
-        z-index: 2 !important;
-        pointer-events: auto !important;
-      }
-      .slider-style-full .info {
-        position: relative !important;
-        z-index: 2 !important;
-        pointer-events: none !important;
-      }
-      .slider-style-full .info .primary,
-      .slider-style-full .info .secondary {
-        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-      }
-      .slider-style-full .main-slider-full {
-        position: absolute !important;
-        top: 0 !important;
-        left: 0;
-        right: 0;
-        width: 100%;
-        height: 100% !important;
-        padding: 0 !important;
-        z-index: 1 !important;
-        pointer-events: auto !important;
-        border-radius: var(--ag-slider-radius, var(--ha-card-border-radius, 12px)) !important;
-        overflow: hidden !important;
-        opacity: var(--ag-full-slider-opacity, 1) !important;
-      }
-      .slider-style-full .main-slider-full input[type=range] {
-        height: 100% !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        cursor: grab !important;
-        border-radius: var(--ag-slider-radius, var(--ha-card-border-radius, 12px)) !important;
-        overflow: hidden !important;
-      }
-      .slider-style-full .main-slider-full input[type=range]::-webkit-slider-runnable-track {
-        height: 100% !important;
-        border-radius: var(--ag-slider-radius, var(--ha-card-border-radius, 12px)) !important;
-        border: none !important;
-        background: linear-gradient(
-          to right,
-          var(--slider-color, var(--primary-color)) 0%,
-          var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
-          var(--slider-track-color, transparent) var(--slider-pct, 100%),
-          var(--slider-track-color, transparent) 100%
-        ) !important;
-      }
-      .slider-style-full .main-slider-full input[type=range]::-moz-range-track {
-        height: 100% !important;
-        border-radius: var(--ag-slider-radius, var(--ha-card-border-radius, 12px)) !important;
-        border: none !important;
-        background: linear-gradient(
-          to right,
-          var(--slider-color, var(--primary-color)) 0%,
-          var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
-          var(--slider-track-color, transparent) var(--slider-pct, 100%),
-          var(--slider-track-color, transparent) 100%
-        ) !important;
-      }
-      .slider-style-full .main-slider-full input[type=range]::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        appearance: none;
-        width: 0 !important;
-        height: 0 !important;
-        background: transparent !important;
-        border: none !important;
-      }
-      .slider-style-full .main-slider-full input[type=range]::-moz-range-thumb {
-        width: 0 !important;
-        height: 0 !important;
-        background: transparent !important;
-        border: none !important;
-      }
-      .slider-style-full .card-content > .features-container {
-        height: 0 !important;
-        margin: 0 !important;
-        gap: 0 !important;
-        padding: 0 !important;
-      }
-      .slider-style-full .info-container > .inline-sliders {
-        height: 0 !important;
-        margin: 0 !important;
-        gap: 0 !important;
-        padding: 0 !important;
-      }
-
-      /* --- CAPSULE SLIDERS (BUBBLE & MUSHROOM SIGNATURE) --- */
-      .slider-container { padding: 0 2px; }
-      .slider-container input[type=range] {
-        -webkit-appearance: none;
-        appearance: none;
-        width: 100%; margin: 0; cursor: grab;
-        background: transparent;
-        height: calc(var(--ag-slider-height, 12px) + 12px);
-        touch-action: pan-y;
-      }
-      .slider-container input[type=range]::-webkit-slider-runnable-track {
-        background: linear-gradient(
-          to right,
-          var(--slider-color, var(--primary-color)) 0%,
-          var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
-          var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) var(--slider-pct, 100%),
-          var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) 100%
-        );
-        height: var(--ag-slider-height, 12px);
-        border-radius: var(--ag-slider-radius, 6px);
-        transition: background 0.05s ease;
-      }
-      /* --- SLIDER STYLE 1: CIRCLE KNOB (DEFAULT) --- */
-      .slider-style-circle .slider-container input[type=range]::-webkit-slider-thumb,
-      .slider-container input[type=range]::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        appearance: none;
-        width: 22px; height: 22px;
-        border-radius: 50%;
-        background: var(--slider-color, var(--primary-color));
-        border: 2px solid var(--card-background-color, #fff);
-        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        margin-top: calc((var(--ag-slider-height, 12px) - 22px) / 2);
-        cursor: grab;
-        transition: transform 0.15s ease;
-      }
-      .slider-style-circle .slider-container input[type=range]::-webkit-slider-thumb:hover,
-      .slider-container input[type=range]::-webkit-slider-thumb:hover {
-        transform: scale(1.15);
-      }
-      .slider-style-circle .slider-container input[type=range]:active::-webkit-slider-thumb,
-      .slider-container input[type=range]:active::-webkit-slider-thumb {
-        cursor: grabbing;
-        transform: scale(1.25);
-      }
-      /* Firefox */
-      .slider-container input[type=range]::-moz-range-track {
-        background: linear-gradient(
-          to right,
-          var(--slider-color, var(--primary-color)) 0%,
-          var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
-          var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) var(--slider-pct, 100%),
-          var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) 100%
-        );
-        height: var(--ag-slider-height, 12px); border-radius: var(--ag-slider-radius, 6px); border: none;
-      }
-      .slider-container input[type=range]::-moz-range-thumb {
-        width: 18px; height: 18px;
-        border-radius: 50%;
-        background: var(--slider-color, var(--primary-color));
-        border: 2px solid var(--card-background-color, #fff);
-        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        cursor: grab;
-      }
-      .slider-container.color-temp.kelvin input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #ff9b2b 0%, #ffffff 50%, #b5d5ff 100%); }
-      .slider-container.color-temp.kelvin input[type=range]::-moz-range-track { background: linear-gradient(90deg, #ff9b2b 0%, #ffffff 50%, #b5d5ff 100%); }
-      .slider-container.color-temp.mireds input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #b5d5ff 0%, #ffffff 50%, #ff9b2b 100%); }
-      .slider-container.color-temp.mireds input[type=range]::-moz-range-track { background: linear-gradient(90deg, #b5d5ff 0%, #ffffff 50%, #ff9b2b 100%); }
-      .slider-container.climate-temp input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #42a5f5 0%, #ffca28 50%, #ff7043 100%) !important; }
-      .slider-container.climate-temp input[type=range]::-moz-range-track { background: linear-gradient(90deg, #42a5f5 0%, #ffca28 50%, #ff7043 100%) !important; }
-
-      /* --- COLOR HUE SPECTRUM SLIDER --- */
-      .slider-container.color-hue input[type=range]::-webkit-slider-runnable-track {
-        background: linear-gradient(90deg, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%) !important;
-      }
-      .slider-container.color-hue input[type=range]::-moz-range-track {
-        background: linear-gradient(90deg, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%) !important;
-      }
-      /* Removed: .slider-container.color-hue.slider-google-wrap track rules
-         are redundant — the parent .slider-container.color-hue selector
-         already applies the spectrum gradient to both variants. */
-      .slider-container.color-hue input[type=range]::-webkit-slider-thumb {
-        background: var(--color-hue-val, #ffffff);
-        border: 2px solid #ffffff;
-        box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
-      }
-      .slider-container.color-hue input[type=range]::-moz-range-thumb {
-        background: var(--color-hue-val, #ffffff);
-        border: 2px solid #ffffff;
-        box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
-      }
-      .slider-container.color-hue.slider-google-wrap input[type=range]::-webkit-slider-thumb,
-      .slider-container.color-hue.slider-google-wrap input[type=range]::-moz-range-thumb {
-        background: #ffffff;
-        box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
-      }
-
-      /* --- SLIDER STYLE 2: FILLED HUE CAPSULE (FLUID PILL / NO KNOB) --- */
-      .slider-style-filled .slider-container input[type=range]::-webkit-slider-runnable-track {
-        height: var(--ag-slider-height, 18px);
-        border-radius: var(--ag-slider-radius, 9px);
-        overflow: hidden;
-      }
-      .slider-style-filled .slider-container input[type=range]::-webkit-slider-thumb {
-        width: 0px; height: var(--ag-slider-height, 18px);
-        opacity: 0;
-        cursor: grab;
-      }
-      .slider-style-filled .slider-container input[type=range]::-moz-range-track {
-        height: var(--ag-slider-height, 18px);
-        border-radius: var(--ag-slider-radius, 9px);
-        overflow: hidden;
-      }
-      .slider-style-filled .slider-container input[type=range]::-moz-range-thumb {
-        width: 0px; height: var(--ag-slider-height, 18px);
-        opacity: 0;
-        cursor: grab;
-      }
-
-      /* --- SLIDER STYLE 3: THIN MINIMALIST LINE --- */
-      .slider-style-thin .slider-container input[type=range]::-webkit-slider-runnable-track {
-        height: 4px;
-        border-radius: 2px;
-      }
-      .slider-style-thin .slider-container input[type=range]::-webkit-slider-thumb {
-        width: 14px; height: 14px;
-        border-radius: 50%;
-        margin-top: calc((4px - 14px) / 2);
-      }
-      .slider-style-thin .slider-container input[type=range]::-moz-range-track {
-        height: 4px; border-radius: 2px;
-      }
-      .slider-style-thin .slider-container input[type=range]::-moz-range-thumb {
-        width: 12px; height: 12px;
-      }
-
-      /* --- SLIDER STYLE 4: NEON GLOW LASER LINE --- */
-      .slider-style-glow .slider-container input[type=range]::-webkit-slider-runnable-track {
-        height: var(--ag-slider-height, 8px);
-        border-radius: var(--ag-slider-radius, 4px);
-        box-shadow: 0 0 12px var(--slider-color, var(--primary-color));
-      }
-      .slider-style-glow .slider-container input[type=range]::-webkit-slider-thumb {
-        width: 18px; height: 18px;
-        background: #ffffff;
-        border: 2px solid var(--slider-color, var(--primary-color));
-        box-shadow: 0 0 12px var(--slider-color, var(--primary-color));
-        margin-top: calc((var(--ag-slider-height, 8px) - 18px) / 2);
-      }
-
-      /* --- SLIDER STYLE 5: SEGMENTED STEPPED BAR --- */
-      .slider-style-segmented .slider-container input[type=range]::-webkit-slider-runnable-track {
-        height: var(--ag-slider-height, 14px);
-        border-radius: var(--ag-slider-radius, 4px);
-        background-image: repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(0,0,0,0.3) 8px, rgba(0,0,0,0.3) 10px),
-          linear-gradient(
-            to right,
-            var(--slider-color, var(--primary-color)) 0%,
-            var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
-            var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) var(--slider-pct, 100%),
-            var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) 100%
-          );
-      }
-
-      /* --- COLOR PICKER --- */
-      .color-picker { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: bold; color: var(--secondary-text-color); padding: 0 4px; }
-      .color-picker input[type="color"] { border: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; cursor: pointer; padding: 0; background: transparent; }
-      .color-picker input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-      .color-picker input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
-
-      /* --- SUB-BUTTONS (1-4) --- */
-      .sub-buttons-container { display: flex; gap: var(--ag-sub-button-spacing, 8px); padding-top: var(--ag-sub-btn-container-padding, 8px); border-top: 1px solid var(--divider-color, rgba(150, 150, 150, 0.2)); justify-content: var(--ag-sub-btn-align, flex-end); align-items: center; flex-wrap: wrap; }
-      .sub-button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 36px; height: auto; padding: var(--ag-sub-button-padding, 6px); border-radius: 50%; background: var(--secondary-background-color, rgba(150,150,150,0.2)); transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; gap: 2px; outline: none; }
-      .sub-button:hover { filter: brightness(1.15); transform: scale(1.08); }
-      .sub-button:active { transform: scale(0.95); }
-      .sub-button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; }
-      .sub-button.no-bg { background: transparent !important; }
-      .sub-button[active] { background: var(--primary-color); color: var(--text-primary-color); }
-      .sub-button.no-bg[active] { background: transparent !important; color: var(--primary-color) !important; }
-      .sub-button.missing { background: var(--error-color, red); color: var(--text-primary-color, white); font-weight: bold; }
-      .sub-button-label { font-size: 9px; font-weight: 500; opacity: 0.8; white-space: nowrap; max-width: 48px; overflow: hidden; text-overflow: ellipsis; }
-      .sub-button-state { font-size: 8.5px; font-weight: 700; opacity: 0.85; letter-spacing: 0.2px; white-space: nowrap; max-width: 54px; overflow: hidden; text-overflow: ellipsis; }
-
-      .sub-color-picker {
-        position: relative;
-        overflow: hidden;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-      }
-      .sub-color-picker input[type="color"] {
-        position: absolute;
-        width: 140%;
-        height: 140%;
-        top: -20%;
-        left: -20%;
-        border: none;
-        border-radius: 50%;
-        cursor: pointer;
-        padding: 0;
-        background: transparent;
-      }
-      .sub-color-picker input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-      .sub-color-picker input[type="color"]::-webkit-color-swatch { border: 2px solid rgba(255,255,255,0.4); border-radius: 50%; }
-
-      .sub-button-slider-container {
-        min-width: 70px;
-        max-width: 110px;
-        height: 24px;
-        display: flex;
-        align-items: center;
-      }
-      .sub-button-slider-container input[type="range"] {
-        -webkit-appearance: none;
-        appearance: none;
-        width: 100%;
-        height: 16px;
-        border-radius: 8px;
-        background: transparent;
-        cursor: grab;
-      }
-      .sub-button-slider-container input[type="range"]::-webkit-slider-runnable-track {
-        height: 14px;
-        border-radius: 7px;
-        background: linear-gradient(
-          to right,
-          var(--slider-color, var(--primary-color)) 0%,
-          var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
-          var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) var(--slider-pct, 100%),
-          var(--slider-track-color, var(--divider-color, rgba(150, 150, 150, 0.2))) 100%
-        );
-      }
-      .sub-button-slider-container input[type="range"]::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        width: 0px;
-        height: 14px;
-        opacity: 0;
-      }
-      /* --- SLIDER STYLE 6: GOOGLE HOME / MATERIAL 3 PILL --- */
-      .slider-style-google .slider-container,
-      .slider-container.slider-google-wrap {
-        position: relative;
-        display: flex;
-        align-items: center;
-        width: 100%;
-        height: var(--ag-slider-height, 42px);
-        border-radius: var(--ag-slider-radius, 21px);
-        background: var(--slider-track-color, rgba(140, 140, 140, 0.16));
-        overflow: hidden;
-        box-sizing: border-box;
-        transition: height 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-      .slider-style-google .slider-container:focus-within,
-      .slider-style-google .slider-container:hover,
-      .slider-container.slider-google-wrap:focus-within,
-      .slider-container.slider-google-wrap:hover {
-        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.18);
-      }
-      .slider-style-google .slider-container input[type=range],
-      .slider-container.slider-google-wrap input[type=range] {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        padding: 0;
-        background: transparent;
-        -webkit-appearance: none;
-        appearance: none;
-        cursor: grab;
-        z-index: 2;
-      }
-      .slider-style-google .slider-container input[type=range]::-webkit-slider-runnable-track,
-      .slider-container.slider-google-wrap input[type=range]::-webkit-slider-runnable-track {
-        width: 100%;
-        height: 100%;
-        border-radius: inherit;
-        background: linear-gradient(
-          to right,
-          var(--slider-color, var(--primary-color)) 0%,
-          var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
-          transparent var(--slider-pct, 100%),
-          transparent 100%
-        );
-        transition: background 0.05s ease;
-      }
-      .slider-style-google .slider-container input[type=range]::-webkit-slider-thumb,
-      .slider-container.slider-google-wrap input[type=range]::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        appearance: none;
-        width: 4px;
-        height: 24px;
-        border-radius: 2px;
-        background: rgba(255, 255, 255, 0.95);
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-        margin-top: calc((var(--ag-slider-height, 42px) - 24px) / 2);
-        cursor: grab;
-        transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), background 0.15s ease;
-      }
-      .slider-style-google .slider-container input[type=range]:active::-webkit-slider-thumb,
-      .slider-container.slider-google-wrap input[type=range]:active::-webkit-slider-thumb {
-        cursor: grabbing;
-        transform: scaleY(1.25);
-        background: #ffffff;
-      }
-      /* Firefox */
-      .slider-style-google .slider-container input[type=range]::-moz-range-track,
-      .slider-container.slider-google-wrap input[type=range]::-moz-range-track {
-        width: 100%;
-        height: 100%;
-        border-radius: inherit;
-        background: linear-gradient(
-          to right,
-          var(--slider-color, var(--primary-color)) 0%,
-          var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
-          transparent var(--slider-pct, 100%),
-          transparent 100%
-        );
-        border: none;
-      }
-      .slider-style-google .slider-container input[type=range]::-moz-range-thumb,
-      .slider-container.slider-google-wrap input[type=range]::-moz-range-thumb {
-        width: 4px;
-        height: 24px;
-        border-radius: 2px;
-        background: rgba(255, 255, 255, 0.95);
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-        border: none;
-        cursor: grab;
-      }
-      /* Live Percentage / Value Badge Inside Google Slider */
-      .slider-percent-badge {
-        position: absolute;
-        right: 14px;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.3px;
-        color: var(--primary-text-color, #ffffff);
-        pointer-events: none;
-        z-index: 3;
-        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-        user-select: none;
-        transition: opacity 0.2s ease;
-      }
-
-      .sub-button-google-slider {
-        position: relative;
-        min-width: 85px;
-        max-width: 120px;
-        height: 28px;
-        border-radius: 14px;
-        background: var(--slider-track-color, rgba(140, 140, 140, 0.18));
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        box-sizing: border-box;
-      }
-      .sub-button-google-slider input[type="range"] {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        padding: 0;
-        -webkit-appearance: none;
-        appearance: none;
-        background: transparent;
-        cursor: grab;
-        z-index: 2;
-      }
-      .sub-button-google-slider input[type="range"]::-webkit-slider-runnable-track {
-        height: 100%;
-        border-radius: inherit;
-        background: linear-gradient(
-          to right,
-          var(--slider-color, var(--primary-color)) 0%,
-          var(--slider-color, var(--primary-color)) var(--slider-pct, 100%),
-          transparent var(--slider-pct, 100%),
-          transparent 100%
-        );
-      }
-      .sub-button-google-slider input[type="range"]::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        width: 3px;
-        height: 16px;
-        border-radius: 1.5px;
-        background: rgba(255, 255, 255, 0.95);
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-        margin-top: calc((28px - 16px) / 2);
-      }
-      .sub-button-google-slider .sub-slider-pct {
-        position: absolute;
-        right: 8px;
-        font-size: 10px;
-        font-weight: 700;
-        color: var(--primary-text-color, #ffffff);
-        pointer-events: none;
-        z-index: 3;
-        text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-      }
-
-      /* --- DECAY / COOLDOWN SLIDER --- */
-      .decay-slider-container {
-        width: 100%;
-        margin-bottom: 2px;
-      }
-      .decay-slider-track {
-        width: 100%;
-        position: relative;
-        background: rgba(140, 140, 140, 0.15);
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-      }
-      .decay-slider-fill {
-        height: 100%;
-        width: var(--decay-pct, 0%);
-        transition: width 0.3s linear;
-      }
-      .decay-slider-badge {
-        position: absolute;
-        right: 8px;
-        font-size: 10px;
-        font-weight: 700;
-        color: #ffffff;
-        text-shadow: 0 1px 2px rgba(0,0,0,0.6);
-        pointer-events: none;
-      }
-
-      /* --- COLOR TEMP & SWATCH CHIP PRESS ANIMATIONS --- */
-      .color-temp-chips, .color-swatch-chips {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-      .temp-chip, .color-swatch-chip {
-        cursor: pointer;
-        outline: none;
-        transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), filter 0.15s ease;
-      }
-      .temp-chip {
-        font-size: 10px;
-        padding: 2px 6px;
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.2);
-        color: #ffffff;
-        font-weight: 600;
-      }
-      .temp-chip:hover, .color-swatch-chip:hover {
-        filter: brightness(1.2);
-      }
-      .temp-chip:active, .color-swatch-chip:active {
-        transform: scale(0.9) translate3d(0, 0, 0) !important;
-      }
-      .color-swatch-chip {
-        width: 14px;
-        height: 14px;
-        border-radius: 50%;
-        border: 1.5px solid rgba(255, 255, 255, 0.8);
-        box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-      }
-
-      /* --- LOCK JAMMED SHAKE ANIMATION --- */
-      .lock-jammed {
-        animation: ag-shake 0.5s ease-in-out infinite;
-      }
-      @keyframes ag-shake {
-        0%, 100% { transform: translateX(0); }
-        20%, 60% { transform: translateX(-3px); }
-        40%, 80% { transform: translateX(3px); }
-      }
-    `;
+    return ui;
   }
 }
-Ue([
-  pt({ attribute: !1 })
-], ae.prototype, "hass", 2);
-Ue([
-  pt({ type: Boolean })
-], ae.prototype, "preview", 2);
-Ue([
+Ve([
+  ht({ attribute: !1 })
+], le.prototype, "hass", 2);
+Ve([
+  ht({ type: Boolean })
+], le.prototype, "preview", 2);
+Ve([
   ft()
-], ae.prototype, "config", 2);
-Ue([
+], le.prototype, "config", 2);
+Ve([
   ft()
-], ae.prototype, "_collapsed", 2);
-Ue([
-  hi({ passive: !0 })
-], ae.prototype, "_handlePointerMove", 1);
-Ue([
-  hi({ passive: !0 })
-], ae.prototype, "_handleSubPointerMove", 1);
-customElements.get("antigravity-no-icon-card") || customElements.define("antigravity-no-icon-card", ae);
-customElements.get("antigravity-card") || customElements.define("antigravity-card", ae);
+], le.prototype, "_collapsed", 2);
+Ve([
+  _r({ passive: !0 })
+], le.prototype, "_handlePointerMove", 1);
+Ve([
+  _r({ passive: !0 })
+], le.prototype, "_handleSubPointerMove", 1);
+customElements.get("antigravity-no-icon-card") || customElements.define("antigravity-no-icon-card", le);
+customElements.get("antigravity-no-icon-card") || customElements.define("antigravity-no-icon-card", le);
 export {
-  ae as AntigravityCard,
-  kr as CARD_VERSION
+  le as AntigravityNoIconCard,
+  Ri as CARD_VERSION
 };

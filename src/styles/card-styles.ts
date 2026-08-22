@@ -1,6 +1,6 @@
 /**
- * Static CSS Stylesheet for Antigravity No-Icon Cards
- * Encapsulates core layout, Google Material 3 sliders, decay indicators, and touch feedback.
+ * Static CSS Stylesheet for Antigravity Cards
+ * Encapsulates core layout, Google Material 3 sliders, decay animations, themes, and touch feedback.
  */
 
 import { css, CSSResult } from 'lit';
