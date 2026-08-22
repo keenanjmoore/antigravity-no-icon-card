@@ -20,7 +20,7 @@ declare global {
   }
 }
 
-export const CARD_VERSION = "124";
+export const CARD_VERSION = "129";
 console.info(
   `%c 🚀 ANTIGRAVITY-CARD (NO-ICON) %c v${CARD_VERSION} `,
   'color: white; background: #6200ea; font-weight: 700; padding: 2px 6px; border-radius: 4px 0 0 4px;',
@@ -64,7 +64,8 @@ const ACTIVE_STATES = new Set([
   'triggered', 'pending', 'arming',
   'cleaning', 'returning',
   'above_horizon',
-  'active', 'electric', 'gas', 'heat_pump'
+  'active', 'electric', 'gas', 'heat_pump',
+  'running', 'detected', 'motion', 'occupied', 'present'
 ]);
 
 // ---- HA Named Colors (Module-Level Constant for Performance) ----
@@ -86,8 +87,15 @@ const RGB_TRIPLET_REGEX = /^\d+\s*,\s*\d+\s*,\s*\d+$/;
 const RGBA_QUADRUPLET_REGEX = /^\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*[\d.]+$/;
 
 // ---- Color Utilities ----
+const KELVIN_CACHE = new Map<number, [number, number, number]>();
+
 function kelvinToRgb(kelvin: number): [number, number, number] {
-  const temp = Math.max(1000, Math.min(40000, kelvin)) / 100;
+  if (isNaN(kelvin) || !isFinite(kelvin)) kelvin = 3000;
+  const clampedKelvin = Math.max(1000, Math.min(40000, Math.round(kelvin)));
+  const cached = KELVIN_CACHE.get(clampedKelvin);
+  if (cached) return cached;
+
+  const temp = clampedKelvin / 100;
   let r: number, g: number, b: number;
 
   if (temp <= 66) {
@@ -118,12 +126,28 @@ function kelvinToRgb(kelvin: number): [number, number, number] {
     b = Math.max(0, Math.min(255, b));
   }
 
-  return [Math.round(r), Math.round(g), Math.round(b)];
+  const result: [number, number, number] = [Math.round(r), Math.round(g), Math.round(b)];
+  if (KELVIN_CACHE.size > 256) KELVIN_CACHE.clear();
+  KELVIN_CACHE.set(clampedKelvin, result);
+  return result;
 }
+
+// Pre-populate standard temperature presets for instant O(1) lookup
+[2000, 2200, 2500, 2700, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500].forEach(k => {
+  kelvinToRgb(k);
+});
+
+const RGB_HEX_CACHE = new Map<string, string>();
 
 function rgbToHex(rgb: any): string {
   if (!Array.isArray(rgb) || rgb.length < 3) return "#ffffff";
-  return "#" + rgb.slice(0, 3).map((x: any) => Math.round(Number(x) || 0).toString(16).padStart(2, '0')).join('');
+  const key = `${rgb[0]},${rgb[1]},${rgb[2]}`;
+  const cached = RGB_HEX_CACHE.get(key);
+  if (cached) return cached;
+  const hex = "#" + rgb.slice(0, 3).map((x: any) => Math.round(Number(x) || 0).toString(16).padStart(2, '0')).join('');
+  if (RGB_HEX_CACHE.size > 512) RGB_HEX_CACHE.clear();
+  RGB_HEX_CACHE.set(key, hex);
+  return hex;
 }
 
 function rgbToHue(r: number, g: number, b: number): number {
@@ -205,23 +229,20 @@ function parseColorToRgb(str: string | undefined): [number, number, number] | nu
 }
 
 function _parseColorToRgbInternal(clean: string): [number, number, number] | null {
-
-  // Hex format
-  if (clean.startsWith('#')) {
+  // Fast Bitwise Hex parsing
+  if (clean.charCodeAt(0) === 35 /* '#' */) {
     const hex = clean.slice(1);
-    if (hex.length === 3) {
-      return [
-        parseInt(hex[0] + hex[0], 16),
-        parseInt(hex[1] + hex[1], 16),
-        parseInt(hex[2] + hex[2], 16),
-      ];
+    if (hex.length === 6) {
+      const num = parseInt(hex, 16);
+      if (!isNaN(num)) {
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
     }
-    if (hex.length >= 6) {
-      return [
-        parseInt(hex.slice(0, 2), 16),
-        parseInt(hex.slice(2, 4), 16),
-        parseInt(hex.slice(4, 6), 16),
-      ];
+    if (hex.length === 3) {
+      const r = parseInt(hex[0] + hex[0], 16);
+      const g = parseInt(hex[1] + hex[1], 16);
+      const b = parseInt(hex[2] + hex[2], 16);
+      return [r, g, b];
     }
   }
 
@@ -295,11 +316,20 @@ const DISABLED_FADE_RESULT: FadeCalculationResult = Object.freeze({
 
 // ---- Safe Haptic Dispatcher ----
 function safeForwardHaptic(type: any, enabled = true) {
-  if (!enabled) return;
+  if (!enabled || typeof window === 'undefined') return;
   try {
     forwardHaptic(type);
+    if (typeof navigator !== 'undefined' && 'vibrate' in navigator && typeof navigator.vibrate === 'function') {
+      let pattern: number | number[] = 6;
+      if (type === 'heavy') pattern = 20;
+      else if (type === 'medium') pattern = 12;
+      else if (type === 'success') pattern = [40, 40, 80];
+      else if (type === 'warning') pattern = [50, 30, 50];
+      else if (type === 'error') pattern = [50, 100, 50];
+      navigator.vibrate(pattern);
+    }
   } catch {
-    // Ignore haptic errors on unsupported web views (e.g. wall tablets)
+    // Ignore haptic errors on unsupported web views (e.g. wall tablets, desktop)
   }
 }
 
@@ -405,15 +435,54 @@ export class AntigravityCard extends LitElement {
     this._cachedSubButtons = null;
 
     // Pre-calculate monitored entities for zero-allocation shouldUpdate checks
-    const entities: string[] = [];
-    if (this.config.entity) entities.push(this.config.entity);
-    if (this.config.sub_button_1_entity) entities.push(this.config.sub_button_1_entity);
-    if (this.config.sub_button_2_entity) entities.push(this.config.sub_button_2_entity);
-    if (this.config.sub_button_3_entity) entities.push(this.config.sub_button_3_entity);
-    if (this.config.sub_button_4_entity) entities.push(this.config.sub_button_4_entity);
-    this._monitoredEntities = entities;
+    const entitySet = new Set<string>();
+    if (this.config.entity) entitySet.add(this.config.entity);
+    if (this.config.sub_button_1_entity) entitySet.add(this.config.sub_button_1_entity);
+    if (this.config.sub_button_2_entity) entitySet.add(this.config.sub_button_2_entity);
+    if (this.config.sub_button_3_entity) entitySet.add(this.config.sub_button_3_entity);
+    if (this.config.sub_button_4_entity) entitySet.add(this.config.sub_button_4_entity);
+    if (this.config.tap_action?.target?.entity_id) {
+      const t = this.config.tap_action.target.entity_id;
+      if (typeof t === 'string') entitySet.add(t);
+      else if (Array.isArray(t)) t.forEach(id => entitySet.add(id));
+    }
+    if (this.config.hold_action?.target?.entity_id) {
+      const t = this.config.hold_action.target.entity_id;
+      if (typeof t === 'string') entitySet.add(t);
+      else if (Array.isArray(t)) t.forEach(id => entitySet.add(id));
+    }
+    this._monitoredEntities = Array.from(entitySet);
 
     this._computeStaticStylesAndClasses();
+  }
+
+  public override shouldUpdate(changedProps: PropertyValues): boolean {
+    if (!this.config || !this.hass) return true;
+    if (changedProps.has('config') || changedProps.has('preview') || changedProps.has('_collapsed')) return true;
+
+    const oldHass = changedProps.get('hass') as HomeAssistant | undefined;
+    if (!oldHass) return true;
+
+    // Check global theme, language, and locale changes
+    if (
+      oldHass.themes !== this.hass.themes || 
+      oldHass.locale !== this.hass.locale || 
+      oldHass.language !== this.hass.language ||
+      oldHass.selectedTheme !== this.hass.selectedTheme
+    ) {
+      return true;
+    }
+
+    // Linear scan on monitored entities without array/heap allocation
+    const monitored = this._monitoredEntities;
+    const len = monitored.length;
+    for (let i = 0; i < len; i++) {
+      const ent = monitored[i];
+      if (oldHass.states[ent] !== this.hass.states[ent]) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private _staticCardStyles = '';
@@ -649,29 +718,6 @@ export class AntigravityCard extends LitElement {
     }
   }
 
-  // --- PERFORMANCE: Zero-allocation re-render check ---
-  protected shouldUpdate(changedProps: PropertyValues): boolean {
-    if (!this.config || !this.hass) return true;
-    if (changedProps.has('config') || changedProps.has('preview') || changedProps.has('_collapsed')) return true;
-    const oldHass = changedProps.get('hass') as HomeAssistant | undefined;
-    if (!oldHass) return true;
-
-    // Check theme / language / locale changes
-    if (oldHass.themes !== this.hass.themes || oldHass.locale !== this.hass.locale || oldHass.language !== this.hass.language || oldHass.config !== this.hass.config) {
-      return true;
-    }
-
-    // Linear scan with 0 heap/array allocation
-    const monitored = this._monitoredEntities;
-    for (let i = 0; i < monitored.length; i++) {
-      const ent = monitored[i];
-      if (oldHass.states[ent] !== this.hass.states[ent]) {
-        return true;
-      }
-    }
-    return false;
-  }
-
   private _relativeTimer: any = null;
   private _cachedSubButtons: any[] | null = null;
   private _intersectionObserver: IntersectionObserver | null = null;
@@ -732,7 +778,7 @@ export class AntigravityCard extends LitElement {
           this.removeAttribute('offscreen');
         }
       }
-    }, { threshold: 0 });
+    }, { rootMargin: '200px 0px', threshold: 0 });
     this._intersectionObserver.observe(this);
   }
 
@@ -744,8 +790,14 @@ export class AntigravityCard extends LitElement {
     const isStateDynamic = (domain === 'binary_sensor' || domain === 'timer') && (p === 'state' || s === 'state');
     const hasFade = this.config?.fade_transition_enabled === true;
     const stateObj = entity && this.hass ? this.hass.states[entity] : null;
-    const isLightOn = domain === 'light' && stateObj?.state === 'on';
-    const isFading = hasFade && (isLightOn || (stateObj?.last_changed && (Date.now() - new Date(stateObj.last_changed).getTime()) < 3600000));
+    
+    // Check if fade is actively in progress (not expired)
+    let isFading = false;
+    if (hasFade && stateObj) {
+      const multiStage = this._computeMultiStageFade(stateObj);
+      isFading = multiStage.enabled && multiStage.activeFade && multiStage.progressPct < 100;
+    }
+
     const needsTimer = (
       isFading ||
       isStateDynamic ||
@@ -755,9 +807,26 @@ export class AntigravityCard extends LitElement {
       s === 'last-triggered'
     );
     if (needsTimer && !this._relativeTimer) {
-      const intervalMs = isFading ? 1000 : 5000;
+      let intervalMs = isFading ? 1000 : 5000;
+      const ts = stateObj?.attributes?.last_triggered || stateObj?.last_changed || stateObj?.last_updated;
+      if (ts && !isFading && !isStateDynamic) {
+        const d = this._parseDate(ts);
+        if (d) {
+          const ageSec = Math.max(0, ((Date.now() - d.getTime()) / 1000) | 0);
+          if (ageSec > 3600) {
+            intervalMs = 60000; // Over 1 hour old: tick once per minute to save CPU
+          } else if (ageSec > 60) {
+            intervalMs = 15000; // Over 1 min old: tick every 15s
+          }
+        }
+      }
       this._relativeTimer = setInterval(() => {
         if (!this.hasAttribute('offscreen') && this.style.display !== 'none') {
+          // If fade completed, teardown timer to save battery
+          if (isFading && !this._isFadeActive()) {
+            this._setupRelativeTimer();
+            return;
+          }
           this.requestUpdate();
         }
       }, intervalMs);
@@ -765,6 +834,15 @@ export class AntigravityCard extends LitElement {
       clearInterval(this._relativeTimer);
       this._relativeTimer = null;
     }
+  }
+
+  private _isFadeActive(): boolean {
+    const entity = this.config?.entity;
+    if (!entity || !this.hass) return false;
+    const stateObj = this.hass.states[entity];
+    if (!stateObj) return false;
+    const multiStage = this._computeMultiStageFade(stateObj);
+    return multiStage.enabled && multiStage.activeFade && multiStage.progressPct < 100;
   }
 
   disconnectedCallback() {
@@ -792,7 +870,6 @@ export class AntigravityCard extends LitElement {
       clearTimeout(this._subHoldTimer);
       this._subHoldTimer = null;
     }
-    this._sliderStateMap.clear();
   }
 
   protected firstUpdated(changedProperties: PropertyValues) {
@@ -811,6 +888,7 @@ export class AntigravityCard extends LitElement {
       const oldHass = changedProperties.get('hass') as HomeAssistant | undefined;
       if (!oldHass || oldHass.states[this.config.entity] !== this.hass.states[this.config.entity]) {
         this._recomputeHasCollapsible();
+        this._setupRelativeTimer();
       }
     }
   }
@@ -1040,21 +1118,21 @@ export class AntigravityCard extends LitElement {
     const date = this._parseDate(dateInput);
     if (!date) return "";
 
-    const diffSec = Math.max(0, Math.round(((nowMs ?? Date.now()) - date.getTime()) / 1000));
-    if (diffSec < 5) return compact ? "< 5 sec" : "just now";
-    if (diffSec < 60) return compact ? `${diffSec} sec` : `${diffSec} seconds ago`;
-    const diffMin = Math.round(diffSec / 60);
-    if (diffMin < 60) return compact ? `${diffMin} ${diffMin === 1 ? 'min' : 'mins'}` : `${diffMin} ${diffMin === 1 ? 'minute' : 'minutes'} ago`;
-    const diffHours = Math.round(diffMin / 60);
-    if (diffHours < 24) return `${diffHours} ${diffHours === 1 ? 'hour' : 'hours'}${compact ? '' : ' ago'}`;
-    const diffDays = Math.round(diffHours / 24);
-    if (diffDays < 7) return `${diffDays} ${diffDays === 1 ? 'day' : 'days'}${compact ? '' : ' ago'}`;
-    const diffWeeks = Math.round(diffDays / 7);
-    if (diffWeeks < 4) return `${diffWeeks} ${diffWeeks === 1 ? 'week' : 'weeks'}${compact ? '' : ' ago'}`;
-    const diffMonths = Math.round(diffDays / 30);
-    if (diffMonths < 12) return `${diffMonths} ${diffMonths === 1 ? 'month' : 'months'}${compact ? '' : ' ago'}`;
-    const diffYears = Math.round(diffDays / 365);
-    return `${diffYears} ${diffYears === 1 ? 'year' : 'years'}${compact ? '' : ' ago'}`;
+    const diffSec = Math.max(0, (((nowMs ?? Date.now()) - date.getTime()) / 1000) | 0);
+    if (diffSec < 5) return compact ? "< 5s" : "just now";
+    if (diffSec < 60) return compact ? `${diffSec}s` : `${diffSec} seconds ago`;
+    const diffMin = (diffSec / 60) | 0;
+    if (diffMin < 60) return compact ? `${diffMin}m` : `${diffMin} ${diffMin === 1 ? 'minute' : 'minutes'} ago`;
+    const diffHours = (diffMin / 60) | 0;
+    if (diffHours < 24) return `${diffHours}h${compact ? '' : ' ago'}`;
+    const diffDays = (diffHours / 24) | 0;
+    if (diffDays < 7) return `${diffDays}d${compact ? '' : ' ago'}`;
+    const diffWeeks = (diffDays / 7) | 0;
+    if (diffWeeks < 4) return `${diffWeeks}w${compact ? '' : ' ago'}`;
+    const diffMonths = (diffDays / 30) | 0;
+    if (diffMonths < 12) return `${diffMonths}mo${compact ? '' : ' ago'}`;
+    const diffYears = (diffDays / 365) | 0;
+    return `${diffYears}y${compact ? '' : ' ago'}`;
   }
 
   private _formatRelativeTime(dateInput: string | Date | number | undefined, nowMs?: number): string {
@@ -1071,31 +1149,94 @@ export class AntigravityCard extends LitElement {
     if (!stateObj) return "";
     const normType = (type || '').toLowerCase().replace(/_/g, '-');
     switch (normType) {
-      case 'name':
-        return this.config.name || stateObj.attributes.friendly_name || this.config.entity || "";
+      case 'name': {
+        const rawName = this.config.name || stateObj.attributes.friendly_name || this.config.entity || "";
+        return rawName;
+      }
       case 'state': {
         const domain = (stateObj.entity_id || '').split('.')[0];
 
-        // 1. Timer active countdown
-        if (domain === 'timer' && stateObj.state === 'active' && stateObj.attributes?.finishes_at) {
-          const finishesAt = Date.parse(stateObj.attributes.finishes_at);
-          if (!isNaN(finishesAt)) {
-            const remSec = Math.max(0, Math.round((finishesAt - Date.now()) / 1000));
-            const m = Math.floor(remSec / 60);
-            const s = remSec % 60;
-            const h = Math.floor(m / 60);
-            const dispM = (m % 60).toString().padStart(2, '0');
-            const dispS = s.toString().padStart(2, '0');
-            return h > 0 ? `${h}:${dispM}:${dispS}` : `${dispM}:${dispS}`;
+        // 1. Timer active / paused
+        if (domain === 'timer') {
+          if (stateObj.state === 'paused') {
+            return `${stateObj.attributes?.remaining || 'Paused'} (Paused)`;
+          }
+          if (stateObj.state === 'active' && stateObj.attributes?.finishes_at) {
+            const finishesAt = Date.parse(stateObj.attributes.finishes_at);
+            if (!isNaN(finishesAt)) {
+              const remSec = Math.max(0, Math.round((finishesAt - Date.now()) / 1000));
+              const m = Math.floor(remSec / 60);
+              const s = remSec % 60;
+              const h = Math.floor(m / 60);
+              const dispM = (m % 60).toString().padStart(2, '0');
+              const dispS = s.toString().padStart(2, '0');
+              return h > 0 ? `${h}:${dispM}:${dispS}` : `${dispM}:${dispS}`;
+            }
           }
         }
 
-        // 2. Binary Sensor Smart State Elapsed ("for xx min/hour/sec")
+        // 2. Binary Sensor Smart State Elapsed ("for xx min/hour/sec") & Safety Alerts
         if (domain === 'binary_sensor') {
+          const devClass = stateObj.attributes?.device_class;
+          if (devClass === 'tamper' && stateObj.state === 'on') return '⚠️ Tamper Detected';
+          if (devClass === 'problem' && stateObj.state === 'on') return '⚠️ Problem Detected';
+          if (devClass === 'smoke' && stateObj.state === 'on') return '🔥 Smoke Detected!';
+          if (devClass === 'gas' && stateObj.state === 'on') return '⚠️ Gas Detected!';
+          if (devClass === 'moisture' && stateObj.state === 'on') return '💧 Moisture Detected!';
           return this._formatForDuration(stateObj.last_changed);
         }
 
-        // 5. Lock Domain Status
+        // 3. Vacuum Domain Status
+        if (domain === 'vacuum') {
+          const vState = stateObj.state;
+          let label = vState;
+          if (vState === 'cleaning') label = '🧹 Cleaning';
+          else if (vState === 'docked') label = '🏠 Docked';
+          else if (vState === 'returning') label = '🔄 Returning';
+          else if (vState === 'paused') label = '⏸️ Paused';
+          else if (vState === 'error') label = '⚠️ Error';
+          const bat = stateObj.attributes?.battery_level;
+          return bat !== undefined ? `${label} • 🔋${bat}%` : label;
+        }
+
+        // 4. Weather Domain Status
+        if (domain === 'weather') {
+          const temp = stateObj.attributes?.temperature;
+          const uom = this.hass.config?.unit_system?.temperature || '°F';
+          const cond = (stateObj.state || '').replace(/-/g, ' ');
+          return temp !== undefined ? `${temp}${uom} • ${cond}` : cond;
+        }
+
+        // 5. Climate Domain Preset & Action Status
+        if (domain === 'climate') {
+          const mode = stateObj.state || '';
+          const preset = stateObj.attributes?.preset_mode;
+          const act = stateObj.attributes?.hvac_action;
+          const extras = [act, preset].filter(Boolean).join(' • ');
+          return extras ? `${mode} (${extras})` : mode;
+        }
+
+        // 6. Fan Domain Status with Speed, Oscillation & Direction
+        if (domain === 'fan') {
+          const pct = stateObj.attributes?.percentage;
+          const osc = stateObj.attributes?.oscillating ? '∿ Oscillating' : '';
+          const dir = stateObj.attributes?.direction === 'reverse' ? '⟲ Reverse' : '';
+          const details = [pct !== undefined ? `${pct}%` : stateObj.state, osc, dir].filter(Boolean).join(' • ');
+          return details;
+        }
+
+        // 7. Alarm Control Panel Status
+        if (domain === 'alarm_control_panel') {
+          const aState = stateObj.state;
+          if (aState === 'armed_home') return '🛡️ Armed Home';
+          if (aState === 'armed_away') return '🛡️ Armed Away';
+          if (aState === 'disarmed') return 'Disarmed';
+          if (aState === 'triggered') return '⚠️ TRIGGERED';
+          if (aState === 'pending') return '⏳ Arming Pending...';
+          if (aState === 'arming') return '⏳ Arming...';
+        }
+
+        // 8. Lock Domain Status
         if (domain === 'lock') {
           if (stateObj.state === 'locked') return 'Locked';
           if (stateObj.state === 'unlocked') return 'Unlocked';
@@ -1104,7 +1245,12 @@ export class AntigravityCard extends LitElement {
           if (stateObj.state === 'unlocking') return 'Unlocking...';
         }
 
-        // 6. Light Domain Status with Color Temp / Mode
+        // 9. Button / Input Button Status
+        if (domain === 'button' || domain === 'input_button') {
+          return 'Press to run';
+        }
+
+        // 10. Light Domain Status with Color Temp / Mode
         if (domain === 'light' && stateObj.state === 'on') {
           const b = stateObj.attributes?.brightness;
           const pct = b !== undefined ? Math.round((b / 255) * 100) : 100;
@@ -1121,6 +1267,15 @@ export class AntigravityCard extends LitElement {
           const rel = this._formatRelativeTime(stateObj.state);
           if (rel) return rel;
         }
+
+        // Numeric precision formatter for sensor entities
+        if (stateObj.attributes?.display_precision !== undefined && !isNaN(Number(stateObj.state))) {
+          const prec = Number(stateObj.attributes.display_precision);
+          const formattedNum = Number(stateObj.state).toFixed(prec);
+          const uom = stateObj.attributes?.unit_of_measurement ? ` ${stateObj.attributes.unit_of_measurement}` : '';
+          return `${formattedNum}${uom}`;
+        }
+
         if (typeof this.hass.formatEntityState === 'function') {
           try {
             return this.hass.formatEntityState(stateObj);
@@ -1347,11 +1502,17 @@ export class AntigravityCard extends LitElement {
     }
   }
 
+  private _activePointerId: number | null = null;
+
   private _handlePointerDown(e: PointerEvent) {
     if (this._isSubElement(e)) return;
     if (Date.now() - this._mountTime < 1500 || Date.now() - LAST_APP_RESUME_TIME < 800) {
       return;
     }
+    if (this._activePointerId !== null && this._activePointerId !== e.pointerId) {
+      return; // Ignore secondary simultaneous multi-touch touches on the same card
+    }
+    this._activePointerId = e.pointerId;
     this._pointerDownReceived = true;
     this._pointerDownTime = Date.now();
     this._held = false;
@@ -1380,7 +1541,13 @@ export class AntigravityCard extends LitElement {
   @eventOptions({ passive: true })
   private _handlePointerMove(e: PointerEvent) {
     if (this._isSubElement(e)) return;
-    if (Math.hypot(e.clientX - this._startX, e.clientY - this._startY) > 8) {
+    if (this._activePointerId !== null && this._activePointerId !== e.pointerId) return;
+    const dx = e.clientX - this._startX;
+    const dy = e.clientY - this._startY;
+    const dist = Math.hypot(dx, dy);
+    const dt = Math.max(1, Date.now() - this._pointerDownTime);
+    const velocity = dist / dt;
+    if (dist > 8 || velocity > 0.5) {
       this._moved = true;
       this._pointerDownReceived = false;
       if (this._holdTimer) {
@@ -1390,16 +1557,18 @@ export class AntigravityCard extends LitElement {
     }
   }
 
-  private _handlePointerUp(e: Event) {
+  private _handlePointerUp(e: PointerEvent | Event) {
     if (this._isSubElement(e)) return;
+    this._activePointerId = null;
     if (this._holdTimer) {
       clearTimeout(this._holdTimer);
       this._holdTimer = null;
     }
   }
 
-  private _handlePointerCancel(e: Event) {
+  private _handlePointerCancel(e: PointerEvent | Event) {
     if (this._isSubElement(e)) return;
+    this._activePointerId = null;
     this._canceled = true;
     this._moved = true;
     this._pointerDownReceived = false;
@@ -1444,7 +1613,12 @@ export class AntigravityCard extends LitElement {
   @eventOptions({ passive: true })
   private _handleSubPointerMove(e: PointerEvent) {
     e.stopPropagation();
-    if (Math.hypot(e.clientX - this._subStartX, e.clientY - this._subStartY) > 8) {
+    const dx = e.clientX - this._subStartX;
+    const dy = e.clientY - this._subStartY;
+    const dist = Math.hypot(dx, dy);
+    const dt = Math.max(1, Date.now() - this._subPointerDownTime);
+    const velocity = dist / dt;
+    if (dist > 8 || velocity > 0.5) {
       this._subMoved = true;
       if (this._subHoldTimer) {
         clearTimeout(this._subHoldTimer);
@@ -1536,16 +1710,26 @@ export class AntigravityCard extends LitElement {
 
   // --- THROTTLED SERVICE CALL HELPER ---
 
-  private _throttledCall(key: string, fn: () => void): void {
+  private _throttledCall(key: string, fn: () => void, delayMs = 100): void {
+    const last = this._throttleMap.get(key) ?? 0;
     const now = Date.now();
-    if (now - (this._throttleMap.get(key) ?? 0) < 100) return;
+    if (now - last < delayMs) return;
     this._throttleMap.set(key, now);
-    fn();
+    try {
+      fn();
+    } finally {
+      // Auto-prune throttle entry after cooldown to keep memory clean
+      setTimeout(() => {
+        if (this._throttleMap.get(key) === now) {
+          this._throttleMap.delete(key);
+        }
+      }, delayMs + 50);
+    }
   }
 
   // --- GENERIC SLIDER GESTURE & SCROLL DISAMBIGUATION ---
 
-  private _sliderStateMap = new Map<HTMLInputElement, {
+  private _sliderStateMap = new WeakMap<HTMLInputElement, {
     startX: number;
     startY: number;
     initialVal: number;
@@ -1627,7 +1811,7 @@ export class AntigravityCard extends LitElement {
       if (dx < 6 && dy < 6) {
         this._revertSlider(input, state);
         safeForwardHaptic('light', this.config.haptic_feedback !== false);
-        handleAction(this, this.hass, this.config, 'tap');
+        this._dispatchAction('tap');
       }
     }
   };
@@ -2225,16 +2409,28 @@ export class AntigravityCard extends LitElement {
           ${COLOR_TEMP_PRESETS.map(p => {
             const [r, g, b] = p.rgb;
             const isSelected = Math.abs(val - p.k) < 200;
+            const applyPreset = () => {
+              safeForwardHaptic('light', this.config.haptic_feedback !== false);
+              this.hass?.callService('light', 'turn_on', { entity_id: this.config.entity, [paramKey]: p.k });
+            };
             return html`
               <button 
                 type="button"
+                role="button"
+                aria-label="Color temperature preset: ${p.label}"
                 tabindex="0"
                 class="temp-preset-chip"
                 style="flex: 1; min-width: 48px; height: ${ctHeight}px; border-radius: ${ctRadius}px; border: ${isSelected ? '2px solid #ffffff' : '1px solid rgba(150, 150, 150, 0.3)'}; background: rgba(${r}, ${g}, ${b}, 0.2); color: var(--primary-text-color); font-size: 11px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; box-shadow: ${isSelected ? '0 0 8px rgba(' + r + ',' + g + ',' + b + ', 0.8)' : 'none'};"
+                @keydown=${(e: KeyboardEvent) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    applyPreset();
+                  }
+                }}
                 @click=${(e: Event) => {
                   e.stopPropagation();
-                  safeForwardHaptic('light', this.config.haptic_feedback !== false);
-                  this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, [paramKey]: p.k });
+                  applyPreset();
                 }}>
                 <span style="width: 8px; height: 8px; border-radius: 50%; background: rgb(${r}, ${g}, ${b}); display: inline-block;"></span>
                 ${p.label}
@@ -2276,17 +2472,29 @@ export class AntigravityCard extends LitElement {
         <div class="swatches-palette-row" style="display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; ${csMarginOffsets}">
           ${COLOR_SWATCHES.map(s => {
             const isSelected = curHex === s.hex.toLowerCase();
+            const applySwatch = () => {
+              safeForwardHaptic('light', this.config.haptic_feedback !== false);
+              this.hass?.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: s.rgb });
+            };
             return html`
               <button 
                 type="button"
+                role="button"
+                aria-label="Color preset: ${s.label}"
                 tabindex="0"
                 class="color-swatch-chip"
                 title="${s.label}"
                 style="flex: 1; min-width: 28px; height: ${csHeight}px; border-radius: ${csRadius}px; background: ${s.hex}; border: ${isSelected ? '2px solid #ffffff' : '1px solid rgba(0,0,0,0.2)'}; cursor: pointer; box-shadow: ${isSelected ? '0 0 10px ' + s.hex : '0 1px 3px rgba(0,0,0,0.3)'}; transition: transform 0.15s ease;"
+                @keydown=${(e: KeyboardEvent) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    applySwatch();
+                  }
+                }}
                 @click=${(e: Event) => {
                   e.stopPropagation();
-                  safeForwardHaptic('light', this.config.haptic_feedback !== false);
-                  this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: s.rgb });
+                  applySwatch();
                 }}>
               </button>
             `;
@@ -2295,24 +2503,31 @@ export class AntigravityCard extends LitElement {
       `;
     }
 
-    const hue = this._getLiveHue(stateObj);
-    const pct = Math.max(0, Math.min(100, Math.round((hue / 360) * 100)));
-    const isGoogle = pickerType === 'google' || this.config.slider_style === 'google';
-    const defaultSliderHeight = isGoogle ? 42 : 12;
-    const defaultSliderRadius = isGoogle ? 21 : 6;
-    const csHeight = this.config.color_slider_height !== undefined ? this.config.color_slider_height : (this.config.slider_height ?? defaultSliderHeight);
-    const csRadius = this.config.color_slider_border_radius !== undefined ? this.config.color_slider_border_radius : (this.config.slider_border_radius ?? defaultSliderRadius);
-    const currentColor = `hsl(${hue}, 100%, 50%)`;
+    const isGoogle = this.config.slider_style === 'google';
+    const csHeight = this.config.color_slider_height !== undefined ? this.config.color_slider_height : (this.config.slider_height ?? (isGoogle ? 42 : 36));
+    const csRadius = this.config.color_slider_border_radius !== undefined ? this.config.color_slider_border_radius : (this.config.slider_border_radius ?? (isGoogle ? 21 : 8));
+    const currentHue = this._getLiveHue(stateObj);
+    const currentColor = `hsl(${currentHue}, 100%, 50%)`;
+    const pct = Math.round((currentHue / 360) * 100);
 
-    const badgeContent = html`
-      <span class="color-chip-badge" style="display: flex; align-items: center; gap: 6px;">
-        <span style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: ${currentColor}; border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span>
-        ${hue}°
-      </span>
-    `;
+    let badgeContent: TemplateResult | undefined;
+    if (this.config.color_swatch_presets !== false) {
+      badgeContent = html`
+        <div class="color-swatch-chips">
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Red Color" style="background: #f44336;" @click=${(e: Event) => { e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [244, 67, 54] }); }} @keydown=${(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [244, 67, 54] }); } }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Orange Color" style="background: #ff9800;" @click=${(e: Event) => { e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [255, 152, 0] }); }} @keydown=${(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [255, 152, 0] }); } }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Yellow Color" style="background: #ffeb3b;" @click=${(e: Event) => { e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [255, 235, 59] }); }} @keydown=${(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [255, 235, 59] }); } }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Green Color" style="background: #4caf50;" @click=${(e: Event) => { e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [76, 175, 80] }); }} @keydown=${(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [76, 175, 80] }); } }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Cyan Color" style="background: #00bcd4;" @click=${(e: Event) => { e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [0, 188, 212] }); }} @keydown=${(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [0, 188, 212] }); } }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Blue Color" style="background: #2196f3;" @click=${(e: Event) => { e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [33, 150, 243] }); }} @keydown=${(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [33, 150, 243] }); } }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Purple Color" style="background: #9c27b0;" @click=${(e: Event) => { e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [156, 39, 176] }); }} @keydown=${(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [156, 39, 176] }); } }}></span>
+          <span class="color-swatch-chip" role="button" tabindex="0" aria-label="Set Pink Color" style="background: #e91e63;" @click=${(e: Event) => { e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [233, 30, 99] }); }} @keydown=${(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); this.hass.callService('light', 'turn_on', { entity_id: this.config.entity, rgb_color: [233, 30, 99] }); } }}></span>
+        </div>
+      `;
+    }
 
     return this._renderGenericSlider(
-      'color_hue', 'Color Hue', 0, 360, 1, hue, pct, 'light', 'turn_on',
+      'color_hue', 'Light Color Hue', 0, 360, 1, currentHue, pct, 'light', 'turn_on',
       (v) => {
         const [r, g, b] = hsToRgb(v, 100);
         return { rgb_color: [r, g, b] };
@@ -2352,21 +2567,28 @@ export class AntigravityCard extends LitElement {
     const step = stateObj.attributes.percentage_step ?? 1;
     return this._renderGenericSlider(
       'fan', 'Fan Speed', 0, 100, step, pct, pct, 'fan', 'set_percentage',
-      (v) => ({ percentage: v }), (v) => v, (_, p) => `${p}%`
+      (v) => {
+        const snapped = step > 1 ? Math.round(v / step) * step : v;
+        return { percentage: Math.min(100, Math.max(0, snapped)) };
+      }, (v) => v, (_, p) => `${p}%`
     );
   }
 
   private _renderMediaSlider(stateObj: any) {
-    const vol = Math.round((stateObj.attributes.volume_level ?? 0) * 100);
+    const isMuted = stateObj.attributes.is_volume_muted === true;
+    const vol = isMuted ? 0 : Math.round((stateObj.attributes.volume_level ?? 0) * 100);
+    const label = isMuted ? 'Muted (0%)' : undefined;
     return this._renderGenericSlider(
       'media', 'Volume', 0, 100, 1, vol, vol, 'media_player', 'volume_set',
-      (v) => ({ volume_level: v / 100 }), (v) => v, (_, p) => `${p}%`
+      (v) => ({ volume_level: v / 100 }), (v) => v, (_, p) => (isMuted ? 'Muted' : `${p}%`),
+      'media', '', label
     );
   }
 
   private _renderNumberSlider(stateObj: any) {
     const min = Number(stateObj.attributes.min ?? 0);
-    const max = Number(stateObj.attributes.max ?? 100);
+    let max = Number(stateObj.attributes.max ?? 100);
+    if (min >= max) max = min + 100;
     const step = Number(stateObj.attributes.step ?? 1);
     const numVal = Number(stateObj.state);
     const val = !isNaN(numVal) ? numVal : min;
@@ -2374,10 +2596,14 @@ export class AntigravityCard extends LitElement {
     const pct = range > 0 ? Math.max(0, Math.min(100, Math.round(((val - min) / range) * 100))) : 0;
     const svcDomain = (this.config.entity || 'number').split('.')[0];
     const unit = stateObj.attributes.unit_of_measurement ? ` ${stateObj.attributes.unit_of_measurement}` : '';
+    const stepStr = step.toString();
+    const precision = stepStr.includes('.') ? stepStr.split('.')[1].length : 0;
+
     return this._renderGenericSlider(
       'number', 'Value', min, max, step, val, pct, svcDomain, 'set_value',
-      (v) => ({ value: v }), (v) => range > 0 ? Math.round(((v - min) / range) * 100) : 0, 
-      (v) => `${step < 1 ? Number(v).toFixed(1) : v}${unit}`
+      (v) => ({ value: precision > 0 ? Number(v.toFixed(precision)) : Math.round(v) }),
+      (v) => range > 0 ? Math.round(((v - min) / range) * 100) : 0, 
+      (v) => `${precision > 0 ? Number(v).toFixed(precision) : Math.round(Number(v))}${unit}`
     );
   }
 
@@ -2389,12 +2615,14 @@ export class AntigravityCard extends LitElement {
     const min = stateObj.attributes.min_temp ?? defaultMin;
     const max = stateObj.attributes.max_temp ?? defaultMax;
     const step = stateObj.attributes.target_temp_step ?? stateObj.attributes.target_temperature_step ?? (isFahrenheit ? 1 : 0.5);
+    const hasDualTargets = stateObj.attributes.target_temp_low !== undefined && stateObj.attributes.target_temp_high !== undefined;
     const val = stateObj.attributes.temperature ?? stateObj.attributes.target_temp_low ?? stateObj.attributes.target_temp_high ?? min;
     const range = max - min;
     const pct = range > 0 ? Math.max(0, Math.min(100, Math.round(((val - min) / range) * 100))) : 0;
     return this._renderGenericSlider(
       'climate', 'Temperature', min, max, step, val, pct, 'climate', 'set_temperature',
-      (v) => ({ temperature: v }), (v) => range > 0 ? Math.round(((v - min) / range) * 100) : 0,
+      (v) => (hasDualTargets ? { target_temp_low: v, target_temp_high: Math.min(max, v + (isFahrenheit ? 4 : 2)) } : { temperature: v }),
+      (v) => range > 0 ? Math.round(((v - min) / range) * 100) : 0,
       (v) => `${v}${unit}`,
       'climate-temp',
       '', `${val}${unit}`
@@ -2480,13 +2708,13 @@ export class AntigravityCard extends LitElement {
                      container.setAttribute('title', `Level: ${p}%`);
                    }
                    this._throttledCall('sub_slider_' + subEntityId, () => {
-                     this.hass.callService(domainName, service, { entity_id: subEntityId, [dataKey]: v });
+                     this.hass?.callService(domainName, service, { entity_id: subEntityId, [dataKey]: v });
                    });
                  }}
                  @change=${(e: Event) => {
                    e.stopPropagation();
                    const v = parseFloat((e.target as HTMLInputElement).value);
-                   this.hass.callService(domainName, service, { entity_id: subEntityId, [dataKey]: v });
+                   this.hass?.callService(domainName, service, { entity_id: subEntityId, [dataKey]: v });
                  }} />
         </div>
       `;
@@ -2505,22 +2733,24 @@ export class AntigravityCard extends LitElement {
                    const v = parseFloat((e.target as HTMLInputElement).value);
                    const p = maxVal === 1 ? Math.round(v * 100) : (maxVal === 100 ? Math.round(v) : Math.round((v / 255) * 100));
                    const inputEl = e.target as HTMLInputElement;
-                   inputEl.style.setProperty('--slider-pct', `${p}%`);
-                   const container = inputEl.closest('.sub-button-google-slider');
-                   if (container) {
-                     (container as HTMLElement).style.setProperty('--slider-pct', `${p}%`);
-                     container.setAttribute('title', `Level: ${p}%`);
-                     const pctEl = container.querySelector('.sub-slider-pct');
-                     if (pctEl) pctEl.textContent = `${p}%`;
-                   }
+                   requestAnimationFrame(() => {
+                     inputEl.style.setProperty('--slider-pct', `${p}%`);
+                     const container = inputEl.closest('.sub-button-google-slider');
+                     if (container) {
+                       (container as HTMLElement).style.setProperty('--slider-pct', `${p}%`);
+                       container.setAttribute('title', `Level: ${p}%`);
+                       const pctEl = container.querySelector('.sub-slider-pct');
+                       if (pctEl) pctEl.textContent = `${p}%`;
+                     }
+                   });
                    this._throttledCall('sub_slider_' + subEntityId, () => {
-                     this.hass.callService(domainName, service, { entity_id: subEntityId, [dataKey]: v });
+                     this.hass?.callService(domainName, service, { entity_id: subEntityId, [dataKey]: v });
                    });
                  }}
                  @change=${(e: Event) => {
                    e.stopPropagation();
                    const v = parseFloat((e.target as HTMLInputElement).value);
-                   this.hass.callService(domainName, service, { entity_id: subEntityId, [dataKey]: v });
+                   this.hass?.callService(domainName, service, { entity_id: subEntityId, [dataKey]: v });
                  }} />
           <span class="sub-slider-pct">${pct}%</span>
         </div>
@@ -2539,7 +2769,7 @@ export class AntigravityCard extends LitElement {
            tabindex="0" 
            role="button" 
            title="Select Color (${currentHex})" 
-           style="${colorStyle}"
+           style="${colorStyle} background: ${currentHex} !important; border: 2px solid rgba(255,255,255,0.7); box-shadow: 0 1px 4px rgba(0,0,0,0.3);"
            @keydown=${(e: KeyboardEvent) => {
              if (e.key === 'Enter' || e.key === ' ') {
                e.preventDefault();
@@ -2551,8 +2781,8 @@ export class AntigravityCard extends LitElement {
                .value=${currentHex} 
                @input=${(e: Event) => this._handleColorInput(e, true, entityId || this.config.entity, 'sub_color_picker_' + entityId)}
                @change=${(e: Event) => this._handleColorInput(e, false, entityId || this.config.entity)} />
-        ${label ? html`<span class="sub-button-label">${label}</span>` : nothing}
-        ${liveStateText ? html`<span class="sub-button-state">${liveStateText}</span>` : nothing}
+        ${label ? html`<span class="sub-button-label" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">${label}</span>` : nothing}
+        ${liveStateText ? html`<span class="sub-button-state" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">${liveStateText}</span>` : nothing}
       </div>
     `;
   }
@@ -2565,43 +2795,34 @@ export class AntigravityCard extends LitElement {
     label?: string,
     tapAction?: any,
     holdAction?: any,
-    subType: 'button' | 'play_pause' | 'next' | 'previous' | 'open_close' | 'stop' | 'lock_unlock' | 'garage_toggle' | 'fan_speed' | 'clean' | 'dock' | 'locate' | 'hvac_mode' | 'light_effect' | 'dim_up' | 'dim_down' | 'temp_warm' | 'temp_cool' | 'slider' | 'google_slider' | 'color_temp' | 'color_picker' | 'brightness' = 'button',
+    subType: string = 'button',
     doubleTapAction?: any,
     showState = false
   ) {
-    const stateObj = entityId ? this.hass.states[entityId] : undefined;
+    const stateObj = entityId ? this.hass?.states[entityId] : this.hass?.states[this.config.entity || ''];
+    const isActive = this._isEntityActive(stateObj);
 
-    if (entityId && !stateObj) {
-      return html`
-        <div class="sub-button missing" title="Entity not found: ${entityId}">
-          <ha-icon icon="mdi:alert-circle-outline"></ha-icon>
-        </div>
-      `;
-    }
-
-    const isActive = stateObj ? this._isEntityActive(stateObj) : false;
-    
-    let dynamicSubColor = this._resolveColor(customColor);
-    if (!dynamicSubColor && isActive && stateObj?.attributes?.rgb_color && Array.isArray(stateObj.attributes.rgb_color)) {
-      dynamicSubColor = `rgb(${stateObj.attributes.rgb_color.join(',')})`;
-    }
-
-    const colorStyle = dynamicSubColor ? `color: ${dynamicSubColor};` : '';
-    const bgClass = showBg ? '' : 'no-bg';
-    const liveStateText = (showState && stateObj) ? this._getInfoContent('state', stateObj) : '';
-
-    // Delegate to extracted renderers for complex sub-types
     if (subType === 'slider' || subType === 'google_slider') {
+      const colorStyle = customColor ? `--primary-color: ${customColor}; --slider-color: ${customColor};` : '';
+      const bgClass = showBg ? '' : 'no-bg';
       return this._renderSubSlider(entityId, stateObj, subType, colorStyle, bgClass);
     }
 
-    if (subType === 'color_picker') {
+    let liveStateText: string | TemplateResult | undefined;
+    if (showState && stateObj) {
+      liveStateText = this._getInfoContent('state', stateObj);
+    }
+
+    const domain = (entityId || this.config.entity || '').split('.')[0];
+    if (subType === 'color_picker' && (domain === 'light' || (!entityId && this.config.entity?.startsWith('light.')))) {
+      const colorStyle = customColor ? `color: ${customColor};` : '';
+      const bgClass = showBg ? '' : 'no-bg';
       return this._renderSubColorPicker(entityId, stateObj, colorStyle, bgClass, label, liveStateText);
     }
 
     let subIcon = customIcon;
+    let subTitle = '';
     let subIsActive = isActive;
-    let subTitle = label || '';
     let subAnimClass = '';
     let subLabel = label;
     let defaultAction: (() => void) | undefined = undefined;
@@ -2616,7 +2837,7 @@ export class AntigravityCard extends LitElement {
           if (!subIcon) subIcon = isPlaying ? 'mdi:pause' : 'mdi:play';
           subTitle = isPlaying ? 'Pause' : 'Play';
           defaultAction = () => {
-            this.hass.callService('media_player', 'media_play_pause', { entity_id: entityId || this.config.entity });
+            this.hass?.callService('media_player', 'media_play_pause', { entity_id: entityId || this.config.entity });
           };
           break;
         }
@@ -2624,7 +2845,7 @@ export class AntigravityCard extends LitElement {
           if (!subIcon) subIcon = 'mdi:skip-next';
           subTitle = 'Next Track';
           defaultAction = () => {
-            this.hass.callService('media_player', 'media_next_track', { entity_id: entityId || this.config.entity });
+            this.hass?.callService('media_player', 'media_next_track', { entity_id: entityId || this.config.entity });
           };
           break;
         }
@@ -2632,17 +2853,30 @@ export class AntigravityCard extends LitElement {
           if (!subIcon) subIcon = 'mdi:skip-previous';
           subTitle = 'Previous Track';
           defaultAction = () => {
-            this.hass.callService('media_player', 'media_previous_track', { entity_id: entityId || this.config.entity });
+            this.hass?.callService('media_player', 'media_previous_track', { entity_id: entityId || this.config.entity });
           };
           break;
         }
         case 'open_close': {
           const isDoorOpen = stateObj?.state === 'open' || stateObj?.state === 'on' || (stateObj?.attributes?.current_position !== undefined && stateObj.attributes.current_position > 0);
           subIsActive = isDoorOpen;
-          if (!subIcon) subIcon = isDoorOpen ? 'mdi:window-shutter-open' : 'mdi:window-shutter';
+          const devClass = stateObj?.attributes?.device_class;
+          if (!subIcon) {
+            if (devClass === 'garage' || devClass === 'garage_door') {
+              subIcon = isDoorOpen ? 'mdi:garage-open' : 'mdi:garage';
+            } else if (devClass === 'blind' || devClass === 'shade') {
+              subIcon = isDoorOpen ? 'mdi:blinds-open' : 'mdi:blinds';
+            } else if (devClass === 'curtain') {
+              subIcon = isDoorOpen ? 'mdi:curtains-open' : 'mdi:curtains';
+            } else if (devClass === 'damper') {
+              subIcon = isDoorOpen ? 'mdi:circle-slice-8' : 'mdi:circle-outline';
+            } else {
+              subIcon = isDoorOpen ? 'mdi:window-shutter-open' : 'mdi:window-shutter';
+            }
+          }
           subTitle = isDoorOpen ? 'Close' : 'Open';
           defaultAction = () => {
-            this.hass.callService('cover', 'toggle', { entity_id: entityId || this.config.entity });
+            this.hass?.callService('cover', 'toggle', { entity_id: entityId || this.config.entity });
           };
           break;
         }
@@ -2650,17 +2884,43 @@ export class AntigravityCard extends LitElement {
           if (!subIcon) subIcon = 'mdi:stop';
           subTitle = 'Stop';
           defaultAction = () => {
-            this.hass.callService('cover', 'stop_cover', { entity_id: entityId || this.config.entity });
+            this.hass?.callService('cover', 'stop_cover', { entity_id: entityId || this.config.entity });
+          };
+          break;
+        }
+        case 'open_tilt': {
+          if (!subIcon) subIcon = 'mdi:arrow-top-right-bottom-left';
+          subTitle = 'Open Tilt';
+          defaultAction = () => {
+            this.hass?.callService('cover', 'open_cover_tilt', { entity_id: entityId || this.config.entity });
+          };
+          break;
+        }
+        case 'close_tilt': {
+          if (!subIcon) subIcon = 'mdi:arrow-bottom-left-top-right';
+          subTitle = 'Close Tilt';
+          defaultAction = () => {
+            this.hass?.callService('cover', 'close_cover_tilt', { entity_id: entityId || this.config.entity });
+          };
+          break;
+        }
+        case 'stop_tilt': {
+          if (!subIcon) subIcon = 'mdi:stop';
+          subTitle = 'Stop Tilt';
+          defaultAction = () => {
+            this.hass?.callService('cover', 'stop_cover_tilt', { entity_id: entityId || this.config.entity });
           };
           break;
         }
         case 'lock_unlock': {
           const isLocked = stateObj?.state === 'locked';
+          const isJammed = stateObj?.state === 'jammed';
           subIsActive = !isLocked;
-          if (!subIcon) subIcon = isLocked ? 'mdi:lock' : 'mdi:lock-open-variant';
-          subTitle = isLocked ? 'Unlock' : 'Lock';
+          if (isJammed) subAnimClass = 'lock-jammed';
+          if (!subIcon) subIcon = isJammed ? 'mdi:lock-alert' : (isLocked ? 'mdi:lock' : 'mdi:lock-open-variant');
+          subTitle = isJammed ? 'Jammed (Alert!)' : (isLocked ? 'Unlock' : 'Lock');
           defaultAction = () => {
-            this.hass.callService('lock', isLocked ? 'unlock' : 'lock', { entity_id: entityId || this.config.entity });
+            this.hass?.callService('lock', isLocked ? 'unlock' : 'lock', { entity_id: entityId || this.config.entity });
           };
           break;
         }
@@ -2675,7 +2935,31 @@ export class AntigravityCard extends LitElement {
             if (curPct >= 90) nextPct = 0;
             else if (curPct >= 60) nextPct = 100;
             else if (curPct >= 30) nextPct = 66;
-            this.hass.callService('fan', 'set_percentage', { entity_id: entityId || this.config.entity, percentage: nextPct });
+            this.hass?.callService('fan', 'set_percentage', { entity_id: entityId || this.config.entity, percentage: nextPct });
+          };
+          break;
+        }
+        case 'fan_mode': {
+          const curFanMode = stateObj?.attributes?.fan_mode || 'auto';
+          const fanModes: string[] = stateObj?.attributes?.fan_modes || ['auto', 'low', 'medium', 'high'];
+          const nextFanMode = fanModes[(fanModes.indexOf(curFanMode) + 1) % fanModes.length] || 'auto';
+          if (!subIcon) subIcon = 'mdi:fan';
+          subTitle = `Fan Mode: ${curFanMode} -> ${nextFanMode}`;
+          if (!subLabel) subLabel = curFanMode;
+          defaultAction = () => {
+            this.hass?.callService('climate', 'set_fan_mode', { entity_id: entityId || this.config.entity, fan_mode: nextFanMode });
+          };
+          break;
+        }
+        case 'swing_mode': {
+          const curSwing = stateObj?.attributes?.swing_mode || 'off';
+          const swingModes: string[] = stateObj?.attributes?.swing_modes || ['off', 'vertical', 'horizontal', 'both'];
+          const nextSwing = swingModes[(swingModes.indexOf(curSwing) + 1) % swingModes.length] || 'off';
+          if (!subIcon) subIcon = 'mdi:arrow-split-horizontal';
+          subTitle = `Swing: ${curSwing} -> ${nextSwing}`;
+          if (!subLabel) subLabel = curSwing;
+          defaultAction = () => {
+            this.hass?.callService('climate', 'set_swing_mode', { entity_id: entityId || this.config.entity, swing_mode: nextSwing });
           };
           break;
         }
@@ -2685,7 +2969,7 @@ export class AntigravityCard extends LitElement {
           if (!subIcon) subIcon = isCleaning ? 'mdi:pause' : 'mdi:robot-vacuum';
           subTitle = isCleaning ? 'Pause Vacuum' : 'Start Vacuum';
           defaultAction = () => {
-            this.hass.callService('vacuum', isCleaning ? 'pause' : 'start', { entity_id: entityId || this.config.entity });
+            this.hass?.callService('vacuum', isCleaning ? 'pause' : 'start', { entity_id: entityId || this.config.entity });
           };
           break;
         }
@@ -2693,7 +2977,7 @@ export class AntigravityCard extends LitElement {
           if (!subIcon) subIcon = 'mdi:home-import-outline';
           subTitle = 'Return to Dock';
           defaultAction = () => {
-            this.hass.callService('vacuum', 'return_to_base', { entity_id: entityId || this.config.entity });
+            this.hass?.callService('vacuum', 'return_to_base', { entity_id: entityId || this.config.entity });
           };
           break;
         }
@@ -2701,7 +2985,7 @@ export class AntigravityCard extends LitElement {
           if (!subIcon) subIcon = 'mdi:map-marker-question-outline';
           subTitle = 'Locate';
           defaultAction = () => {
-            this.hass.callService('vacuum', 'locate', { entity_id: entityId || this.config.entity });
+            this.hass?.callService('vacuum', 'locate', { entity_id: entityId || this.config.entity });
           };
           break;
         }
@@ -2721,7 +3005,7 @@ export class AntigravityCard extends LitElement {
           subTitle = `Mode: ${curMode} -> Next: ${nextMode}`;
           if (!subLabel) subLabel = curMode;
           defaultAction = () => {
-            this.hass.callService('climate', 'set_hvac_mode', { entity_id: entityId || this.config.entity, hvac_mode: nextMode });
+            this.hass?.callService('climate', 'set_hvac_mode', { entity_id: entityId || this.config.entity, hvac_mode: nextMode });
           };
           break;
         }
@@ -2735,7 +3019,7 @@ export class AntigravityCard extends LitElement {
           if (!subLabel) subLabel = curEffect !== 'None' ? curEffect : 'Effect';
           defaultAction = () => {
             if (effects.length > 0) {
-              this.hass.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, effect: nextEffect });
+              this.hass?.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, effect: nextEffect });
             }
           };
           break;
@@ -2747,11 +3031,16 @@ export class AntigravityCard extends LitElement {
           subTitle = `Brightness: ${pct}%`;
           if (!subLabel) subLabel = `${pct}%`;
           defaultAction = () => {
-            let nextB = 255;
-            if (pct >= 85) nextB = 76;
-            else if (pct >= 50) nextB = 255;
-            else nextB = 178;
-            this.hass.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, brightness: nextB });
+            let nextPct = 25;
+            if (pct >= 85) nextPct = 0;
+            else if (pct >= 60) nextPct = 100;
+            else if (pct >= 35) nextPct = 75;
+            else if (pct >= 10) nextPct = 50;
+            if (nextPct === 0) {
+              this.hass?.callService('light', 'turn_off', { entity_id: entityId || this.config.entity });
+            } else {
+              this.hass?.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, brightness_pct: nextPct });
+            }
           };
           break;
         }
@@ -2761,29 +3050,92 @@ export class AntigravityCard extends LitElement {
           if (!subIcon) subIcon = isGarageOpen ? 'mdi:garage-open' : 'mdi:garage';
           subTitle = isGarageOpen ? 'Close Garage' : 'Open Garage';
           defaultAction = () => {
-            this.hass.callService('cover', 'toggle', { entity_id: entityId || this.config.entity });
+            this.hass?.callService('cover', 'toggle', { entity_id: entityId || this.config.entity });
           };
           break;
         }
         case 'dim_up': {
-          const curB = stateObj?.attributes?.brightness ?? 0;
-          const nextB = Math.min(255, curB + 26);
-          if (!subIcon) subIcon = 'mdi:brightness-5';
-          subTitle = 'Brightness +10%';
-          if (!subLabel) subLabel = '+10%';
-          defaultAction = () => {
-            this.hass.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, brightness: nextB });
-          };
+          const subDomain = (entityId || this.config.entity || '').split('.')[0];
+          if (subDomain === 'number' || subDomain === 'input_number') {
+            const curVal = Number(stateObj?.state) || 0;
+            const stepVal = Number(stateObj?.attributes?.step) || 1;
+            const maxVal = Number(stateObj?.attributes?.max) || 100;
+            const nextVal = Math.min(maxVal, curVal + stepVal);
+            if (!subIcon) subIcon = 'mdi:plus-circle-outline';
+            subTitle = `Value +${stepVal}`;
+            if (!subLabel) subLabel = `+${stepVal}`;
+            defaultAction = () => {
+              this.hass?.callService(subDomain, 'set_value', { entity_id: entityId || this.config.entity, value: nextVal });
+            };
+          } else {
+            const curB = stateObj?.attributes?.brightness ?? 0;
+            const nextB = Math.min(255, curB + 26);
+            if (!subIcon) subIcon = 'mdi:brightness-5';
+            subTitle = 'Brightness +10%';
+            if (!subLabel) subLabel = '+10%';
+            defaultAction = () => {
+              this.hass?.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, brightness: nextB });
+            };
+          }
           break;
         }
         case 'dim_down': {
-          const curB = stateObj?.attributes?.brightness ?? 0;
-          const nextB = Math.max(1, curB - 26);
-          if (!subIcon) subIcon = 'mdi:brightness-4';
-          subTitle = 'Brightness -10%';
-          if (!subLabel) subLabel = '-10%';
+          const subDomain = (entityId || this.config.entity || '').split('.')[0];
+          if (subDomain === 'number' || subDomain === 'input_number') {
+            const curVal = Number(stateObj?.state) || 0;
+            const stepVal = Number(stateObj?.attributes?.step) || 1;
+            const minVal = Number(stateObj?.attributes?.min) || 0;
+            const nextVal = Math.max(minVal, curVal - stepVal);
+            if (!subIcon) subIcon = 'mdi:minus-circle-outline';
+            subTitle = `Value -${stepVal}`;
+            if (!subLabel) subLabel = `-${stepVal}`;
+            defaultAction = () => {
+              this.hass?.callService(subDomain, 'set_value', { entity_id: entityId || this.config.entity, value: nextVal });
+            };
+          } else {
+            const curB = stateObj?.attributes?.brightness ?? 0;
+            const nextB = Math.max(1, curB - 26);
+            if (!subIcon) subIcon = 'mdi:brightness-4';
+            subTitle = 'Brightness -10%';
+            if (!subLabel) subLabel = '-10%';
+            defaultAction = () => {
+              this.hass?.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, brightness: nextB });
+            };
+          }
+          break;
+        }
+        case 'humidity_up': {
+          const curH = Number(stateObj?.attributes?.humidity ?? stateObj?.attributes?.target_humidity ?? 50);
+          const nextH = Math.min(100, curH + 5);
+          if (!subIcon) subIcon = 'mdi:water-plus';
+          subTitle = `Humidity +5% (${nextH}%)`;
+          if (!subLabel) subLabel = '+5%';
           defaultAction = () => {
-            this.hass.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, brightness: nextB });
+            this.hass?.callService('humidifier', 'set_humidity', { entity_id: entityId || this.config.entity, humidity: nextH });
+          };
+          break;
+        }
+        case 'humidity_down': {
+          const curH = Number(stateObj?.attributes?.humidity ?? stateObj?.attributes?.target_humidity ?? 50);
+          const nextH = Math.max(0, curH - 5);
+          if (!subIcon) subIcon = 'mdi:water-minus';
+          subTitle = `Humidity -5% (${nextH}%)`;
+          if (!subLabel) subLabel = '-5%';
+          defaultAction = () => {
+            this.hass?.callService('humidifier', 'set_humidity', { entity_id: entityId || this.config.entity, humidity: nextH });
+          };
+          break;
+        }
+        case 'input_select': {
+          const curOpt = stateObj?.state || '';
+          const options: string[] = stateObj?.attributes?.options || [];
+          const nextOpt = options.length > 0 ? (options[(options.indexOf(curOpt) + 1) % options.length] || options[0]) : curOpt;
+          if (!subIcon) subIcon = 'mdi:form-dropdown';
+          subTitle = `Option: ${curOpt} -> Next: ${nextOpt}`;
+          if (!subLabel) subLabel = curOpt;
+          defaultAction = () => {
+            const sDomain = (entityId || this.config.entity || '').split('.')[0] === 'select' ? 'select' : 'input_select';
+            this.hass?.callService(sDomain, 'select_next', { entity_id: entityId || this.config.entity });
           };
           break;
         }
@@ -2792,7 +3144,7 @@ export class AntigravityCard extends LitElement {
           subTitle = 'Warm White (2700K)';
           if (!subLabel) subLabel = '2700K';
           defaultAction = () => {
-            this.hass.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, color_temp_kelvin: 2700 });
+            this.hass?.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, color_temp_kelvin: 2700 });
           };
           break;
         }
@@ -2801,7 +3153,7 @@ export class AntigravityCard extends LitElement {
           subTitle = 'Cool Daylight (6000K)';
           if (!subLabel) subLabel = '6000K';
           defaultAction = () => {
-            this.hass.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, color_temp_kelvin: 6000 });
+            this.hass?.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, color_temp_kelvin: 6000 });
           };
           break;
         }
@@ -2815,7 +3167,7 @@ export class AntigravityCard extends LitElement {
             if (curKelvin < 3300) nextKelvin = 4000;
             else if (curKelvin < 5000) nextKelvin = 6000;
             else nextKelvin = 2700;
-            this.hass.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, color_temp_kelvin: nextKelvin });
+            this.hass?.callService('light', 'turn_on', { entity_id: entityId || this.config.entity, color_temp_kelvin: nextKelvin });
           };
           break;
         }
@@ -2841,6 +3193,7 @@ export class AntigravityCard extends LitElement {
         style="${colorStyle} ${subIsActive && dynamicSubColor && showBg ? `background: ${dynamicSubColor}; color: #fff;` : ''}"
         title="${subTitle}"
         @click=${clickHandler}
+        @dblclick=${(e: Event) => e.stopPropagation()}
         @keydown=${(e: KeyboardEvent) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -2895,7 +3248,9 @@ export class AntigravityCard extends LitElement {
         cursor: pointer;
         box-sizing: border-box;
         overflow: hidden;
-        contain: layout style;
+        contain: layout paint style;
+        content-visibility: auto;
+        contain-intrinsic-size: 64px;
         -webkit-tap-highlight-color: transparent;
         -webkit-touch-callout: none;
         user-select: none;
@@ -2904,16 +3259,49 @@ export class AntigravityCard extends LitElement {
         --ha-card-border-width: 0;
         position: relative;
         outline: none;
+        transform: translate3d(0, 0, 0);
+        backface-visibility: hidden;
       }
       ha-card:focus-visible {
         outline: 2px solid var(--primary-color);
         outline-offset: 2px;
       }
       .sub-button {
-        transform: translateZ(0);
+        transform: translate3d(0, 0, 0);
+        backface-visibility: hidden;
       }
-      .sub-button:hover, .sub-button:active {
+      .sub-button ha-icon,
+      .sub-button ha-svg-icon {
+        pointer-events: none;
+      }
+      .sub-button:hover {
         will-change: transform, background, color;
+      }
+      .sub-button:active {
+        transform: scale(0.93) translate3d(0, 0, 0) !important;
+        will-change: transform, background, color;
+      }
+      .color-temp-chips,
+      .color-swatch-chips,
+      .sub-buttons-container {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .color-temp-chips::-webkit-scrollbar,
+      .color-swatch-chips::-webkit-scrollbar,
+      .sub-buttons-container::-webkit-scrollbar {
+        display: none;
+      }
+      .color-swatch-chip[active] {
+        outline: 2px solid #ffffff;
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+      }
+      .alarm-pending {
+        animation: ag-alarm-pulse 1.5s infinite alternate;
+      }
+      @keyframes ag-alarm-pulse {
+        from { box-shadow: 0 0 4px #ff9800; }
+        to { box-shadow: 0 0 16px #ff9800, inset 0 0 8px rgba(255, 152, 0, 0.3); }
       }
       .warning-card {
         padding: 16px;
@@ -3042,23 +3430,24 @@ export class AntigravityCard extends LitElement {
 
       /* --- COLLAPSIBLE CONTROLS ACCORDION --- */
       .collapsible-wrapper {
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-rows: 1fr;
         gap: var(--ag-features-margin, 4px);
-        max-height: 500px;
         opacity: 1;
         overflow: hidden;
-        /* Removed static will-change to avoid permanent compositor layer promotion.
-           The browser's transition engine handles this efficiently. */
         transform: translateZ(0);
-        transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, margin 0.35s ease;
+        transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, margin 0.35s ease;
       }
       .collapsible-wrapper.collapsed {
-        max-height: 0 !important;
+        grid-template-rows: 0fr !important;
         opacity: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
         pointer-events: none !important;
+      }
+      .collapsible-wrapper > div {
+        overflow: hidden;
+        min-height: 0;
       }
       .inline-sliders.collapsed {
         display: none !important;
@@ -3718,6 +4107,77 @@ export class AntigravityCard extends LitElement {
         pointer-events: none;
         z-index: 3;
         text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+      }
+
+      /* --- DECAY / COOLDOWN SLIDER --- */
+      .decay-slider-container {
+        width: 100%;
+        margin-bottom: 2px;
+      }
+      .decay-slider-track {
+        width: 100%;
+        position: relative;
+        background: rgba(140, 140, 140, 0.15);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+      }
+      .decay-slider-fill {
+        height: 100%;
+        width: var(--decay-pct, 0%);
+        transition: width 0.3s linear;
+      }
+      .decay-slider-badge {
+        position: absolute;
+        right: 8px;
+        font-size: 10px;
+        font-weight: 700;
+        color: #ffffff;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+        pointer-events: none;
+      }
+
+      /* --- COLOR TEMP & SWATCH CHIP PRESS ANIMATIONS --- */
+      .color-temp-chips, .color-swatch-chips {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .temp-chip, .color-swatch-chip {
+        cursor: pointer;
+        outline: none;
+        transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), filter 0.15s ease;
+      }
+      .temp-chip {
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+        font-weight: 600;
+      }
+      .temp-chip:hover, .color-swatch-chip:hover {
+        filter: brightness(1.2);
+      }
+      .temp-chip:active, .color-swatch-chip:active {
+        transform: scale(0.9) translate3d(0, 0, 0) !important;
+      }
+      .color-swatch-chip {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      }
+
+      /* --- LOCK JAMMED SHAKE ANIMATION --- */
+      .lock-jammed {
+        animation: ag-shake 0.5s ease-in-out infinite;
+      }
+      @keyframes ag-shake {
+        0%, 100% { transform: translateX(0); }
+        20%, 60% { transform: translateX(-3px); }
+        40%, 80% { transform: translateX(3px); }
       }
     `;
   }
